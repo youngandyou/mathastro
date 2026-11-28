@@ -1,4 +1,4 @@
----
+﻿---
 title: "Irreducible and Prime Elements"
 author: "Youmin Chun"
 date: "2026-11-04 00:00:01"
@@ -110,6 +110,8 @@ Let $D$ be an integral domain, and let $c$ and $p$ be nonzero elements in $D$.
 **(ii)** $p$ is a prime element in $D$ $\iff$ $(p)$ is a nonzero prime ideal of $D$.
 
 **(iii)** Every prime element in $D$ is irreducible in $D$. However, the converse does not hold in general.
+
+**(iv)** $c$ is irreducible in $D$ $\iff$ $c$ is irreducible in $D[x]$.
 :::
 
 $D$가 PID라는 보장이 없으면 주아이디얼이 아닌 아이디얼도 존재할 수 있으므로 **(i)**에서 바로 극대 아이디얼이라고 보장할 수는 없다. 거꾸로 PID이면 극대 아이디얼이라는 따름정리가 바로 튀어나온다.
@@ -159,7 +161,15 @@ ay = -bx \\
 
 so $b = 0 = y$. Furthermore, we obtain that $a = \pm 1$ or $x = \pm 1$, which means that either $a+b\sqrt{-5}$ or $x+y\sqrt{-5}$ is a unit of $D$. Hence, $2$ is an irreducible element in $D$. 
 
-Suppose that $2$ is a prime element in $D$. Note that $2 \cdot 3 = 6 = (1 + \sqrt{-5})(1-\sqrt{-5})$. Then $2$ must divide either $1 + \sqrt{-5}$ or $1 - \sqrt{-5}$, which is impossible. Hence, $2$ is not a prime element in $D$. $\blacksquare$
+Suppose that $2$ is a prime element in $D$. Note that $2 \cdot 3 = 6 = (1 + \sqrt{-5})(1-\sqrt{-5})$. Then $2$ must divide either $1 + \sqrt{-5}$ or $1 - \sqrt{-5}$, which is impossible. Hence, $2$ is not a prime element in $D$. 
+
+**(iv)** Suppose that $c$ is irreducible in $D$. Since $D$ and $D[x]$ have the same units, $c$ is nonzero and nonunit in $D[x]$. If $c = f(x)g(x)$ for some $f(x), g(x) \in D[x]$, then 
+
+$$0 = \deg(c) = \deg(f(x)g(x)) = \deg(f(x)) + \deg(g(x)),$$
+
+so $\deg(f(x)) = 0 = \deg(g(x))$. Hence, $f(x), g(x) \in D$, so we denote $f(x) = f$ and $g(x) = g$. Since $c = fg$ and $c$ is irreducible in $D$, either $f$ or $g$ is a unit in $D$, so in $D[x]$. Hence, $c$ is irreducible in $D[x]$.
+
+Conversely, suppose that $c$ is irreducible in $D[x]$. Similarly, $c$ is nonzero and nonunit in $D$. If $c = ab$ for some $a,b \in D$, then $a, b \in D[x]$, so either $a$ or $b$ is a unit in $D[x]$, so in $D$. Hence, $c$ is irreducible in $D$. $\blacksquare$
 :::
 
 # Reference

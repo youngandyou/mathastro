@@ -54,6 +54,8 @@ $$\begin{align*}
 **(iv)** $R$ is an integral domain $\iff$ $R[x]$ is an integral domain.
 
 **(v)** $R$ is a subring of $R[x]$.
+
+**(vi)** Let $R$ be an integral domain. Then $R$ and $R[x]$ have the same units.
 :::
 
 당연하게도 환 $R$에서 정의된 다항식들의 집합 $R[x]$는 환이 됨을 알 수 있고, $R[x]$는 $R$과 여러 성질을 공유한다는 사실까지 알 수 있다. 관점을 바꿔서 보면 $R$은 $R[x]$에서 상수함수들을 모아놓은 집합이라고 볼 수 있고, 따라서 $R[x]$의 부분환으로 주어진다.

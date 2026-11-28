@@ -145,12 +145,22 @@ An integral domain $D$ is called a ***unique factorization domain (UFD)*** if th
 **(iii)** Let $D$ be a UFD. Then $p$ is irreducible in $D$ $\iff$ $p$ is prime in $D$.
 :::
 
+참고로 UFD에서는 $p$가 기약원이어도 $(p)$가 극대 아이디얼이라는 사실을 보장할 수가 없다. PID에서는 모든 아이디얼이 주 아이디얼이었으므로 극대라는 사실이 보장이 되었지만, UFD에서는 주 아이디얼 말고도 다른 아이디얼이 존재할 수 있으므로 일반적으로 극대가 되지는 않는다.
+
 ::: {.callout-note title="Proof" icon=false collapse="true"}
 **(i)**
 
 **(ii)** Since $\mathbb{Z}$ is a PID, it is a UFD by **(i)**.
 
-**(iii)**
+**(iii)** $(\impliedby)$ We have proven it in [Theorem 1 **(iii)**.](../Irreducible_Prime/index.qmd#sec-theorem-1)
+
+$(\implies)$ Suppose that $p$ is irreducible in $D$. If $p \mid ab$ for some $a, b \in D$, then $ab = pc$ for some $c \in D$.
+
+If either $a$ or $b$ is zero, then clearly $p \mid a$ or $p \mid b$. If either $a$ or $b$ is a unit in $D$, then $b = p(ca^{-1})$ or $a = p(cb^{-1})$, so $p \mid a$ or $p \mid b$. Hence, we may assume that both $a$ and $b$ are nonzero nonunit.
+
+Since $D$ is a UFD and $a, b$ are nonzero nonunit, there are the unique factorizations $a = p_1 \cdots p_r$ and $b = q_1 \cdots q_s$ of irreducible elements $p_1, \dots, p_r, q_1, \dots, q_s$ of $D$.
+
+By the uniqueness, $ab = p_1 \cdots p_r q_1 \cdots q_s$ is the unique factorization of irreducible elements of $D$. Since $ab = pc$ and $p$ is irreducible in $D$, $p$ must be associate to one of $p_1, \dots, p_r, q_1, \dots, q_s$ by the uniqueness. Hence, $p \mid p_i$ for some $i \in \{ 1, \dots, r \}$ or $q \mid q_j$ for some $j \in \{ 1, \dots, s \}$, so $p \mid a$ or $p \mid b$. Thus, $p$ is prime in $D$. $\blacksquare$
 :::
 
 # gcd
@@ -228,15 +238,15 @@ Let $D$ be a UFD with quotient field $F$, and let $f(x), g(x)$ be a nonzero poly
 
 1. If $f(x)$ is irreducible in $D[x]$, then $f(x)$ is irreducible in $F[x]$.
 
-2. If $f$ is primitive in $D[x]$ and irreducible in $F[x]$, then $f(x)$ is irreducible in $D[x]$.
+2. If $f(x)$ is primitive in $D[x]$ and irreducible in $F[x]$, then $f(x)$ is irreducible in $D[x]$.
 
 3. $f(x)$ factors into a product of $k$ polynomials of lower degrees $d_i$'s in $F[x]$ $\iff$ it has a factorization into $k$ polynomials of the same degrees $d_i$'s in $D[x]$.
 
 **(v)** Let $f(x)$ be a nonzero nonunit element in $D[x]$ with $\deg(f(x)) \ge 1$. If $f(x)$ is irreducible in $D[x]$, then $f(x)$ is primitive in $D[x]$.
 
-**(vi)** If $D$ is a UFD, then $D[x]$ is a UFD.
+**(vi)** $D$ is a UFD $\iff$ $D[x]$ is a UFD. Furthermore, D$ is a UFD $\iff$ $D[x_1, \dots, x_n]$ is a UFD.
 
-**(vii)** If $D$ is a UFD, then $D[x_1, \dots, x_n]$ is a UFD. If $F$ is a field, then $F[x_1, \dots, x_n]$ is a UFD.
+**(vii)** If $F$ is a field, then $F[x_1, \dots, x_n]$ is a UFD.
 
 **(viii)** **(Eisenstein Criterion)** Let $f(x) = a_nx^n + \cdots + a_0 \in D[x]$ with $\deg(f(x)) \ge 1$. Let $p$ be an irreducible element of $D$ such that 
 
@@ -340,7 +350,7 @@ and therefore $f(x)$ has a factorization into $k$ polynomials of the same degree
 
 **(v)** By **(i)**, $f(x) = c(f)g(x)$ for some primitive polynomial $g(x) \in D[x]$. If $f(x)$ is not primitive, then $c(f)$ is nonunit in $D$, and hence in $D[x]$. If $g(x)$ is a unit, then $g(x) \in D$, so $\deg(f(x)) = 0$, which is a contradiction. Hence, $g(x)$ is a nonunit, which means that $f(x)$ is not irreducible, which is a contradiction. Thus, $f(x)$ is primitive in $D[x]$.
 
-**(vi)** Let $F$ be the quotient field of $D$, and let $f(x)$ be a nonzero nonunit element in $D[x]$. If $\deg(f(x)) = 0$, then $f(x) \in D$. Since $D$ is a UFD, $f(x)$ can be uniquely written as a finite number of irreducible elements in $D$, and hence in $D[x]$.
+**(vi)** **(\implies)** Let $F$ be the quotient field of $D$, and let $f(x)$ be a nonzero nonunit element in $D[x]$. If $\deg(f(x)) = 0$, then $f(x) \in D$. Since $D$ is a UFD, $f(x)$ can be uniquely written as a finite number of irreducible elements in $D$, and hence in $D[x]$.
 
 Suppose that $\deg(f(x)) \ge 1$. By **(i)**, $f(x) = c(f)g(x)$ for some primitive polynomial $g(x) \in D[x]$. Since $D$ is a UFD, either $c(f)$ is a unit in $D$ or $c(f)$ is a finite product of irreducible elements in $D$.
 
@@ -393,7 +403,17 @@ $$a = g_{m+1}(x) \cdots g_r(x) \quad \text{and} \quad b = h_{n+1}(x) \cdots h_s(
 
 and $g_{m+1}(x), \dots, g_r(x), h_{n+1}(x), \dots, h_s(x)$ are irreducible in $D$, and $D$ is a UFD, we must obtain that $r = s$ and $g_i(x) \sim h_i(x), \forall i \in \{ m+1, \dots, r \}$ by reordering $g_{m+1}(x), \dots, g_r(x), h_{n+1}(x), \dots, h_s(x)$ if necessary. Hence, $D[x]$ is a UFD.
 
-**(vii)** By **(vi)**, $D[x_1]$ is a UFD. Since $(D[x_1])[x_2] = D[x_1, x_2]$, $D[x_1, x_2]$ is a UFD. Continuing, $D[x_1, \dots, x_n]$ is a UFD. Similarly, $F[x_1, \dots, x_n]$ is a UFD.
+$(\impliedby)$ Suppose that $D[x]$ is a UFD. Let $a$ be a nonzero nonunit element of $D$. Since $a \in D \subset D[x]$ and $D$ and $D[x]$ have the same units, $a$ has the unique factorization $a = f_1(x) \cdots f_n(x)$ of irreducible elements $f_1(x), \dots, f_n(x)$ of $D[x]$. Since $D$ is an integral domain, we have
+
+$$0 = \deg(a) = \deg(f_1(x) \cdots f_n(x)) = \deg(f_1(x)) + \cdots + \deg(f_n(x)),$$
+
+which means that $\deg(f_1(x)) = \cdots = \deg(f_n(x)) = 0$. Hence, $f_1(x), \dots, f_n(x) \in D$. We denote $f_i(x) = f_i \in D$.
+
+Since $D$ and $D[x]$ have the same units, $f_1, \dots, f_n$ are also irreducible in $D$. Thus, $a$ has a factorization of irreducible elements $f_1, \dots, f_n$ of $D$.
+
+If $a = g_1 \cdots g_m$ is another factorization of $a$ of irreducible elements $g_1, \dots, g_m$ of $D$, then $g_1, \dots, g_m$ are also irreducible in $D[x]$. By the uniqueness of $D[x]$, we have $m = n$ and after reordering if necessary, $g_i = u_if_i$ for each $i = 1, \dots, n$ and some unit $u_i$ in $D$. Hence, the factorization of $a$ in $D$ is unique up to unit elements and reordering, so $D$ is a UFD.
+
+**(vii)** By Theorem 2 **(i)**, $F[x]$ is a PID, so is UFD. Since $(F[x_1])[x_2] = F[x_1, x_2]$, $F[x_1, x_2]$ is a UFD. Continuing, $F[x_1, \dots, x_n]$ is a UFD.
 
 **(viii)** Suppose that, towards a contradiction, $f(x)$ is reducible in $F[x]$. By **(iv)** 1, $f(x)$ is reducible in $D[x]$, so
 

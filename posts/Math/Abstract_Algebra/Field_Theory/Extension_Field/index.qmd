@@ -61,7 +61,7 @@ Let $E$ be an extension field of a field $F$, and let $\alpha \in E$.
 **(ii)** $\alpha$ is said to be ***transcendental over*** $F$ if $\alpha$ is not algebraic over $F$.
 :::
 
-쉽게 말해 어떤 수가 주어진 체 위에서 방정식의 해가 되면 대수적이고, 대수적이지 않다면 초월적이라고 부른다. 간단한 예시로 $\sqrt{2}$는 $x^2 - 2 \in \mathbb{Q}[x]$의 영점이므로 $\mathbb{Q}$ 위에서 대수적이고, 허수 $i$ 또한 마찬가지로 $x^2 + 1 \in \mathbb{Q}[x]$의 영점이므로 $\mathbb{Q}$ 위에서 대수적이고, 당연하게도 $\mathbb{R}$ 위에서도 대수적이다. 또한 $\sqrt{1+\sqrt{3}}$과 같은 수도 간단한 계산을 통해 $\mathbb{Q}$ 위에서 대수적임을 보일 수 있다. 반면 잘 알려진 사실로써, 무리수 $\pi$와 $e$는 $\mathbb{Q}$ 위에서 초월적이다.
+쉽게 말해 어떤 수가 주어진 체 위에서 방정식의 해가 되면 대수적이고, 대수적이지 않다면 초월적이라고 부른다. 간단한 예시로 $\sqrt{2}$는 $x^2 - 2 \in \mathbb{Q}[x]$의 영점이므로 $\mathbb{Q}$ 위에서 대수적이고, 허수 $i$ 또한 마찬가지로 $x^2 + 1 \in \mathbb{Q}[x]$의 영점이므로 $\mathbb{Q}$ 위에서 대수적이고, 당연하게도 $\mathbb{R}$ 위에서도 대수적이다. 또한 $\sqrt{1+\sqrt{3}}$과 같은 수도 간단한 계산을 통해 $\mathbb{Q}$ 위에서 대수적임을 보일 수 있다. 반면 잘 알려진 사실로써, 무리수 $\pi$와 $e$는 $\mathbb{Q}$ 위에서 초월적이다. 또한 어떤 원소이든간에 다항식 $x \in F[x] \setminus \{ 0 \}$을 고려하면 $\alpha = 0$은 항상 영점이 되므로 $0$은 항상 대수적이다.
 
 나아가 특별하게 $\mathbb{Q}$ 위에서 대수적이냐, 초월적이냐를 기준으로 대수적 수와 초월적 수를 구분한다.
 
@@ -81,7 +81,7 @@ Let $E$ be an extension field of $F$, and let $\alpha \in E$.
 
 $$\begin{align*}
 \alpha \text{ is transcendental over } F &\iff \phi_\alpha \text{ gives an isomorphism of } F[x] \text{ with a subdomain of } E \\
-&\iff \phi_\alpha \text{ is a ring homomorphism}
+&\iff \phi_\alpha \text{ is a ring monomorphism}
 \end{align*}$$
 
 **(ii)** Suppose that $\alpha$ is algebraic over $F$. Then there exists a polynomial $p(x) \in F[x]$ such that 
@@ -105,7 +105,15 @@ $$\begin{align*}
 **(ii)**
 :::
 
-## Theorem 3
+# Simple Extension
+## Definition 3
+::: {.math-box}
+Let $E$ be an extension field of a field $F$, and let $\alpha \in E$ be algebraic over $F$.
+
+**(i)** A polynomial having $1$ as the leading coefficient is called a ***monic polynomial***.
+
+**(ii)** The unique monic polynomial $p(x)$ in Theorem 2 **(ii)** is called ***the irreducible polynomial for $\alpha$ over $F$*** and is denoted by $\mathrm{irr}(\alpha, F)$.
+:::
 
 
 # Reference

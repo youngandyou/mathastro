@@ -33,7 +33,7 @@ website:
       - text: "Mathematics (수학)"
         menu:
           - href: index.qmd#category=Math
-            text: "📐 수학 전체보기 (All Math) (196)"
+            text: "📐 수학 전체보기 (All Math) (197)"
           - text: "---"
           - href: index.qmd#category=Calculus
             text: "미적분학 (Calculus) (2)"
@@ -50,7 +50,7 @@ website:
           - href: index.qmd#category=Topology
             text: "위상수학 (Topology) (30)"
           - href: index.qmd#category=Differential%20Geometry
-            text: "미분기하학 (Differential Geometry) (7)"
+            text: "미분기하학 (Differential Geometry) (8)"
           - href: index.qmd#category=Graph%20Theory
             text: "그래프 이론 (Graph Theory) (41)"
           - href: index.qmd#category=Numerical%20Analysis

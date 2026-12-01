@@ -206,9 +206,9 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   }
 
-  // Intercept navbar clicks for instantaneous SPA-like transition
+  // Intercept navbar and mega-menu clicks for instantaneous SPA-like transition
   document.addEventListener('click', function(e) {
-    var link = e.target.closest('.navbar-nav .nav-link, .navbar-nav .dropdown-item, .navbar-brand');
+    var link = e.target.closest('.navbar-nav .nav-link, .navbar-nav .dropdown-item, .navbar-brand, .navbar-category-dropdown-panel a');
     if (!link) return;
     var href = link.getAttribute('href') || '';
     var isHome = href === './index.html' || href === 'index.html' || href === '/' || href.endsWith('/index.html') || link.classList.contains('navbar-brand');

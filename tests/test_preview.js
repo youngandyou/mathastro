@@ -158,6 +158,120 @@ function checkCategoryTree() {
   console.log("PASS: automatic categories, arbitrary depth, new roots, Unicode labels, distinct paths, removed categories");
 }
 
+function checkSubjectPanelHeader() {
+  const source = navbar.match(/<script>([\s\S]*?)<\/script>/)[1];
+  function makeEl(tag) {
+    const el = {
+      tagName: tag.toUpperCase(),
+      className: "",
+      href: "",
+      textContent: "",
+      children: [],
+      childNodes: [],
+      style: {},
+      parentElement: null,
+      appendChild(child) {
+        if (child.nodeType !== 3) this.children.push(child);
+        this.childNodes.push(child);
+        child.parentElement = this;
+        return child;
+      },
+      append(...nodes) {
+        nodes.forEach(n => this.appendChild(n));
+      },
+      replaceChildren(...nodes) {
+        this.children = [];
+        this.childNodes = [];
+        this.append(...nodes);
+      },
+      cloneNode(deep) {
+        const copy = makeEl(tag);
+        copy.className = this.className;
+        copy.href = this.href;
+        copy.textContent = this.textContent;
+        if (deep) {
+          this.childNodes.forEach(c => copy.appendChild(c.cloneNode ? c.cloneNode(true) : { ...c }));
+        }
+        return copy;
+      },
+      querySelector(selector) {
+        if (selector === ".nav-link") return this._navLink || null;
+        if (selector === ".menu-text") return this._menuText || null;
+        if (selector === ".nav-count-badge") return this._countBadge || null;
+        return null;
+      },
+      querySelectorAll() {
+        return [];
+      },
+    };
+    return el;
+  }
+
+  const window = {};
+  const document = {
+    readyState: "loading",
+    addEventListener() {},
+    createElement: makeEl,
+    createTextNode(text) {
+      return { nodeType: 3, textContent: text, cloneNode() { return { nodeType: 3, textContent: text }; } };
+    },
+  };
+
+  runInNewContext(source.replace('  if (document.readyState === "loading")',
+    '  window.renderSubjectPanel = renderSubjectPanel;\n  if (document.readyState === "loading")'), {
+    window, document,
+  });
+
+  const subjects = [
+    { label: "Mathematics (수학)", href: "https://example.test/index.html#category=Math", count: "(196)", sub: "미적분학 (Calculus)" },
+    { label: "Astronomy (천문학)", href: "https://example.test/index.html#category=Astronomy", count: "(26)", sub: "전파천문학 (Radio Astronomy)" },
+    { label: "Physics (물리학)", href: "https://example.test/index.html#category=Physics", count: "(1)", sub: "열역학 (Thermodynamics)" },
+    { label: "Computer Science", href: "https://example.test/index.html#category=Computer", count: "(5)", sub: "강화학습 (Reinforcement Learning)" },
+  ];
+
+  for (const subject of subjects) {
+    const section = makeEl("div");
+    const item = makeEl("li");
+    const navLink = makeEl("a");
+    const menuText = makeEl("span");
+    menuText.textContent = subject.label;
+    navLink._menuText = menuText;
+    navLink.textContent = subject.label;
+    item._navLink = navLink;
+
+    const allLink = makeEl("a");
+    allLink.href = subject.href;
+    const badge = makeEl("span");
+    badge.className = "nav-count-badge";
+    badge.textContent = subject.count;
+    allLink._countBadge = badge;
+    allLink.textContent = `전체보기 ${subject.count}`;
+
+    const subLink = makeEl("a");
+    subLink.href = subject.href + "%20%3E%20Sub";
+    subLink.textContent = subject.sub;
+    const subLi = makeEl("li");
+    subLi.appendChild(subLink);
+
+    window.renderSubjectPanel(section, item, [allLink, subLink]);
+
+    const container = section.children[0];
+    const header = container.children[0];
+    assert.equal(header.className, "cat-dropdown-header");
+    assert.equal(header.children.length, 1, "should not render separate top-right view-all link");
+
+    const titleLink = header.children[0];
+    assert.equal(titleLink.tagName, "A");
+    assert.equal(titleLink.className, "cat-dropdown-title cat-dropdown-title-link");
+    assert.equal(titleLink.href, subject.href);
+    assert.equal(titleLink.children[0].textContent, subject.label);
+    assert.equal(titleLink.children[1].className, "nav-count-badge");
+    assert.equal(titleLink.children[1].textContent, subject.count);
+  }
+  console.log("PASS: subject panel header title links directly to full category without separate view-all button");
+}
+
 await checkCounts();
 await checkUrls();
 checkCategoryTree();
+checkSubjectPanelHeader();

@@ -2504,21 +2504,35 @@ body,
   margin: 0;
 }
 
-.cat-dropdown-all-link {
+.cat-dropdown-title-link {
   display: inline-flex;
-  align-items: center;
-  font-family: var(--mag-font-sans);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--mag-burgundy);
+  align-items: baseline;
+  gap: 0.4rem;
   text-decoration: none !important;
-  transition: color 0.15s ease, transform 0.15s ease;
+  cursor: pointer;
+  transition: color 0.15s ease;
 }
 
-.cat-dropdown-all-link:hover {
-  color: #5c0017;
-  transform: translateX(2px);
+.cat-dropdown-title-link .nav-count-badge {
+  font-family: var(--mag-font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #64748b;
+  transition: color 0.15s ease;
+}
+
+.cat-dropdown-title-link:hover,
+.cat-dropdown-title-link:focus-visible {
+  color: var(--mag-burgundy);
   text-decoration: underline !important;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.cat-dropdown-title-link:hover .nav-count-badge,
+.cat-dropdown-title-link:focus-visible .nav-count-badge {
+  color: var(--mag-burgundy);
+  font-weight: 600;
 }
 
 .cat-grid-3 {
@@ -2680,7 +2694,14 @@ body.quarto-dark .cat-sub-title {
   color: #f1f5f9;
 }
 
-body.quarto-dark .cat-dropdown-all-link {
+body.quarto-dark .cat-dropdown-title-link .nav-count-badge {
+  color: #94a3b8;
+}
+
+body.quarto-dark .cat-dropdown-title-link:hover,
+body.quarto-dark .cat-dropdown-title-link:focus-visible,
+body.quarto-dark .cat-dropdown-title-link:hover .nav-count-badge,
+body.quarto-dark .cat-dropdown-title-link:focus-visible .nav-count-badge {
   color: #38bdf8;
 }
 

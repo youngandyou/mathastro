@@ -23,7 +23,7 @@
     "differential geometry": {
       subcategories: [
         { key: "Curve Theory", name: "곡선론 (Curve Theory)", count: 6 },
-        { key: "Surface Theory", name: "곡면론 (Surface Theory)", count: 1 }
+        { key: "Surface Theory", name: "곡면론 (Surface Theory)", count: 2 }
       ]
     },
     "graph theory": {
@@ -380,10 +380,29 @@
     container.className = "cat-dropdown-container";
     var header = document.createElement("div");
     header.className = "cat-dropdown-header";
-    var title = document.createElement("div");
-    title.className = "cat-dropdown-title";
-    title.textContent = item.querySelector(".nav-link").textContent.trim();
-    header.append(title, panelLink(links[0], "cat-dropdown-all-link"));
+    var navLink = item.querySelector(".nav-link");
+    var labelEl = navLink && (navLink.querySelector(".menu-text") || navLink);
+    var title = document.createElement("a");
+    title.className = "cat-dropdown-title cat-dropdown-title-link";
+    title.href = links[0].href;
+    var titleText = document.createElement("span");
+    titleText.textContent = labelEl ? labelEl.textContent.trim() : "";
+    title.appendChild(titleText);
+    var countBadge = links[0].querySelector(".nav-count-badge");
+    if (countBadge) {
+      title.appendChild(document.createTextNode(" "));
+      title.appendChild(countBadge.cloneNode(true));
+    } else {
+      var countMatch = (links[0].textContent || "").match(/\(\d+\)\s*$/);
+      if (countMatch) {
+        var badge = document.createElement("span");
+        badge.className = "nav-count-badge";
+        badge.textContent = countMatch[0].trim();
+        title.appendChild(document.createTextNode(" "));
+        title.appendChild(badge);
+      }
+    }
+    header.appendChild(title);
     container.appendChild(header);
 
     var categories = Array.from(links).slice(1);

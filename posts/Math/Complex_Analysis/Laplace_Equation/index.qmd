@@ -746,6 +746,82 @@ $$V(x, y) = \frac{1}{\pi} \arctan \left( \frac{1 - x^2 - y^2}{2y} \right) \quad 
 즉 높은 전위에서 낮은 전위의 방향으로 전기력이 가해지고, 물리적 직관과도 일치함을 알 수 있다.
 
 # Newmann Problem
+## Theorem 9 (Kernel)
+::: {.math-box}
+If we define the real-valued function 
+
+$$Q(r_0, r, \phi - \theta) = -2r_0 \ln |s-z|$$
+
+where $s = r_0e^{i\phi}$ ($s$ is fixed) and $z = re^{i \theta}$ with $r < r_0$, then
+
+**(i)** $Q(r_0, r, \phi - \theta) = \mathrm{Re} \left( -2r_0 \log (s-z) \right)$.
+
+**(ii)** $Q(r_0, r, \phi - \theta)$ is a harmonic function of $r$ and $\theta$ interior to the circle $|z| = r_0$.
+
+**(iii)** $\displaystyle Q_r(r_0, r, \phi - \theta) = \frac{r_0}{r}\left[ P(r_0, r, \phi - \theta) - 1 \right]$ where $P$ is the Poisson kernel and $0 < r < r_0$.
+:::
+
+::: {.callout-note title="Proof" collapse="true" icon=false}
+**(i)** By taking the branch cut of $\log(s-z)$ as an outward ray from the point $s$, we obtain $Q(r_0, r, \phi - \theta) = \mathrm{Re} \left( -2r_0 \log (s-z) \right)$.
+
+**(ii)** Since $-2r_0\log(s-z)$ is analytic interior to the circle $|z| = r_0$, the real component $Q(r_0, r, \phi - \theta)$ is harmonic there.
+
+**(iii)** Note that
+
+$$Q(r_0, r, \phi - \theta) = -2r_0 \ln |s-z| = -r_0 \ln [r_0^2 -2r_0r\cos(\phi - \theta) + r^2].$$
+
+Then we have
+
+$$\begin{align*}
+Q_r(r_0, r, \phi - \theta) &= -\frac{r_0}{r}\frac{2r^2 - 2r_0r \cos (\phi - \theta)}{r_0^2 - 2r_0r\cos(\phi - \theta) + r^2} \\
+&= \frac{r_0}{r} [P(r_0, r, \phi - \theta) - 1]. \blacksquare
+\end{align*}$$
+:::
+
+## Theorem 10
+::: {.math-box}
+Let $G$ be a piecewise continuous function of $\theta$ defined on $0 \le \theta \le 2\pi$. If 
+
+$$\int_0^{2\pi} G(\phi) d\phi = 0,$$
+
+then a solution of the Neumann problem
+
+$$\begin{cases}
+\Delta U(r, \theta) = 0 & \text{ interior to the circle } |z| = r_0 \\
+\lim_{r \to r_0^-} U_r(r, \theta) = G(\theta) & \text{for each fixed } \theta \in [0, 2\pi] \text{ at which } G \text{ is continuous}
+\end{cases}$$
+
+is given by
+
+$$U(r, \theta) = \frac{1}{2\pi} \int_0^{2\pi} Q(r_0, r, \phi - \theta) G(\phi) d\phi + U_0 \quad (r < r_0)$$
+
+where $U_0$ is an arbitrary constant.
+:::
+
+::: {.callout-note title="Proof" collapse="true" icon=false}
+Note that
+
+$$\Delta U(r, \theta) = \frac{1}{2\pi} \int_0^{2\pi} \Delta Q(r_0, r, \phi - \theta) G(\phi) d\phi = 0$$
+
+by Theorem 9 **(ii)** interior to the circle $|z| = r_0$ whenever $r < r_0$.
+
+By Theorem 9 **(iii)**, we have
+
+$$\begin{align*}
+U_r(r, \theta) &= \frac{1}{2\pi} \int_0^{2\pi} \frac{r_0}{r}[P(r_0, r, \phi - \theta) - 1] G(\phi) d\phi \\
+&= \frac{1}{2\pi} \cdot \frac{r_0}{r} \int_0^{2\pi} P(r_0, r, \phi - \theta) G(\phi) d\phi - \frac{1}{2\pi} \cdot \frac{r_0}{r} \int_0^{2\pi} G(\phi) d\phi \\
+&= \frac{1}{2\pi} \cdot \frac{r_0}{r} \int_0^{2\pi} P(r_0, r, \phi - \theta) G(\phi) d\phi.
+\end{align*}$$
+
+Finally, by the Poisson integral transform, we obtain
+
+$$\begin{align*}
+\lim_{r \to r_0^-} U_r(r, \theta) &= \lim_{r \to r_0^-} U_r(r, \theta) \frac{1}{2\pi} \cdot \frac{r_0}{r} \int_0^{2\pi} P(r_0, r, \phi - \theta) G(\phi) d\phi \\
+&= G(\theta)
+\end{align*}$$
+
+for each value of $\theta$ at which $G$ is continuous. $\blacksquare$
+:::
 
 # Further Examples
 ::: {.math-box}

@@ -367,7 +367,7 @@ Let $E$ be an extension field of a field $F$, and let $K$ be an extension field 
 
 **(i)** A finite extension $E$ of $F$ is an algebraic extension of $F$.
 
-**(ii)** $[E:F] = 1 \iff E = F$
+**(ii)** Let $E$ be a finite extension of $F$. Then $[E:F] = 1 \iff E = F$.
 
 **(iii)** If $E$ is a finite extension of $F$ and $K$ is a finite extension of $E$, then $K$ is a finite extension of $F$ and $[K:F] = [K:E][E:F]$.
 
@@ -381,22 +381,66 @@ $$[F_r:F_1] = [F_r:F_{r-1}][F_{r-1}:F_{r-2}] \cdots [F_2:F_1].$$
 :::
 
 ::: {.callout-note title="Proof" collapse="true" icon=false}
-**(i)**
+**(i)** Suppose that $[E:F] = n$. Then $E$ is a finite extension of degree $m$ over $F$, $E$ is a $n$-dimensional vector space over $F$. 
 
-**(ii)**
+Let $\alpha \in E$ with $\alpha \neq 0$. Then a subset $\{ 1, \alpha, \alpha^2, \dots, \alpha^n \}$ of $E$ is linearly dependent over $F$, which means that
 
-**(iii)**
+$$a_0 \cdot 1 + a_1 \cdot \alpha + \cdots + a_n \cdot \alpha^n = 0$$
 
-**(iv)**
+for some $a_0, a_1, \dots, a_n \in F$, not all zeros. Then $\alpha$ is a zero of $a_0 + a_1x + \cdots + a_nx^n \in F[x]$, which means that $\alpha$ is algebraic over $F$. Hence, $E$ is an algebraic extension of $F$.
 
-**(v)**
+**(ii)** If $[E:F] = 1$, then $E$ is a $1$-dimensional vector space with basis $\{ 1 \}$. Then for each $x \in E$, $x = a \cdot 1 = a$ for some $a \in F$, so $x \in F$. Hence, $E = F$.
+
+Suppose that $E = F$. Since $F$ is a $1$-dimensional vector space over $F$, $[E:F] = [F:F] = 1$.
+
+**(iii)** Suppose that $[E:F] = n$ and $[K:E] = m$. Let $\{ \alpha_1, \dots, \alpha_n \}$ be a basis for $E$ over $F$, and let $\{ \beta_1, \dots, \beta_m \}$ be a basis for $K$ over $E$. We claim that $\mathcal{B} = \{ \alpha_i\beta_j \mid 1 \le i \le n, 1 \le j \le m \}$ is a basis for $K$ over $F$.
+
+1. $\mathcal{B}$ is linearly independent over $F$.
+
+Suppose that $\displaystyle \sum_{i, j} c_{ij}\alpha_i \beta_j = 0$ for some $c_{ij} \in F$. Then we have
+
+$$\begin{align*}
+0 &= \sum_{i, j} c_{ij}\alpha_i \beta_j \\
+&= \sum_{j=1}^m \left( \sum_{i=1}^n c_{ij} \alpha_i \right) \beta_j,
+\end{align*}$$
+
+so $\displaystyle \sum_{i=1}^n c_{ij} \alpha_i = 0$ for each $j = 1, \dots, m$. It implies that $c_{ij} = 0$ for each $i = 1, \dots, n$ and $j = 1, \dots, m$. Hence, $\mathcal{B}$ is linearly independent over $F$.
+
+2. $\mathcal{B}$ spans $K$.
+
+Let $\gamma \in K$. Then $\displaystyle \gamma = \sum_{j=1}^m b_j \beta_j$ for some $b_j \in E$. For each $j = 1, \dots, m$, there exist $a_{1j}, \dots, a_{nj} \in F$ such that $\displaystyle b_j = \sum_{i=1}^n a_{ij} \alpha_i$. Hence, we have
+
+$$\begin{align*}
+\gamma &= \sum_{j=1}^m b_j \beta_j \\
+&= \sum_{j=1}^m \left( \sum_{i=1}^n a_{ij} \alpha_i \right) \beta_j \\
+&= \sum_{i, j} a_{ij} \alpha_i \beta_j,
+\end{align*}$$
+
+and therefore $\mathcal{B}$ spans $K$. Thus, $\mathcal{B}$ is a basis for $K$ over $F$ and
+
+$$[K:F] = mn = [K:E][E:F].$$
+
+
+**(iv)** It directly comes from induction.
+
+**(v)** Since $\beta \in F(\alpha)$ and $\alpha$ is algebraic over $F$, $\beta$ is algebraic over $F$ by Theorem 3 **(ii)**. Since $F(\beta)$ is the smallest subfield of $E$ containing $F$ and $\beta$, we have $F \le F(\beta) \le F(\alpha)$. Note that $F(\beta)$ and $F(\alpha)$ are finite extensions of $F$.
+
+We will show that $F(\alpha)$ is a finite extension of $F(\beta)$. Since $\alpha$ is algebraic over $F$ and $F \le F(\beta)$, $\alpha$ is algebraic over $F(\beta)$. Then $F(\alpha, \beta) = (F(\beta))(\alpha)$ is a finite dimensional vector space over $F(\beta)$. By Remark 2 **(i)**, $F(\alpha, \beta) = F(\alpha)$, so $F(\alpha)$ is a finite dimensional vector space over $F(\beta)$. Hence, $F(\alpha)$ is a finite extension of $F(\beta)$.
+
+Since $\deg(\alpha, F) = [F(\alpha):F], \deg(\beta, F) = [F(\beta):F]$ and $[F(\alpha):F] = [F(\alpha):F(\beta)] [F(\beta):F]$ by Theorem 4 **(iii)**, $\deg(\beta, F)$ divides $\deg(\alpha, F)$. $\blacksquare$
 :::
 
 ## Remark 2
-**(i)** The converse of Theorem 4 **(i)** does not hold in general, i.e., an algebraic extension of $F$ need not to be a finite extension of $F$.
+**(i)** Let $F \le E$, and let $\alpha \in E$ be algebraic over $F$. If $\beta \in F(\alpha)$, then $F(\alpha) = F(\alpha, \beta)$.
+
+**(ii)** The converse of Theorem 4 **(i)** does not hold in general, i.e., an algebraic extension of $F$ need not be a finite extension of $F$.
+
+**(iii)** A basis for $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ over $\mathbb{Q}$ is $\{ 1, \sqrt{2}, \sqrt{3}, \sqrt{6} \}$.
 
 ::: {.callout-note title="Proof" collapse="true" icon=false}
-Let $p_n$ be the $n$th prime number, i.e., 
+**(i)** Since $F(\alpha, \beta) = (F(\alpha))(\beta)$ is the smallest subfield of $E$ containing $F(\alpha)$ and $\beta$, we have $F(\alpha) \subset F(\alpha, \beta)$. Furthermore, since $F(\alpha, \beta)$ is the smallest subfield of $E$ containing $F, \alpha, \beta$ and $F(\alpha)$ contains $F, \alpha, \beta$, we have $F(\alpha, \beta) \subset F(\alpha)$. Hence, $F(\alpha) = F(\beta)$.
+
+**(ii)** Let $p_n$ be the $n$th prime number, i.e., 
 
 $$p_1 = 2, p_2 = 3, p_3 = 5, \cdots.$$
 
@@ -408,17 +452,44 @@ is an algebraic extension of $\mathbb{Q}$.
 
 Since $\sqrt{2}$ is algebraic over $\mathbb{Q}$ and $\deg(\sqrt{2}, \mathbb{Q}) = 2$, $\mathbb{Q}(\sqrt{2})$ is a $2$-dimensional vector space over $\mathbb{Q}$, so it is a finite extension of degree $2$ over $\mathbb{Q}$.
 
-Note that $\sqrt{3}$ is algebraic over $\mathbb{Q}(\sqrt{2}), \sqrt{3} \notin \mathbb{Q}(\sqrt{2})$ and $\deg(\sqrt{3}, \mathbb{Q}(\sqrt{2})) = 2$ because $x^2 -3 \in (\mathbb{Q}(\sqrt{2}))[x]$. Then $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ is a $2$-dimensional vector spaec over $\mathbb{Q}(\sqrt{2})$, so it is a finite extension of degree $2$ over $\mathbb{Q}(\sqrt{2})$.
+Note that $\sqrt{3}$ is algebraic over $\mathbb{Q}(\sqrt{2}), \sqrt{3} \notin \mathbb{Q}(\sqrt{2})$ and $\deg(\sqrt{3}, \mathbb{Q}(\sqrt{2})) = 2$ because $x^2 -3 \in (\mathbb{Q}(\sqrt{2}))[x]$. Then $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ is a $2$-dimensional vector space over $\mathbb{Q}(\sqrt{2})$, so it is a finite extension of degree $2$ over $\mathbb{Q}(\sqrt{2})$.
 
 By Theorem 4 **(iii)**, $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ is a finite extension of degree $4$ over $\mathbb{Q}$. By Theorem 4 **(i)**, it is an algebraic extension of $\mathbb{Q}$.
 
 Continuing this process inductively, we conclude that each $\mathbb{Q}(\sqrt{p_1}, \dots, \sqrt{p_n})$ is an algebraic extension of $\mathbb{Q}$.
 
-Let $\alpha \in \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5}, \dots)$. Then $\alpha \in \mathbb{Q}(\sqrt{p_1}, \dots, \sqrt{p_n})$ for some $n \in \mathbb{N}$, which is an algebraic extension of $\mathbb{Q}$. Hence, $f(\alpha) = 0$ for some nonzero $f(x) \in \mathbb{Q}[x]$, which means that $\alpha$ is algebraic over $\mathbb{Q}$. Thus, $\mathbb{Q} \left(\sqrt{2}, \sqrt{3}, \sqrt{5}, \dots \right)$ of $\mathbb{Q}$ is an algebraic extension of $\mathbb{Q}$, but not a finite extension. $\blacksquare$
+Let $\alpha \in \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5}, \dots)$. Then $\alpha \in \mathbb{Q}(\sqrt{p_1}, \dots, \sqrt{p_n})$ for some $n \in \mathbb{N}$, which is an algebraic extension of $\mathbb{Q}$. Hence, $f(\alpha) = 0$ for some nonzero $f(x) \in \mathbb{Q}[x]$, which means that $\alpha$ is algebraic over $\mathbb{Q}$. Thus, $\mathbb{Q} \left(\sqrt{2}, \sqrt{3}, \sqrt{5}, \dots \right)$ of $\mathbb{Q}$ is an algebraic extension of $\mathbb{Q}$, but not a finite extension.
+
+**(iii)** Note that a basis for $\mathbb{Q}(\sqrt{2})$ over $\mathbb{Q}$ is $\{ 1, \sqrt{2} \}$. We need to find a basis for $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ over $\mathbb{Q}(\sqrt{2})$.
+
+1. $\sqrt{3} \notin \mathbb{Q}(\sqrt{2})$, so $\mathbb{Q}(\sqrt{2}) \lneq \mathbb{Q}(\sqrt{2}, \sqrt{3})$.
+
+Let $\alpha = \sqrt{2} + \sqrt{3}$. Then
+
+$$\begin{align*}
+&\alpha - \sqrt{2} = \sqrt{3} \\
+\implies &\alpha^2 - 2\sqrt{2} \alpha + 2 = 3 \\
+\implies &\alpha^2 -1 = 2 \sqrt{2} \alpha \\
+\implies &\alpha^4 - 2\alpha^2 + 1 = 8 \alpha^2 \\
+\implies &\alpha^4 - 10\alpha^2 + 1 = 0,
+\end{align*}$$
+
+so $\alpha$ is a zero of $x^4 - 10x^2 + 1 \in \mathbb{Q}[x]$. Since $x^4 - 10x^2 + 1$ cannot be factored into two quadratic factors in $\mathbb{Q}[x]$, it is irreducible in $\mathbb{Q}$. Thus, $\irr(\sqrt{2} + \sqrt{3}, \mathbb{Q}) = x^4 - 10x^2 + 1$ and $\deg(\sqrt{2} + \sqrt{3}, \mathbb{Q}) = 4$, so $[\mathbb{Q}(\sqrt{2} + \sqrt{3}): \mathbb{Q}] = 4$. If $\sqrt{3} \in \mathbb{Q}(\sqrt{2})$, then $\mathbb{Q}(\sqrt{2}) = \mathbb{Q}(\sqrt{2}, \sqrt{3}) \ge \mathbb{Q}(\sqrt{2} + \sqrt{3})$, but 
+
+$$\begin{align*}
+2 &= [\mathbb{Q}(\sqrt{2}): \mathbb{Q}] \\
+&= [\mathbb{Q}(\sqrt{2}, \sqrt{3}): \mathbb{Q}(\sqrt{2} + \sqrt{3})][\mathbb{Q}(\sqrt{2} + \sqrt{3}) : \mathbb{Q}] \\
+&= [\mathbb{Q}(\sqrt{2}, \sqrt{3}): \mathbb{Q}(\sqrt{2} + \sqrt{3})] \cdot 4. \bigotimes
+\end{align*}$$
+
+Hence, $\sqrt{3} \notin \mathbb{Q}$.
+
+2. A basis for $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ over $\mathbb{Q}(\sqrt{2})$ is $\{ 1, \sqrt{3} \}$.
+
+Since $x^2 - 3 \in (\mathbb{Q}(\sqrt{2}))[x]$, $\sqrt{3}$ is algebraic over $\mathbb{Q}(\sqrt{2})$. Then $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ has a basis $\{ 1, \sqrt{3} \}$ over $\mathbb{Q}(\sqrt{2})$.
+
+Hence, $\mathbb{Q} \lneq \mathbb{Q}(\sqrt{2}) \lneq \mathbb{Q}(\sqrt{2}, \sqrt{3})$, and therefore a basis for $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ is $\{ 1, \sqrt{2}, \sqrt{3}, \sqrt{2} \cdot \sqrt{3} \}$. $\blacksquare$
 :::
-
-
-**(ii)**
 
 # Reference
 - John B. Fraleigh. (2004). A First Course in Abstract Algebra (7th ed.). Pearson.

@@ -85,7 +85,7 @@ Hence, $\alpha$ is a zero of $p(x)$ in $E$. $\blacksquare$
 $\mathbb{R}[x]/(x^2+1) \cong \mathbb{C}$
 :::
 
-위에서 언급했듯이, 실수체 $\mathbb{R}$에서 다항식 $x^2+1$의 영점 $i$가 포함되도록 확대체를 구성하면 우리가 아는 복소수체 $\mathbb{C}$가 됨을 구체적으로 보였다. 한편 아래에서 설명할 단순 확대체의 개념을 미리 끌고오면, 이러한 복소수체 $\mathbb{C}$는 $\mathbb{R}$과 허수 $i$를 포함하도록 하는 가장 작은 체인 것도 알 수 있다.
+위에서 언급했듯이, 실수체 $\mathbb{R}$에서 다항식 $x^2+1$의 영점 $i$가 포함되도록 확대체를 구성하면 우리가 아는 복소수체 $\mathbb{C}$가 됨을 구체적으로 보였다. 한편 아래에서 설명할 단순확대체의 개념을 미리 끌고오면, 이러한 복소수체 $\mathbb{C}$는 $\mathbb{R}$과 허수 $i$를 포함하도록 하는 가장 작은 체인 것도 알 수 있다. 다시 말해 $i$는 $\mathbb{R}$에서 대수적이므로 $\mathbb{R}(i) \cong \mathbb{C}$이다.
 
 ::: {.callout-note title="Proof" collapse="true" icon=false}
 Note that $x^2+1$ is irreducible over $\mathbb{R}$, so $\mathbb{R}[x]/(x^2+1)$ is a field. By Kronecker's theorem, there exists an imbedding $\phi: \mathbb{R} \to \mathbb{R}[x]/(x^2+1)$. Let $\alpha = x + (x^2+1) \in \mathbb{R}[x]/(x^2+1)$. Then we have
@@ -272,10 +272,12 @@ $$F(\alpha) = \begin{cases}
 
 ## Definition 4
 ::: {.math-box}
-An extension field $E$ of a field $F$ is called a ***simple extension*** of $F$ if $E = F(\alpha)$ for some $\alpha \in E$.
+An extension field $E$ of a field $F$ is called a ***simple extension*** of $F$ if $E = F(\alpha)$ for some $\alpha \in E$. 
+
+For $\alpha_1, \alpha_2 \in E$, we define $F(\alpha_1, \alpha_2) := (F(\alpha_1))(\alpha_2)$ which is the sames as $(F(\alpha_2))(\alpha_1)$. Inductively, we define $F(\alpha_1, \dots, \alpha_n) := (F(\alpha_1, \dots, \alpha_{n-1}))(\alpha_n)$ for $\alpha_1, \dots, \alpha_n \in E$.
 :::
 
-이렇게 기존 체 $F$에 $\alpha$를 첨가해서 만든 체 $E = F(\alpha)$를 $F$의 단순 확대체라고 부른다. 놀랍게도 단순 확대체 $F(\alpha)$는 $F$ 위에서의 벡터 공간이 되고, 이때 기저는 $\alpha$로 생성됨이 아래 정리에서 보장되어 있다.
+이렇게 기존 체 $F$에 $\alpha$를 첨가해서 만든 체 $E = F(\alpha)$를 $F$의 단순확대체라고 부른다. 놀랍게도 단순확대체 $F(\alpha)$는 $F$ 위에서의 벡터 공간이 되고, 이때 기저는 $\alpha$로 생성됨이 아래 정리에서 보장되어 있다.
 
 ## Theorem 3
 ::: {.math-box}
@@ -335,13 +337,63 @@ Therefore, there exist $b_0, b_1, \dots, b_n \in F$ such that $b_0 + b_1 \beta +
 :::
 
 ## Example 1
-예시로 체 $\mathbb{Z}_2$의 단순 확대체를 구해보자. 다항식 $p(x) = x^2+x+1 \in \mathbb{Z}_2[x]$는 $p(0) = 1 \neq 0, p(1) = 1 \neq 0$이므로 $\mathbb{Z}_2$의 기약다항식이다. 그러면 크로네커 정리에 의해 $p(x)$가 영점 $\alpha$를 갖도록 하는 $\mathbb{Z}_2$의 확대체 $E$가 존재하고, 자명하게 $p(x) = \mathrm{irr}(\alpha, \mathbb{Z}_2)$가 된다. 따라서 $\deg(\alpha, \mathbb{Z}_2) = 2$이고, 위 정리에 의해 
+예시로 체 $\mathbb{Z}_2$의 단순확대체를 구해보자. 다항식 $p(x) = x^2+x+1 \in \mathbb{Z}_2[x]$는 $p(0) = 1 \neq 0, p(1) = 1 \neq 0$이므로 $\mathbb{Z}_2$의 기약다항식이다. 그러면 크로네커 정리에 의해 $p(x)$가 영점 $\alpha$를 갖도록 하는 $\mathbb{Z}_2$의 확대체 $E$가 존재하고, 자명하게 $p(x) = \mathrm{irr}(\alpha, \mathbb{Z}_2)$가 된다. 따라서 $\deg(\alpha, \mathbb{Z}_2) = 2$이고, 위 정리에 의해 
 
 $$\mathbb{Z}_2(\alpha) = \{ b_0 + b_1 \alpha \mid b_0, b_1 \in \mathbb{Z}_2 \} = \{ 0, 1, \alpha, 1+\alpha \}$$
 
-가 성립한다. 즉 단순 확대체 $\mathbb{Z}_2(\alpha)$는 원소의 개수가 유한 개인 유한체이다. 따라서 군에서 했던 것처럼 연산의 결과를 아래와 같이 테이블로 나타낼 수 있다.
+가 성립한다. 즉 단순확대체 $\mathbb{Z}_2(\alpha)$는 원소의 개수가 유한 개인 **유한체 (finite field)**이다. 따라서 군에서 했던 것처럼 연산의 결과를 아래와 같이 테이블로 나타낼 수 있다.
 
 ![](table.png)
+
+# Algebraic Extension
+## Definition 4
+::: {.math-box}
+Let $E$ be an extension field of a field $F$.
+
+**(i)** $E$ is called an ***algebraic extension*** of $E$ if every element in $E$ is algebraic over $F$. Sometimes, we say that $E$ is ***algebraic over*** $F$.
+
+**(ii)** $E$ is called a ***finite extension of degree $n$ over $F$*** if $E$ is a vector space over $F$ with dimension $n$. We denote the degree $n$ of $E$ over $F$ as $[E:F] = n$.
+:::
+
+앞선 정리 3에서는 대수적 원소 $\alpha$를 가지고 필드 $F$의 단순확대체 $F(\alpha)$를 만들면 $F(\alpha)$는 벡터공간이 되고 기저는 $\alpha$로 생성됨을 보였고, 나아가 $F(\alpha)$의 모든 원소는 $F$에서 대수적임을 보였다.
+
+위 정의에서는 이러한 두 성질을 분리해서, 각 성질을 갖는 확대체만을(이제 단순확대체일 필요는 없다) 따로 정의해주었다. 즉 확대체 $E$의 모든 원소가 $F$에서 대수적이면 ***대수적 확대체(algebraic extension)***라고 부르고, $E$가 $n$차원 벡터공간이면 $n$차 ***유한확대체(finite extension)***라고 부른다.
+
+한편 군론에서 위수(order)가 유한한 유한군에 대해서 라그랑주 정리(Lagrange's Theorem)가 성립했던 것처럼, 현재 우리가 다루는 유한체에 대해서도 라그랑주 정리와 유사한 내용이 성립한다.
+
+## Theorem 4
+::: {.math-box}
+Let $E$ be an extension field of a field $F$, and let $K$ be an extension field of $E$. That is, $F \le E \le K$.
+
+**(i)** A finite extension $E$ of $F$ is an algebraic extension of $F$.
+
+**(ii)** $[E:F] = 1 \iff E = F$
+
+**(iii)** If $E$ is a finite extension of $F$ and $K$ is a finite extension of $E$, then $K$ is a finite extension of $F$ and $[K:F] = [K:E][E:F]$.
+
+![](finite_extension.png)
+
+**(iv)** Let $F_1, \dots, F_r$ be fields such that $F_{i+1}$ is a finite extension of $F_i$ for each $i = 1, \dots, n-1$. Then $F_r$ is a finite extension of $F_1$ and
+
+$$[F_r:F_1] = [F_r:F_{r-1}][F_{r-1}:F_{r-2}] \cdots [F_2:F_1].$$
+
+**(v)** Let $\alpha \in E$ be algebraic over $F$, and let $\beta \in F(\alpha)$. Then $\deg(\beta, F)$ divides $\deg(\alpha, F)$.
+:::
+
+::: {.callout-note title="Proof" collapse="true" icon=false}
+**(i)**
+
+**(ii)**
+
+**(iii)**
+
+**(iv)**
+
+**(v)**
+:::
+
+## Remark 2
+**(i)** The converse of Theorem 4 **(i)** does not hold in general, i.e., an algebraic extension of $F$ need not to be a finite extension of $F$.
 
 # Reference
 - John B. Fraleigh. (2004). A First Course in Abstract Algebra (7th ed.). Pearson.

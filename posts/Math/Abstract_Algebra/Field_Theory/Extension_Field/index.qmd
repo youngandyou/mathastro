@@ -395,5 +395,30 @@ $$[F_r:F_1] = [F_r:F_{r-1}][F_{r-1}:F_{r-2}] \cdots [F_2:F_1].$$
 ## Remark 2
 **(i)** The converse of Theorem 4 **(i)** does not hold in general, i.e., an algebraic extension of $F$ need not to be a finite extension of $F$.
 
+::: {.callout-note title="Proof" collapse="true" icon=false}
+Let $p_n$ be the $n$th prime number, i.e., 
+
+$$p_1 = 2, p_2 = 3, p_3 = 5, \cdots.$$
+
+We will show that the field
+
+$$\mathbb{Q} \left(\sqrt{2}, \sqrt{3}, \sqrt{5}, \dots \right) := \bigcup_{n=1}^\infty \mathbb{Q}(\sqrt{p_1}, \dots, \sqrt{p_n})$$
+
+is an algebraic extension of $\mathbb{Q}$.
+
+Since $\sqrt{2}$ is algebraic over $\mathbb{Q}$ and $\deg(\sqrt{2}, \mathbb{Q}) = 2$, $\mathbb{Q}(\sqrt{2})$ is a $2$-dimensional vector space over $\mathbb{Q}$, so it is a finite extension of degree $2$ over $\mathbb{Q}$.
+
+Note that $\sqrt{3}$ is algebraic over $\mathbb{Q}(\sqrt{2}), \sqrt{3} \notin \mathbb{Q}(\sqrt{2})$ and $\deg(\sqrt{3}, \mathbb{Q}(\sqrt{2})) = 2$ because $x^2 -3 \in (\mathbb{Q}(\sqrt{2}))[x]$. Then $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ is a $2$-dimensional vector spaec over $\mathbb{Q}(\sqrt{2})$, so it is a finite extension of degree $2$ over $\mathbb{Q}(\sqrt{2})$.
+
+By Theorem 4 **(iii)**, $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ is a finite extension of degree $4$ over $\mathbb{Q}$. By Theorem 4 **(i)**, it is an algebraic extension of $\mathbb{Q}$.
+
+Continuing this process inductively, we conclude that each $\mathbb{Q}(\sqrt{p_1}, \dots, \sqrt{p_n})$ is an algebraic extension of $\mathbb{Q}$.
+
+Let $\alpha \in \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5}, \dots)$. Then $\alpha \in \mathbb{Q}(\sqrt{p_1}, \dots, \sqrt{p_n})$ for some $n \in \mathbb{N}$, which is an algebraic extension of $\mathbb{Q}$. Hence, $f(\alpha) = 0$ for some nonzero $f(x) \in \mathbb{Q}[x]$, which means that $\alpha$ is algebraic over $\mathbb{Q}$. Thus, $\mathbb{Q} \left(\sqrt{2}, \sqrt{3}, \sqrt{5}, \dots \right)$ of $\mathbb{Q}$ is an algebraic extension of $\mathbb{Q}$, but not a finite extension. $\blacksquare$
+:::
+
+
+**(ii)**
+
 # Reference
 - John B. Fraleigh. (2004). A First Course in Abstract Algebra (7th ed.). Pearson.

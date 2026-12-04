@@ -9,17 +9,116 @@ categories:
 
 # Surface
 ## Definition 1
+::: {.math-box}
 **(i)** Let $M \subset \mathbb{R}^3$. By considering the Euclidean metric space $\mathbb{R}^3$, we endow $M$ the subspace topology. Then each basis element in $M$ is of the form $M \cap B_\varepsilon(p)$ for some $\varepsilon > 0$ and $p \in M$, and we call each basis element the $\varepsilon$-neighborhood of $p$.
 
 **(ii)** A function $f: M \to \mathbb{R}^2$ is said to be ***continuous at*** $p \in M$ if for each open set $U$ in $\mathbb{R}^2$ with $f(p) \in U$, there exists a $\varepsilon$-neighborhood $V$ of $p$ such that $f(V) \subset U$.
 
 **(iii)** A coordinate patch $\mathbf{x} : U \to \mathbb{R}^3$ is said to be ***proper*** if the inverse function $x^{-1}: \mathbf{x}(U) \to U$ is continuous at each point of $\mathbf{x}(U)$.
 
+**(iv)** A subset $M$ of $\mathbb{R}^3$ is called a ***surface*** in $\mathbb{R}^3$ if
+
+1. For each point $p \in M$, there is a proper coordinate patch $\mathbf{x}:U \to \mathbb{R}^3$ such that $p \in \mathbf{x}(U) \subset M$.
+
+2. For two coordinate patches $\mathbf{x}:U \to \mathbb{R}^3, \mathbf{y} : V \to \mathbb{R}^3$ with $W := \mathbf{x}(U) \cap \mathbf{y}(V) \neq \emptyset$, the map $y^{-1} \circ \mathbf{x} : x^{-1}(W) \to y^{-1}(W)$ is a coordinate transformation.
+
+![](surface.png)
+
+**(v)** Let $M$ be a surface in $\mathbb{R}^3$. We say that the collection
+
+$$\{ \mathbf{x}_j: U_j \to \mathbb{R}^3 \mid \mathbf{x}_j \text{ is a proper coordinate patch} \}$$ 
+
+***covers*** $M$ if $\displaystyle \bigcup \mathbf{x}_j(U_j) = M$.
+:::
+
 좌표조각사상이 **고유하다(proper)**는 말은 사실상 $\mathbf{x}$가 열린사상(open map)이라는 말과 동일하고, 이는 다시 말해 $\mathbf{x}$의 축소사상이 위상동형사상(homeomorphism)이 되어서 $U \cong \mathbf{x}(U)$이 된다는 말과 같다. 즉 위상수학적으로 보면 평면에 속해있던 오픈셋 $U$를 적당히 주물러서 공간 상의 곡면 $\mathbf{x}(U)$가 되게 한다는 말로 볼 수 있다.
 
-한편 고유하지 않은 예는 주무르되 너무 과하게 주무르는 경우인데, 아래 예시는 평면을 구부려서 아예 붙여버렸고 이런 경우 자명하게 역함수의 연속성이 깨지게 된다.
+한편 고유하지 않은 예는 주무르되 너무 과하게 주무르는 경우인데, 아래 예시는 평면을 구부려서 아예 붙여버렸고 이런 경우 자명하게 역함수의 연속성이 깨지게 된다. 
 
 ![](proper.png)
+
+다시 말해 우리는 "적당히 좋은" 곡면만 다루는 것으로 논의를 한정하려고 한다. 이 적당히 좋은 곡면이라하면 위 정의와 같이, 각 점 $p \in M$에서 고유한 좌표조각사상이 존재해서 $M$ 위에서의 $p$의 근방을 잘 포함하도록 하고, 겹치는 부분에서 매개변수화가 잘 정의되도록 만들어진 대상을 의미한다.
+
+## Example 1
+::: {.math-box}
+**(i)** 예시로써 $S^2$가 곡면임을 보여보자. 먼저 좌표공간상의 $xy$ 평면 위 디스크 $D_1$에 대해서
+
+$$\mathbf{x}(u_1, u_2) = \left(u_1, u_2, \sqrt{1 - u_1^2 - u_1^2} \right), \forall (u_1, u_2) \in D_1$$
+
+으로 정의하면 북반구를 표현할 수 있고, 이는 정사영의 역함수이다. 이때 이미지가 북극점 $(0,0,1)$을 포함한다는 의미에서 $\mathbf{x}_{(0,0,1)}$이라고 표기하고, 이 함수는 자명하게 좌표조각사상이 된다. 이제 나머지 다섯 개의 꼭짓점(?)에 대해서도 동일한 좌표조각사상을 정의해 줄 수 있고, 다음과 같이 주어진다.
+
+$$\begin{align*}
+\mathbf{x}_{(0, 0, 1)}(u_1, u_2) &= (u_1, u_2, \sqrt{1 - u_1^2 - u_2^2}) \\
+\mathbf{x}_{(0, 0, -1)}(u_1, u_2) &= (u_1, u_2, - \sqrt{1 - u_1^2 - u_2^2}) \\
+\mathbf{x}_{(0, 1, 0)}(u_1, u_2) &= (u_1, \sqrt{1 - u_1^2 - u_2^2}, u_2) \\
+\mathbf{x}_{(0, -1, 0)}(u_1, u_2) &= (u_1, -\sqrt{1 - u_1^2 - u_2^2}, u_2) \\
+\mathbf{x}_{(1, 0, 0)}(u_1, u_2) &= (\sqrt{1 - u_1^2 - u_2^2}, u_1, u_2) \\
+\mathbf{x}_{(-1, 0, 0)}(u_1, u_2) &= (-\sqrt{1 - u_1^2 - u_2^2}, u_1, u_2)
+\end{align*}$$
+
+이 여섯 개의 좌표조각사상으로 $S^2$를 모두 덮을 수 있고, 이로써 곡면의 첫번째 조건이 충족된다.
+
+두번째 조건으로 이 사상들 간의 변환이 자유로워야 한다. 예시로 $\mathbf{x}_{(0,0,1)}$과 $\mathbf{x}_{(0,1,0)}$의 경우를 계산해보자. 우선 두 사상의 이미지가 겹치는 부분은 아래 사진과 같이 구를 사등분했을 때 나오는 껍질 중 하나이다. 
+
+![](s2.png)
+
+이 부분의 역상은 각각 평면에 속한 오픈 디스크의 반쪽짜리이고, 이 도메인들에서 정의되는 함수 $x^{-1}_{(0,1,0)} \circ \mathbf{x}_{(0,0,1)}$는 다음과 같다.
+
+$$(x^{-1}_{(0,1,0)} \circ \mathbf{x}_{(0,0,1)})(u_1, u_2) = (u_1, \sqrt{1-u_1^2-u_2^2})$$
+
+이 함수는 자명하게 좌표 변환(coordinate transformation)이다. 이러한 방법으로 다른 모든 경우 또한 동일하게 체크할 수 있고, 따라서 구 $S^2$는 곡면이다.
+
+**(ii)** Consider the coordinate patch $\mathbf{x}: \mathbb{R}^2 \to \mathbb{R}^3$ defined by $\mathbf{x}(u_1, u_2) = (u_1, u_2, 0)$. Then $\mathbf{x}$ covers the plane $\mathbb{R}^2$ trivially, so $\mathbb{R}^2$ is a surface.
+
+**(iii)** If $M$ is a simple surface with $M = \mathbf{x}(U)$ for some coordinate patch $\mathbf{x}: U \to \mathbb{R}^3$, then $M$ is a surface.
+:::
+
+## Theorem 1
+::: {.math-box}
+Let $M = \{ (x, y, z) \in \mathbb{R}^3 \mid f(x, y, z) = 0 \}$. If $f: \mathbb{R}^3 \to \mathbb{R}$ is a differentiable function such that $\nabla f = [f_x \,\, f_y \,\, f_z]^\mathsf{T} \neq \mathbf{0}$ at all points of $M$, then $M$ is a surface.
+:::
+
+# First Fundamental Form
+## Definition 2
+::: {.math-box}
+**(i)** The ***tangent space*** $T_pM$ of a surface $M$ at $p \in M$ is the set 
+
+$$T_pM = \{ \text{all tangent vectors to } M \text{ at } p \}.$$
+
+In fact, this is the same as the tangent plane at $P$ to any of the coordinate patches whose image contains $P$.
+
+**(ii)** Let $M$ be a surface, and let $\mathbf{x}: U \to \mathbb{R}^3$ be a coordinate patch about $p \in M$. The ***coefficients of the Riemannian metric*** (or the ***metric coefficients***) is a function $g_{ij}: U \to \mathbb{R}$ defined by
+
+$$g_{ij}(u_1, u_2) = \langle \mathbf{x}_i(u_1, u_2), \mathbf{x}_j(u_1, u_2) \rangle,$$
+
+or simply $g_{ij} = \langle \mathbf{x}_i, \mathbf{x}_j \rangle$. The ***first fundamental form*** of the surface $M$ is the bilinear form on $T_pM$ given by $g_{ij}$ with resepct to the basis $\{ \mathbf{x}_1, \mathbf{x}_2 \}$.
+:::
+
+좌표공간 $\mathbb{R}^3$에서 우리는 기저 $\{ \mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3 \}$를 사용해왔다. 이 기저는 평평한 공간인 $\mathbb{R}^3$에서 기하학을 하기에 최적화된 좋은 기저이지만, 곡면 위에서 커브를 다루거나 거리를 재는 등의 기하적인 행위를 할 때 사용하기에는 다소 부적절하다. 예컨대 곡면 위에서의 곡선의 길이를 재기 위해서는 곡면 위에서 매개변수화된 곡선의 속도 벡터의 크기를 적분해야 한다. 벌써 여기서부터 문제가 생기는데, 크기를 잰다는 것은 곧 내적을 해야한다는 의미이고, 내적은 기저로 표현된 좌표들의 곱셈으로 얻어진다. 따라서 주어진 곡면에서부터 기저를 뽑아내서 사용할 수 있다면 좀 더 논의가 편해지지 않을까 하는 생각을 할 수 있고, 이를 구체화시킨 것이 **제 1 형식(fisrt fundamental form)**이다.
+
+곡면 $M$과 그 위의 점 $p \in M$이 주어졌을 때 적당한 좌표조각사상 $\mathbf{x}:U \to \mathbb{R}^3$가 존재해서 그 이미지가 $p$를 포함한다고 하자. 이때 접평면 $T_pM$에서 접벡터 $\mathbf{X}, \mathbf{Y}$를 들고오자. 이때 접평면은 기저 $\{ \mathbf{x}_1, \mathbf{x}_2 \}$로 생성되므로 접벡터를 이 기저로 표현할 수 있다.
+
+$$\begin{align*}
+\mathbf{X} &= X_1 \mathbf{x}_1 + X_2 \mathbf{x}_2 \\
+\mathbf{Y} &= Y_1 \mathbf{x}_1 + Y_2 \mathbf{x}_2
+\end{align*}$$
+
+이제 두 벡터의 내적은 다음과 같이 계산된다.
+
+$$\begin{align*}
+\langle \mathbf{X}, \mathbf{Y} \rangle &= \langle X_1 \mathbf{x}_1 + X_2 \mathbf{x}_2, Y_1 \mathbf{x}_1 + Y_2 \mathbf{x}_2 \rangle \\
+&= X_1Y_1 \langle \mathbf{x}_1, \mathbf{x}_1 \rangle + X_1Y_2 \langle \mathbf{x}_1, \mathbf{x}_2 \rangle \\
+&+ X_2Y_1 \langle \mathbf{x}_2, \mathbf{x}_1 \rangle + X_2Y_2 \langle \mathbf{x}_2, \mathbf{x}_2 \rangle \\
+&= \sum_{i, j = 1}^2 X_i Y_j \langle \mathbf{x}_i, \mathbf{x}_j \rangle \\
+&= \sum_{i, j = 1}^2 X_i g_{ij} Y_j
+\end{align*}$$
+
+따라서 $g_{ij}$라는 함수를 통해 새로운 이차형식을 유도해 낼 수 있음을 알 수 있다.
+
+## Remark 1
+**(i)** The metric coefficient $g_{ij}$ is the standard inner product $\langle \cdot, \cdot \rangle : \mathbb{R}^3 \times \mathbb{R}^3 \to \mathbb{R}$ restricted to $T_pM$. That is, $g_{ij} = \langle \cdot, \cdot \rangle \Big \vert_{T_pM \times T_pM} : T_pM \times T_pM \to \mathbb{R}$.
+
+**(ii)** The matrix $[g_{ij}]$ is the representation of the restricted inner product with respect to the basis $\{ \mathbf{x}_1, \mathbf{x}_2 \}$. Thus, $[g_{ij}]$ is a invertible symmetric positive definite matrix.
 
 # Reference
 - R. S. Millman and G. D. Parker, Elements of Differential Geometry, Prentice-Hall, 1977.

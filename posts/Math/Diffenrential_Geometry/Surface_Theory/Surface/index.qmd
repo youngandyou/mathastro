@@ -70,7 +70,7 @@ $$(x^{-1}_{(0,1,0)} \circ \mathbf{x}_{(0,0,1)})(u_1, u_2) = (u_1, \sqrt{1-u_1^2-
 
 **(ii)** Consider the coordinate patch $\mathbf{x}: \mathbb{R}^2 \to \mathbb{R}^3$ defined by $\mathbf{x}(u_1, u_2) = (u_1, u_2, 0)$. Then $\mathbf{x}$ covers the plane $\mathbb{R}^2$ trivially, so $\mathbb{R}^2$ is a surface.
 
-**(iii)** If $M$ is a simple surface with $M = \mathbf{x}(U)$ for some coordinate patch $\mathbf{x}: U \to \mathbb{R}^3$, then $M$ is a surface.
+**(iii)** **(Simple Surface)** If $M = \mathbf{x}(U)$ for some proper coordinate patch $\mathbf{x}: U \to \mathbb{R}^3$, then $M$ is a surface.
 :::
 
 ## Theorem 1

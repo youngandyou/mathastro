@@ -29,6 +29,7 @@ def find_qmd_files(dir_path):
     return qmd_files
 
 def parse_frontmatter_categories(content):
+    content = content.lstrip("\ufeff")
     match = re.match(r"^---\r?\n([\s\S]*?)\r?\n---", content)
     if not match:
         return []
@@ -71,7 +72,7 @@ def count_posts():
 
     for file_path in qmd_files:
         try:
-            with open(file_path, "r", encoding="utf-8") as f:
+            with open(file_path, "r", encoding="utf-8-sig") as f:
                 content = f.read()
         except UnicodeDecodeError:
             with open(file_path, "r", encoding="cp949", errors="ignore") as f:

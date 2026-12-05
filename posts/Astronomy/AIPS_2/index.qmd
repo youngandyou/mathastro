@@ -187,7 +187,141 @@ extdest
 
 ---
 
-## 2.3. Possm 
+## 2.3. NX table 
+
+- 데이터를 불러오고 관측 시간, 천체, scan 및 visibility 등에 대한 정보를 가져와야 한다. 
+- 이를 위해서 NX table을 형성해야 한다. 이는 다음과 같이 수행할 수 있다.
+
+::: {.codeblock name="AIPS" stage="NX table"}
+```AIPS 
+default indxr 
+task 'indxr'
+getn 2 
+	# NX table을 형성할 카탈로그 번호
+infile ''
+	# 외부 입력 파일 지정, 일반적으로 공백으로 둠
+cparm 0 
+	# cparm parameter 초기화
+cparm(3) 0.05 
+	# visibility 사이의 시간 간격(scan 간격)을 0.05초로 둠
+go
+```
+
+:::
+
+- 위와 같이 수행하면 NX table과 CL table이 형성된 것을 확인할 수 있다.
+
+<div height="2rem"></div>
+
+- NX table로 얻어낸 다양한 정보를 txt 파일로 볼 수 있는 방법이 있다. 이는 다음과 같이 실행하고 AIPS를 실행 중인 폴더에서 볼 수 있다.
+
+::: {.codeblock name="AIPS" stage="vlbautill"}
+```AIPS 
+run vlbautil 
+getn 2
+docrt -1
+	# 파일 출력으로 내보냄
+outprint 'PWD:vlbasum.txt 
+	# 텍스트 파일 이름 설정
+vlbasumm 
+```
+
+:::
+
+- 실행 결과, "PWD"로 지정된 폴더에 "vlbasum.txt" 파일이 형성된 것을 확인할 수 있다. 
+- 위와 같이 기본 `task` 외에 여러 명령을 하나의 작업 단위로 묶어둔 `procedure`를 불러와 사용할 수도 있다.
+
+---
+
+## 2.4. uvplt 
+
+- task `uvplt`를 이용하여 관측 데이터에서 특정 천체에 대한 uv-coverage, 진폭 vs uv distance, 위상 vs uv distance를 그릴 수 있다.
+- 우선, uv-coverage를 그리는 코드는 다음과 같다:
+
+::: {.codeblock name="AIPS" stage="uvplt - uv-coverage"}
+```AIPS 
+default uvplt 
+task 'uvplt'
+getn 2
+stokes ''
+	# 편광 성분 설정, 빈칸이면 기본 값을 이용함
+freqid 1 
+	# FQ table에 등록된 주파수 중 몇 번째 주파수 setup을 쓸지 결정
+bif 1
+eif 1
+bchan 128
+echan 128
+source 'NRAO530' ''
+	# 천체 선택
+bparm 0
+bparm 6,7,2,0
+docalib -1 
+	# calibration table (CL table)을 사용하지 않음
+dotv -1
+	# AIPSTV에 결과를 출력하지 않음
+go
+```
+
+::: 
+
+- 참고로 위에서 IF와 channel 수를 특정 지점만 한 이유는 전체에 대해서 그리면 시간이 매우 오래걸리기 때문이다. (궁금하면 숫자를 바꿔서 해봐도 좋다)
+- 만약, 출력한 그림의 비율이 맞지 않다면, `bparm(10) 2`, `xyratio 1`과 같은 설정을 추가하면 된다.
+- 진폭 vs uv distance를 그리기 위해서 다음과 같이 실행한다: 
+
+::: {.codeblock name="AIPS" stage="uvplt - amp vs uvdis"}
+```AIPS 
+tget uvplt 
+	# 이전의 uvplt 정보를 모두 가져옴
+bparm 0 
+	# 진폭 vs uv distance를 그림
+go
+```
+
+::: 
+
+- 위상 uv distance를 그리기 위해서 다음과 같이 실행한다:
+
+::: {.codeblock name="AIPS" stage="uvplt - phase vs uvdis"}
+```AIPS 
+tget uvplt 
+bparm 0 2 0
+go
+```
+
+::: 
+
+위와 같이 실행했다면, 총 3개의 PL table이 생성됬을 것이다. 이 테이블을 "PWD"에 보려면 다음과 같이 ps 파일로 바꿔줘야 한다.
+
+::: {.codeblock name="AIPS" stage="lwpla"}
+```AIPS 
+default lwpla 
+task 'lwpla'
+getn 2
+plver 1
+	# 출력할 첫 번째 PL table 번호
+inver 3
+	#  출력할 마지막 PL table 번호
+outfile 'PWD:uvplt.ps
+go
+```
+
+::: 
+
+- 실행 결과, "PWD"로 지정한 폴더에 "uvplt.ps" 파일이 형성된 것을 볼 수 있다. 
+- 위와 같은 방법은 다른 task로도 얻어낸 PL table에 대해서도 적용할 수 있다. 그 경우, 입력 숫자만 확인해서 바꿔주면 된다.
+- 만약, ps 파일 뷰어가 있다면 바로 볼 수 있다. 뷰어가 없다면 pdf 파일로 바꿔서 볼 수 있다:
+
+::: {.codeblock name="bash" stage="ps2pdf"}
+``` 
+ps2pdf 파일이름.ps 파일이름.pdf 
+ps2pdf uvplt.ps uvplt.pdf
+```
+
+::: 
+
+---
+
+## 2.5. Possm 
 
 - `task 'possm'`은 관측 데이터를 위상, 진폭 vs IF 별로 확인할 수 있게 해주는 기능을 한다. 
   - 전파 천문학의 visibility 스펙트럼을 그린다고 생각해도 된다. 
@@ -250,6 +384,31 @@ baseline 8
 ```
 
 :::
+
+---
+
+## 2.6. vplot 
+
+- vplot은 visibility 진폭과 위상을 시간에 따라 볼 수 있는 그림이다. 다음과 같이 수행할 수 있다:
+
+::: {.codeblock name="AIPS" stage="vplot"}
+```aips 
+default vplot 
+task 'vplot'
+getn 2
+source 'NRAO530' ''
+bparm 0
+(bparm(2) 2) 
+	# y축에 위상을 둠
+nplots 4
+dotv -1
+go
+```
+
+::: 
+
+- 이후에 배우겠지만, `docalib 1`, `doband 1` 옵션을 통해서 데이터를 보정한 후, vplot도 그릴 수 있다.
+
 
 ---
 

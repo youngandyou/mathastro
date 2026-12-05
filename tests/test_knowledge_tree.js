@@ -75,7 +75,7 @@ function readPublishedPosts(directory = new URL("posts/", project), relative = "
       continue;
     }
     if (!entry.isFile || !entry.name.endsWith(".qmd")) continue;
-    const content = Deno.readTextFileSync(new URL(encodeURIComponent(entry.name), directory));
+    const content = Deno.readTextFileSync(new URL(encodeURIComponent(entry.name), directory)).replace(/^\uFEFF/, "");
     const metadata = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
     if (!metadata || /^draft:\s*true\s*$/m.test(metadata)) continue;
     const block = metadata.match(/^categories:\s*\n((?:[ \t]+[^\n]*\n?)*)/m)?.[1];

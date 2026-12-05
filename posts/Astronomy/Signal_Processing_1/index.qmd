@@ -29,3 +29,85 @@ categories:
 # 2. Correlation 
 
 - Correlation은 한국어로 "상관처리"라고도 표현한다. 하지만, 여기서는 편의상 correlation이라고 이야기하겠다.
+- 간섭계에서 각 안테나는 시간에 따라 변하는 전압 신호를 받는다. 
+- 안테나 $i$ 가 받은 신호를 $x_i(t)$ 라고 하자. 그러면 **auto-correlation**은 한 안테나의 신호를 자기 자신과 correlation시키는 것이다: 
+
+$$
+R_{ii}(\tau) = <x_i(t)x_i(t-\tau)> \tag{2.1}
+$$
+
+
+- 만약, $\tau = 0$ 이면, 
+$$
+R_{ii} (0) = <x_i^2(t)> \tag{2.2}
+$$
+
+- 식 (2.2)는 해당 안테나가 받은 평균 power에 해당한다. 
+- 반면, **cross-correlation**은 서로 다른 두 안테나를 correlation 시키는 것이다:
+$$
+R_{ij}(\tau) = <x_i(t)x_j(t-\tau)> \tag{2.3}
+$$
+
+---
+
+## 2.1. Cross-Correlation 
+
+- correlation에 대해서 좀 더 깊은 이해를 해보자. 
+- **cross-correlation**은 convolution과 매우 유사한 연산이지만, kernel이 시간 반전(time-reversed)되지 않는다는 점에서 차이가 있다. 
+	- 어떤 kernel $h(t)$ 에 대한 시간 반전 결과는 $h(-t)$ 이다. 
+	- convolution은 "kernel을 신호에 적용했을 때, 출력이 무엇인가?"를 알고 싶어하는 연산이다. 반면, cross-correlation은 "두 신호가 얼마나 비슷하며, 얼마만큼 시간적으로 어긋나 있는가?"를 알고 싶어하는 연산이다. 
+	- 예를 들어, 신호가 $x = [0,1,3,2,0]$ 과 같이 존재할 때, kernel은 $h = [1,3,2]$ 이다. cross-correlation은 $[1,3,2]$ 를 그대로 이동시키면서 "어디에서 $x$ 와 가장 비슷한지"를 찾는다. 
+	- 그러므로, cross-correlation에서는 별도의 시간 반전이 나타나지 않는다. 
+- cross-correlation은 오각형 별 기호 $\star$ 로 표기되며, 다음과 같이 정의된다:
+
+$$
+(f \star g)(\tau) \equiv \int_{-\infty}^{\infty} f(t) g(t - \tau) \, dt \tag{2.4}
+$$
+
+- $t$: 적분하면서 사라지는 dummy variable로 실제 시간축을 훑는 변수이다. 
+- $\tau$: 두 신호를 서로 얼마나 이동시켰는지를 나타내는 time lag
+
+<div style="height: 2rem;"></div>
+
+- cross-correlation은 convolution과 달리 곱의 정리가 성립하지 않는다: 
+
+$$
+f(x) \star g(x) \neq g(x) \star f(x) \tag{2.5}
+$$
+
+- **cross-correlation theorem**: 두 함수의 cross-correlation에 대한 푸리에 변환은 각 함수의 개별 푸리에 변환의 곱과 같으며, 이때 함수 중 하나는 complex conjugated된다:
+
+$$
+f \star g \Leftrightarrow \overline{F} \cdot G \tag{2.6}
+$$
+
+- **Auto-correlation**: $f \star f$ 인 cross-correlation의 특수한 경우로 **위너-킨친 정리(Wiener-Khinchin theorem)** 로도 알려진다:
+
+$$
+f \star f \Leftrightarrow \overline{F} \cdot F = |F|^2 \tag{2.7}
+$$
+
+- 즉, auto-correlation의 푸리에 변환은 power spectrum이며, 역으로 auto-correlation은 power spectrum의 역푸리에 변환이다. 
+	- cross-correlation으로 얻은 power를 **cross-power**라고 하며, auto-correlation으로 얻은 power를 **total-power**라고 한다. 
+- 많은 전파 천문학 기기들이 이 정리를 이용하여 auto-correlation을 통해 power spectrum을 계산한다.
+- 아래의 도표는 함수, 함수의 푸리에 변환, auto-correlation 및 power spectrum 사이의 관계를 요약한다.
+
+![**그림**: 출처 [1]](correlation.png)
+
+---
+
+## 2.2. Correlation Discussion 
+
+- cross-correlation과 auto-correlation의 차이는 $\tau$ 에 의해서 나타난다. 
+	- 먄악 같은 안테나라고 하면, $\tau$ 가 projected baseline, 고도에 의존하기 때문에 baseline마다 cross-power는 모두 다르다. 반면, $\tau = 0$ 이면 baseline마다 auto-power는 모두 같게 된다. 
+	- 위와 같은 측면에서 cross-power는 (un)resolved power, total-power는 unresolved power라고 볼 수 있다. 이러한 차이는 baseline 의존성에서 기인한다. 
+- cross-correlation은 간섭계와 구경 합성 영상 제작에 광범위하게 사용되며, 잡음 속에서 미세한 신호를 검출하기 위한 데이터의 정합 필터링(Matched filtering)을 수행하는 데도 사용된다.
+
+
+---
+
+# References 
+
+- $1.$ [Essential Radio Astronomy. (2018, October 25). Appendix A Fourier transforms](https://www.cv.nrao.edu/~sransom/web/A1.html)
+
+

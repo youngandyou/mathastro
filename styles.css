@@ -68,6 +68,10 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.3;
 }
 
+h2 {
+  border-bottom: none !important;
+}
+
 /* Suppress Quarto default title block header on index page */
 main.column-page > #title-block-header,
 main.column-page-left > #title-block-header,

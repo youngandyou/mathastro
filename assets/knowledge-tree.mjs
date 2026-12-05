@@ -153,10 +153,10 @@ const i18n = {
     atlasTitle: "지식의 별자리",
     atlasHint: "탐험하고 싶은 별자리를 골라 보세요.",
     topicsHint: "이어진 세부 별자리 가운데 탐험하고 싶은 주제를 골라 보세요.",
-    mapHint: "중심 별자리 주위를 떠도는 글에 마우스를 올리거나 클릭해 탐험해 보세요.",
+    mapHint: "별을 선택하거나 추천 순서에 따라 글을 읽어 보세요.",
     orderKicker: "운영진 추천",
     orderTitle: "추천 순서",
-    hudIdle: "떠다니는 글 별이나 오른쪽 추천 순서에 마우스를 올리면 상세 정보를 볼 수 있습니다.",
+    hudIdle: "별 하나가 글 한 편입니다. 별을 누르면 글이 열립니다.",
     articles: count => `글 ${count}편`
   },
   en: {
@@ -178,10 +178,10 @@ const i18n = {
     atlasTitle: "Knowledge Constellations",
     atlasHint: "Choose a constellation to explore.",
     topicsHint: "Choose a connected sub-constellation to explore.",
-    mapHint: "Hover or select any star orbiting the center, or follow the curated order on the right.",
+    mapHint: "Select a star or follow the recommended reading order.",
     orderKicker: "Curated",
     orderTitle: "Guide",
-    hudIdle: "Hover any floating article star or item in the recommended order rail to preview details.",
+    hudIdle: "Each star represents one article. Select a star to read it.",
     articles: count => `${count} ${count === 1 ? "article" : "articles"}`
   }
 };
@@ -291,7 +291,7 @@ function placeRingItems(indices, center, ringSpecs, ringCounts, dense) {
       const ry = spec.ry + radialJitter * 0.85;
       const x = Math.min(91.5, Math.max(8.5, center.x + Math.cos(angle) * rx));
       const y = Math.min(89, Math.max(11, center.y + Math.sin(angle) * ry));
-      result.set(globalIdx, { x, y, ring: ringIndex, parentSubIndex: -1 });
+      result.set(globalIdx, { x, y });
     }
   });
   return result;
@@ -315,13 +315,17 @@ function layoutTopicConstellation({ directIndices, subBranches, totalPosts, stag
   const orbits = [];
   let hubPos = { x: 50, y: 50 };
 
-  if (totalPosts === 0) return { hubPos, orbits, articlePos, subClusters };
+  // Crowded branches use the responsive star grid, with a link for every post.
+  if (totalPosts > 24 || subBranches.some(sub => sub.postIndices.length > 8)
+      || (subBranches.length > 1 && (totalPosts > 16 || directIndices.length > 4))) {
+    return { hubPos, orbits, articlePos, subClusters: subBranches };
+  }
 
   // Case 1: No child sub-branches — classic concentric orbits around the centered topic hub.
   if (!subBranches.length) {
     if (totalPosts === 1) {
       orbits.push({ cx: 50, cy: 50, rx: 28, ry: 28 });
-      articlePos.set(directIndices[0], { x: 75, y: 44, ring: 0, parentSubIndex: -1 });
+      articlePos.set(directIndices[0], { x: 75, y: 44 });
       return { hubPos, orbits, articlePos, subClusters };
     }
     let ringSpecs;
@@ -337,7 +341,7 @@ function layoutTopicConstellation({ directIndices, subBranches, totalPosts, stag
       ringCounts = stages.length === 2
         ? stages.map(s => s.posts.length)
         : [Math.max(4, Math.round(totalPosts * 0.42)), totalPosts - Math.max(4, Math.round(totalPosts * 0.42))];
-    } else if (totalPosts <= 24) {
+    } else {
       ringSpecs = [
         { rx: 22.5, ry: 23, offset: -Math.PI * 0.74 },
         { rx: 33.5, ry: 33, offset: -Math.PI * 0.74 + 0.52 },
@@ -346,25 +350,14 @@ function layoutTopicConstellation({ directIndices, subBranches, totalPosts, stag
       ringCounts = stages.length === 3
         ? stages.map(s => s.posts.length)
         : [Math.round(totalPosts * 0.28), Math.round(totalPosts * 0.34), totalPosts - Math.round(totalPosts * 0.28) - Math.round(totalPosts * 0.34)];
-    } else {
-      ringSpecs = [
-        { rx: 19.5, ry: 19.5, offset: -Math.PI * 0.75 },
-        { rx: 28.2, ry: 28.2, offset: -Math.PI * 0.75 + 0.32 },
-        { rx: 36.8, ry: 36.5, offset: -Math.PI * 0.75 + 0.16 },
-        { rx: 44.5, ry: 43.2, offset: -Math.PI * 0.75 + 0.42 }
-      ];
-      const r0 = Math.max(6, Math.round(totalPosts * 0.16));
-      const r1 = Math.max(8, Math.round(totalPosts * 0.23));
-      const r2 = Math.max(10, Math.round(totalPosts * 0.28));
-      ringCounts = [r0, r1, r2, totalPosts - r0 - r1 - r2];
     }
     ringSpecs.forEach(s => orbits.push({ cx: 50, cy: 50, rx: s.rx, ry: s.ry }));
-    const placed = placeRingItems(directIndices, hubPos, ringSpecs, ringCounts, totalPosts > 24);
+    const placed = placeRingItems(directIndices, hubPos, ringSpecs, ringCounts, false);
     placed.forEach((v, k) => articlePos.set(k, v));
     return { hubPos, orbits, articlePos, subClusters };
   }
 
-  // Case 2: Direct posts + 1 child sub-branch (e.g. Radio Astronomy -> 14 direct + Radio Software 4)
+  // Case 2: Direct posts and one child constellation, as in Radio Astronomy.
   if (subBranches.length === 1) {
     const sub = subBranches[0];
     const hasDirect = directIndices.length > 0;
@@ -390,31 +383,26 @@ function layoutTopicConstellation({ directIndices, subBranches, totalPosts, stag
     }
 
     const subPos = hasDirect ? { x: 77.5, y: 50 } : { x: 64, y: 50 };
-    const expanded = sub.postIndices.length <= 8;
     const spread = sub.postIndices.length <= 2 ? Math.PI * 0.65
       : sub.postIndices.length <= 4 ? Math.PI * 1.28 : Math.PI * 1.48;
     const fanRx = hasDirect ? 13.8 : 20;
     const fanRy = hasDirect ? 29.5 : 28;
-    if (expanded) {
-      const fanPts = fanOutPositions(subPos, sub.postIndices.length, 0, spread, fanRx, fanRy);
-      sub.postIndices.forEach((globalIdx, i) => {
-        articlePos.set(globalIdx, { x: fanPts[i].x, y: fanPts[i].y, ring: -1, parentSubIndex: 0 });
-      });
-    }
+    const fanPts = fanOutPositions(subPos, sub.postIndices.length, 0, spread, fanRx, fanRy);
+    sub.postIndices.forEach((globalIdx, i) => {
+      articlePos.set(globalIdx, fanPts[i]);
+    });
     subClusters.push({
       node: sub.node,
       x: subPos.x,
       y: subPos.y,
-      haloRx: expanded ? (hasDirect ? 17.5 : 23) : 13,
-      haloRy: expanded ? 37 : 21,
-      postIndices: sub.postIndices,
-      expanded
+      haloRx: hasDirect ? 17.5 : 23,
+      haloRy: 37,
+      postIndices: sub.postIndices
     });
     return { hubPos, orbits, articlePos, subClusters };
   }
 
   // Case 3: Multiple child sub-branches (e.g. Differential Geometry, Radio Software, Abstract Algebra, Graph Theory)
-  const expandChildren = totalPosts <= 16 && directIndices.length <= 4;
   if (directIndices.length > 0) {
     const innerSpec = [{ rx: 16, ry: 18, offset: -Math.PI * 0.72 }];
     orbits.push({ cx: 50, cy: 50, rx: 16, ry: 18 });
@@ -422,8 +410,8 @@ function layoutTopicConstellation({ directIndices, subBranches, totalPosts, stag
     placed.forEach((v, k) => articlePos.set(k, v));
   }
 
-  const subOrbitRx = expandChildren ? 23.5 : 32.5;
-  const subOrbitRy = expandChildren ? 23 : 31.5;
+  const subOrbitRx = 23.5;
+  const subOrbitRy = 23;
   orbits.push({ cx: 50, cy: 50, rx: subOrbitRx, ry: subOrbitRy });
 
   const count = subBranches.length;
@@ -431,22 +419,18 @@ function layoutTopicConstellation({ directIndices, subBranches, totalPosts, stag
     const angle = (count === 2 ? Math.PI : -Math.PI * 0.68) + (2 * Math.PI * bIdx) / count;
     const sx = Math.min(82, Math.max(18, 50 + Math.cos(angle) * subOrbitRx));
     const sy = Math.min(80, Math.max(20, 50 + Math.sin(angle) * subOrbitRy));
-    const expanded = expandChildren && sub.postIndices.length <= 7;
-    if (expanded) {
-      const spread = sub.postIndices.length <= 2 ? Math.PI * 0.55 : Math.PI * 0.92;
-      const fanPts = fanOutPositions({ x: sx, y: sy }, sub.postIndices.length, angle, spread, 15.5, 17.5);
-      sub.postIndices.forEach((globalIdx, i) => {
-        articlePos.set(globalIdx, { x: fanPts[i].x, y: fanPts[i].y, ring: -1, parentSubIndex: bIdx });
-      });
-    }
+    const spread = sub.postIndices.length <= 2 ? Math.PI * 0.55 : Math.PI * 0.92;
+    const fanPts = fanOutPositions({ x: sx, y: sy }, sub.postIndices.length, angle, spread, 15.5, 17.5);
+    sub.postIndices.forEach((globalIdx, i) => {
+      articlePos.set(globalIdx, fanPts[i]);
+    });
     subClusters.push({
       node: sub.node,
       x: sx,
       y: sy,
-      haloRx: expanded ? 18.5 : 13,
-      haloRy: expanded ? 22 : 18,
-      postIndices: sub.postIndices,
-      expanded
+      haloRx: 18.5,
+      haloRy: 22,
+      postIndices: sub.postIndices
     });
   });
 
@@ -795,10 +779,9 @@ function setup() {
     layout.tabIndex = 0;
 
     const cosmos = el("div", "knowledge-map-cosmos");
-    const visibleStars = articlePos.size + subClusters.length;
-    const density = visibleStars > 24 ? "dense" : visibleStars > 10 ? "medium" : "airy";
     const sky = el("div", "knowledge-map-sky");
-    sky.dataset.density = density;
+    const compact = articlePos.size !== ordered.length;
+    const branches = el("div", "knowledge-map-branches");
 
     const web = svgEl("svg", { class: "knowledge-map-web", "aria-hidden": "true" });
 
@@ -826,7 +809,9 @@ function setup() {
     hud.append(hudBadge, hudTitle, hudDesc);
 
     // Right 10% editorial recommended order rail
-    const rail = el("aside", "knowledge-order-rail");
+    // Quarto positions native asides in the page margin, outside this grid.
+    const rail = el("div", "knowledge-order-rail");
+    rail.setAttribute("role", "complementary");
     rail.setAttribute("aria-label", t.orderTitle);
     const railScroll = el("div", "knowledge-order-scroll");
     const railHeader = el("div", "knowledge-order-header");
@@ -853,11 +838,13 @@ function setup() {
       const subLabel = getNodeLabel(cluster.node, isEn, editorial);
       const subSymbol = topicSymbols.get(cluster.node.key) || hubSymbol || "generic";
       const subTint = palette[(subIdx + 1) % palette.length];
-      const subBtn = button("", "knowledge-subcluster-node" + (cluster.expanded ? " is-expanded" : ""),
+      const subBtn = button("", "knowledge-subcluster-node",
         () => navigate(field, cluster.node));
       subBtn.dataset.subcluster = String(subIdx);
-      subBtn.style.setProperty("--star-x", cluster.x.toFixed(2) + "%");
-      subBtn.style.setProperty("--star-y", cluster.y.toFixed(2) + "%");
+      if (!compact) {
+        subBtn.style.setProperty("--star-x", cluster.x.toFixed(2) + "%");
+        subBtn.style.setProperty("--star-y", cluster.y.toFixed(2) + "%");
+      }
       subBtn.style.setProperty("--starlight", subTint);
       if (!isEn && editorial.descriptions?.[cluster.node.key]) {
         subBtn.title = editorial.descriptions[cluster.node.key];
@@ -871,7 +858,7 @@ function setup() {
         el("span", "knowledge-subcluster-meta", `${t.articles(cluster.node.posts.size)} ↗`)
       );
       subBtn.append(drift);
-      articleField.append(subBtn);
+      branches.append(subBtn);
       subNodes.push(subBtn);
     });
 
@@ -912,32 +899,26 @@ function setup() {
         };
         itemsMeta.push(meta);
 
-        // Floating article star in the left 90% cosmic sky (pure star sparkle + title, no number above title)
+        const starLink = el("a", "knowledge-article-star");
+        starLink.href = post.href;
+        starLink.dataset.index = String(index);
+        starLink.setAttribute("aria-label", post.title);
+        starLink.title = post.title;
         const pos = articlePos.get(index);
         if (pos) {
-          const starLink = el("a", "knowledge-article-star" + (pos.parentSubIndex >= 0 ? " is-branch-star" : ""));
-          starLink.href = post.href;
-          starLink.dataset.index = String(index);
           starLink.style.setProperty("--star-x", pos.x.toFixed(2) + "%");
           starLink.style.setProperty("--star-y", pos.y.toFixed(2) + "%");
-          const starColor = pos.parentSubIndex >= 0
-            ? palette[(pos.parentSubIndex + 1) % palette.length]
-            : stageColor;
-          starLink.style.setProperty("--starlight", starColor);
-          starLink.title = post.description ? `${post.title} — ${post.description}` : post.title;
-
-          const drift = el("span", "knowledge-field-star knowledge-article-drift");
-          setDrift(drift, density === "dense" ? 0.45 : 0.6);
-
-          drift.append(
-            el("span", "knowledge-article-spark"),
-            el("span", "knowledge-article-label", post.title)
-          );
-          if (leafLabel) drift.append(el("span", "knowledge-article-tag", leafLabel));
-          starLink.append(drift);
-          articleField.append(starLink);
-          starNodes.set(index, starLink);
         }
+        const starColor = meta.subClusterIndex >= 0
+          ? palette[(meta.subClusterIndex + 1) % palette.length]
+          : stageColor;
+        starLink.style.setProperty("--starlight", starColor);
+        const drift = el("span", "knowledge-field-star knowledge-article-drift");
+        setDrift(drift, 0.6);
+        drift.append(el("span", "knowledge-article-spark"));
+        starLink.append(drift);
+        articleField.append(starLink);
+        starNodes.set(index, starLink);
 
         // Slim recommendation entry in the right 10% rail (retains recommended order numbers)
         const li = el("li");
@@ -1028,7 +1009,8 @@ function setup() {
         const listRect = railList.getBoundingClientRect();
         const itemRect = target.getBoundingClientRect();
         if (itemRect.top < listRect.top || itemRect.bottom > listRect.bottom) {
-          const offset = target.offsetTop - railList.clientHeight / 2 + target.clientHeight / 2;
+          const offset = railList.scrollTop + itemRect.top - listRect.top
+            + (itemRect.height - listRect.height) / 2;
           railList.scrollTo({ top: Math.max(0, offset), behavior: "smooth" });
         }
       }
@@ -1063,7 +1045,7 @@ function setup() {
 
     updateHud(-1);
 
-    sky.append(web, hub, articleField);
+    sky.append(web, hub, branches, articleField);
     cosmos.append(sky, hud);
     layout.append(cosmos, rail);
 
@@ -1082,12 +1064,25 @@ function setup() {
     content.append(atlas);
 
     function drawMapWeb() {
+      const isOrbital = !compact && sky.clientWidth >= 520;
+      sky.classList.toggle("is-compact", !isOrbital);
+      if (!isOrbital) {
+        // Reverse alternate rows so the reading path turns at the nearest edge.
+        const capacity = Math.max(1, Math.floor(articleField.clientWidth / 48));
+        const aspect = articleField.clientWidth > 520 ? 2.3 : 1;
+        const columns = Math.min(capacity, Math.ceil(Math.sqrt(starNodes.size * aspect)));
+        articleField.style.setProperty("--map-columns", columns);
+        starNodes.forEach((node, index) => {
+          const row = Math.floor(index / columns);
+          const column = index % columns;
+          node.style.setProperty("--map-row", row + 1);
+          node.style.setProperty("--map-column", row % 2 ? columns - column : column + 1);
+        });
+      }
       const skyRect = sky.getBoundingClientRect();
       if (!skyRect.width || !skyRect.height) return;
       web.setAttribute("viewBox", `0 0 ${skyRect.width.toFixed(1)} ${skyRect.height.toFixed(1)}`);
       web.replaceChildren();
-
-      const isOrbital = skyRect.width > 520;
       const hubRect = hub.getBoundingClientRect();
       const hubX = hubRect.left - skyRect.left + hubRect.width / 2;
       const hubY = hubRect.top - skyRect.top + hubRect.height / 2;
@@ -1113,7 +1108,7 @@ function setup() {
         const rect = node.getBoundingClientRect();
         return {
           x: rect.left - skyRect.left + rect.width / 2,
-          y: rect.top - skyRect.top + 10
+          y: rect.top - skyRect.top + rect.height / 2
         };
       };
 
@@ -1169,38 +1164,7 @@ function setup() {
             );
           }
 
-          // For collapsed large sub-branches, scatter miniature companion stars inside the cluster halo
-          if (!cluster.expanded) {
-            const dots = Math.min(10, Math.max(3, Math.round(cluster.postIndices.length / 3)));
-            const rx = (cluster.haloRx / 100) * skyRect.width * 0.72;
-            const ry = (cluster.haloRy / 100) * skyRect.height * 0.72;
-            for (let d = 0; d < dots; d++) {
-              const a = -Math.PI * 0.5 + (2 * Math.PI * d) / dots + subIdx * 0.5;
-              const px = sc.x + Math.cos(a) * rx;
-              const py = sc.y + Math.sin(a) * ry;
-              web.append(
-                svgEl("line", {
-                  class: "knowledge-constellation-edge is-secondary",
-                  "data-sub": subIdx,
-                  x1: sc.x.toFixed(1),
-                  y1: sc.y.toFixed(1),
-                  x2: px.toFixed(1),
-                  y2: py.toFixed(1)
-                }),
-                svgEl("circle", {
-                  class: "knowledge-constellation-waypoint",
-                  "data-sub": subIdx,
-                  cx: px.toFixed(1),
-                  cy: py.toFixed(1),
-                  r: d % 2 ? "1.7" : "2.3"
-                })
-              );
-            }
-          }
-        }
-
-        // Branch outward from the sub-constellation hub to each of its member articles
-        if (cluster.expanded) {
+          // Connect every child article to its branch.
           const pts = cluster.postIndices.map(idx => ({ idx, pt: starPoint(idx) })).filter(item => item.pt);
           pts.forEach(({ idx, pt }) => {
             const dx = pt.x - sc.x;
@@ -1245,8 +1209,9 @@ function setup() {
         }
       });
 
-      // Connect direct articles along their recommended constellation trail
-      const directPts = directIndices.map(idx => ({ idx, pt: starPoint(idx) })).filter(item => item.pt);
+      // In the compact layout all posts share one continuous reading path.
+      const trail = isOrbital ? directIndices : [...starNodes.keys()];
+      const directPts = trail.map(idx => ({ idx, pt: starPoint(idx) })).filter(item => item.pt);
       if (isOrbital && directPts.length > 0) {
         // Connect central hub to the first direct article
         const first = directPts[0];

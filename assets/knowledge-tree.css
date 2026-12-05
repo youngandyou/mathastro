@@ -2,7 +2,7 @@
 .knowledge-tree {
   --knowledge-accent: var(--mag-navy);
   --knowledge-tint: #edf1f5;
-  --knowledge-entrance-extra: 2.85rem;
+  --knowledge-picker-height: clamp(38rem, 30rem + 12vw, 42rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   scroll-margin-top: 90px;
@@ -32,7 +32,7 @@
 html.category-active .magazine-masthead { display: block; }
 
 .knowledge-tree[data-view="entry"] { border-color: #15243a; }
-/* The entrance sizes the shared grid row at each viewport width. */
+/* Keep the entrance in the grid as the sizing reference for both pickers. */
 .knowledge-entrance,
 #knowledge-content {
   grid-area: 1 / 1;
@@ -43,7 +43,9 @@ html.category-active .magazine-masthead { display: block; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: calc(var(--knowledge-entrance-extra) / 2);
+  display: grid;
+  align-content: center;
+  min-height: var(--knowledge-picker-height);
   background:
     radial-gradient(ellipse at 76% 48%, #173154 0%, transparent 55%),
     radial-gradient(ellipse at 100% 104%, #173f44 0%, transparent 41%),
@@ -203,17 +205,18 @@ html.category-active .magazine-masthead { display: block; }
 #knowledge-content {
   contain: size;
   min-height: 0;
-  padding: 1.8rem 2.25rem 1.2rem;
+  display: grid;
   outline: none;
 }
 .knowledge-tree:is([data-view="fields"], [data-view="topics"], [data-view="map"]) { border-color: #24394c; }
-/* Let the cosmic atlas views expand naturally with their constellations. */
-.knowledge-tree:is([data-view="fields"], [data-view="topics"], [data-view="map"]) #knowledge-content { display: grid; contain: none; padding: 0; }
 .knowledge-tree.knowledge-color-math { --field-starlight: #9ad6ff; }
 .knowledge-tree.knowledge-color-astro { --field-starlight: #f2cd8e; }
 .knowledge-tree.knowledge-color-physics { --field-starlight: #88e4dc; }
 .knowledge-tree.knowledge-color-cs { --field-starlight: #cbb8fb; }
 .knowledge-atlas {
+  /* All steps share the entrance height, including long reading maps. */
+  min-height: 0;
+  overflow-y: auto;
   --atlas-edge: clamp(1.1rem, 3.6vw, 3.4rem);
   display: flex;
   flex-direction: column;
@@ -375,7 +378,7 @@ html.category-active .magazine-masthead { display: block; }
 }
 .knowledge-topics-sky {
   position: relative;
-  flex: 1;
+  flex: 1 0 auto;
   display: grid;
   align-items: center;
   min-height: clamp(18rem, 28vw, 24rem);
@@ -458,6 +461,7 @@ html.category-active .magazine-masthead { display: block; }
   font-size: clamp(.94rem, 1.45vw, 1.24rem);
 }
 @media (max-width: 850px) {
+  .knowledge-tree { --knowledge-picker-height: 45.5rem; }
   .knowledge-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: .6rem;
@@ -477,11 +481,22 @@ html.category-active .magazine-masthead { display: block; }
   .knowledge-topic-star { max-width: 10.4rem; }
 }
 @media (max-width: 480px) {
+  .knowledge-tree { --knowledge-picker-height: 44rem; }
   .knowledge-fields { padding-inline: .4rem; }
   .knowledge-field-star { max-width: 8.2rem; }
   .knowledge-topics-sky { padding: 1rem .4rem 1.8rem; }
   .knowledge-topic-star { max-width: 8.2rem; }
   .knowledge-topic-name { font-size: .92rem; }
+}
+/* Fit three rows of topics on tablets and larger screens. */
+@media (min-width: 740px) {
+  .knowledge-topics:has(> :nth-child(7)) { row-gap: .75rem; }
+  .knowledge-topics:has(> :nth-child(7)) .knowledge-topic {
+    flex-basis: 25%;
+    padding-block: .5rem;
+    top: calc(var(--altitude) * .32);
+  }
+  .knowledge-topics:has(> :nth-child(7)) .knowledge-topic-star { max-width: 6.8rem; }
 }
 .knowledge-back { border: 0; background: transparent; color: var(--mag-text-muted); font-size: .73rem; padding: .6rem 0; cursor: pointer; white-space: nowrap; }
 .knowledge-back:hover { color: var(--knowledge-accent); text-decoration: underline; }
@@ -507,6 +522,7 @@ html.category-active .magazine-masthead { display: block; }
   gap: .45rem;
 }
 .knowledge-map-layout {
+  flex: 1 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 9fr) minmax(96px, 1fr);
   margin-top: 1.15rem;
@@ -527,10 +543,8 @@ html.category-active .magazine-masthead { display: block; }
   position: relative;
   flex: 1;
   overflow: hidden;
-  min-height: clamp(27rem, 36vw, 33rem);
+  min-height: 17rem;
 }
-.knowledge-map-sky[data-density="medium"] { min-height: clamp(35rem, 47vw, 42rem); }
-.knowledge-map-sky[data-density="dense"] { min-height: clamp(42rem, 56vw, 50rem); }
 .knowledge-map-web {
   position: absolute;
   inset: 0;
@@ -625,6 +639,10 @@ html.category-active .magazine-masthead { display: block; }
   height: 100%;
   min-height: inherit;
 }
+.knowledge-map-sky:not(.is-compact) .knowledge-article-field {
+  position: absolute;
+  inset: 0;
+}
 .knowledge-subcluster-node {
   --starlight: var(--field-starlight, #d4c9ff);
   position: absolute;
@@ -690,63 +708,33 @@ html.category-active .magazine-masthead { display: block; }
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  width: max-content;
-  max-width: 9rem;
-  padding: .28rem .42rem;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   color: var(--starlight);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: background .2s ease, box-shadow .2s ease;
 }
-.knowledge-article-star.is-branch-star {
-  max-width: 8.2rem;
-}
-.knowledge-map-sky[data-density="dense"] .knowledge-article-star {
-  max-width: 7.4rem;
-  padding: .22rem .35rem;
-}
 .knowledge-article-drift {
-  max-width: 100%;
-  gap: .22rem;
+  height: 100%;
+  place-items: center;
+  filter: drop-shadow(0 0 5px currentColor);
 }
 .knowledge-article-drift::before {
-  inset: -26% -22% -10%;
-  opacity: .12;
+  inset: 0;
+  opacity: .2;
 }
 .knowledge-article-spark {
   display: block;
-  width: .82rem;
-  height: .82rem;
+  width: 1.1rem;
+  height: 1.1rem;
   flex: none;
   background: currentColor;
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   filter: drop-shadow(0 0 6px currentColor);
   transition: transform .2s ease, filter .2s ease;
-}
-.knowledge-article-label {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  color: #f2f6fb;
-  font: 550 .76rem/1.3 var(--mag-font-sans);
-  letter-spacing: -.02em;
-  text-shadow: 0 1px 8px rgba(5, 13, 24, .98), 0 0 12px rgba(5, 13, 24, .9);
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-.knowledge-map-sky[data-density="dense"] .knowledge-article-label {
-  -webkit-line-clamp: 1;
-  font-size: .7rem;
-}
-.knowledge-article-tag {
-  display: inline-block;
-  color: var(--starlight);
-  font: 500 .62rem/1.2 var(--mag-font-mono);
-  opacity: .84;
-  text-shadow: 0 1px 6px rgba(5, 13, 24, .95);
 }
 .knowledge-article-star:is(:hover, :focus-visible, .is-active) {
   z-index: 6;
@@ -761,19 +749,68 @@ html.category-active .magazine-masthead { display: block; }
   transform: scale(1.35) rotate(22deg);
   filter: drop-shadow(0 0 10px currentColor);
 }
-.knowledge-article-star:is(:hover, :focus-visible, .is-active) .knowledge-article-label {
-  color: #ffffff;
-  text-decoration: underline;
-  text-decoration-color: var(--starlight);
-  text-underline-offset: .2em;
+/* Keep separate touch targets when the orbit cannot fit the available space. */
+.knowledge-map-sky.is-compact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  flex: 1 0 auto;
+  padding: .45rem;
+  gap: .4rem;
+  min-height: 12rem;
 }
+.knowledge-map-sky.is-compact .knowledge-map-hub { display: none; }
+.knowledge-map-sky.is-compact .knowledge-map-branches:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .4rem;
+}
+.knowledge-map-sky.is-compact .knowledge-map-branches:empty { display: none; }
+.knowledge-map-sky.is-compact .knowledge-subcluster-node,
+.knowledge-map-sky.is-compact .knowledge-article-star {
+  position: relative;
+  inset: auto;
+  transform: none;
+}
+.knowledge-map-sky.is-compact .knowledge-subcluster-node {
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+  padding-inline: .8rem;
+}
+.knowledge-map-sky.is-compact .knowledge-subcluster-drift {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+}
+.knowledge-map-sky.is-compact .knowledge-subcluster-drift svg { display: none; }
+.knowledge-map-sky.is-compact .knowledge-article-field {
+  display: grid;
+  grid-template-columns: repeat(var(--map-columns), minmax(0, 1fr));
+  justify-items: center;
+  align-content: space-evenly;
+  flex: 1 0 auto;
+  height: auto;
+  min-height: 0;
+  row-gap: .45rem;
+}
+.knowledge-map-sky.is-compact .knowledge-article-star {
+  grid-area: var(--map-row) / var(--map-column);
+}
+.knowledge-map-sky.is-compact .knowledge-article-star:nth-child(3n) { top: 4px; }
+.knowledge-map-sky.is-compact .knowledge-article-star:nth-child(3n + 1) { top: -3px; }
 .knowledge-map-hud {
   --hud-accent: var(--field-starlight, #d4c9ff);
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: .25rem .75rem;
-  min-height: 2.6rem;
+  flex: 0 0 4rem;
+  overflow-y: auto;
+  align-content: center;
+  align-content: safe center;
   padding: .6rem clamp(.9rem, 2.2vw, 1.5rem);
   border-top: 1px solid rgba(207, 222, 234, .12);
   background: rgba(6, 15, 27, .68);
@@ -970,11 +1007,7 @@ html.category-active .magazine-masthead { display: block; }
 .knowledge-loading { margin: 1rem 0 2rem; color: var(--mag-text-muted); font-size: .85rem; }
 .knowledge-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
-@media (max-width: 991.98px) {
-  #knowledge-content { padding: 1.5rem; }
-}
-@media (max-width: 700px) {
-  .knowledge-tree { --knowledge-entrance-extra: 4.75rem; }
+@media (max-width: 850px) {
   .knowledge-entrance-body {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
@@ -985,6 +1018,12 @@ html.category-active .magazine-masthead { display: block; }
   .knowledge-entrance-description { margin: .9rem auto 1.1rem; }
   .knowledge-entrance-scene { padding-block: .15rem .75rem; }
   .knowledge-entrance-scene img { max-width: 410px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .knowledge-entrance { align-content: start; }
+  .knowledge-entrance-body { min-height: 0; }
+  .knowledge-entrance-copy { padding-block: 1.25rem 0; }
+  .knowledge-entrance h1.knowledge-entrance-title { font-size: 2.05rem; }
 }
 @media (max-width: 520px) {
   .knowledge-map-layout {
@@ -1010,55 +1049,14 @@ html.category-active .magazine-masthead { display: block; }
   .knowledge-order-text {
     font-size: .76rem;
   }
-  .knowledge-map-sky,
-  .knowledge-map-sky[data-density="medium"],
-  .knowledge-map-sky[data-density="dense"] {
-    min-height: 0;
-    padding: 1.1rem .8rem 1.4rem;
-  }
-  .knowledge-map-hub {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    display: grid;
-    place-items: center;
-    margin-bottom: 1.1rem;
-  }
-  .knowledge-article-field {
-    min-height: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .85rem .55rem;
-    align-items: start;
-  }
-  .knowledge-subcluster-node {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, 14rem);
-  }
-  .knowledge-article-star,
-  .knowledge-article-star.is-branch-star,
-  .knowledge-map-sky[data-density="dense"] .knowledge-article-star {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    width: 100%;
-    max-width: none;
-  }
-  .knowledge-map-sky[data-density="dense"] .knowledge-article-label {
-    -webkit-line-clamp: 2;
-    font-size: .74rem;
-  }
+  .knowledge-map-layout { margin-top: .65rem; }
+  .knowledge-order-scroll { height: 7.5rem; }
+  .knowledge-map-hud { flex-basis: 3.5rem; padding-block: .35rem; }
+  .knowledge-map-header { padding-top: .95rem; gap: .5rem; }
+  .knowledge-map-sky.is-compact .knowledge-article-field { row-gap: .3rem; }
+  .knowledge-map-footer { padding-block: .65rem; }
 }
 @media (max-width: 430px) {
-  .knowledge-tree { --knowledge-entrance-extra: 6.2rem; }
-  #knowledge-content { padding: 1.2rem; }
   .knowledge-map-actions { width: 100%; justify-content: space-between; gap: .7rem; }
   .knowledge-start { padding: .5rem .85rem; }
 }

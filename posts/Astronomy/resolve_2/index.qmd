@@ -1,0 +1,185 @@
+---
+title: "resolve (2) - Variational Inference(VI)"
+author: "Young Jeong Lee"
+date: "2026-12-07"
+description: "전파 천문학에서 사용되는 이미징 소프트웨어인 resolve의 VI(Variational Inference) 알고리즘에 대한 개념을 소개한다."
+categories: 
+  - Astronomy > Radio Astronomy > Radio Software > resolve
+---
+
+# 1. Variatioanl Inference(VI)
+
+- **Variational Inference(VI)**: 계산하기 어려운 posterior distribution을 비교적 다루기 쉬운 확률분포로 근사한 후, 두 분포 간의 KL divergence를 최소화하는 최적화 문제로 변환하여 근사적인 분포를 찾아서 posterior distribution을 얻어내는 방법이다.
+- 베이지안 추론에서는 관측 데이터가 주어졌을 때, 우리가 추정하려는 parameter가 어떤 확률분포를 갖는지 알고 싶어한다.
+- 하지만, joint posterior distribution 식 (아래 참고)에 분모의 evidence를 정확하게 계산하는 것은 어렵다. 왜냐하면, 모든 가능한 parameter 조합에 대해서 식을 적분해야하기 때문이다.
+
+$$
+\mathcal{P}(g,I\mid V) = \frac{\mathcal{P}(V\mid g,I)\,\mathcal{P}(g,I)} {\mathcal{P}(V)}
+$$
+
+- $\mathcal{P}(V)$: evidence, $\mathcal{P}(V) = \int \mathcal{D} I \int \mathcal{D} g \mathcal{P}(V,g,I)$ 
+    - $\int \mathcal{D}I$ 는 가능한 모든 이미지 공간, $\int \mathcal{D}g$ 는 가능한 모든 gain 공간에 대해서 적분하는 경로 적분(path integral)을 의미한다. 
+- 이렇듯 evidence를 직접 계산하기 어려워서 VI에서는 posterior distribution 계산 문제를 "최적화 문제(optimization)"로 바꾸어서 해결한다.
+
+---
+
+## 1.1. VI Case study - Logarithmic Function
+
+- 우선, 간단한 경우를 다뤄보자. 
+- 기울기 $\lambda$가 주어질 때, $g(x) = \log(x)$를 직선으로 근사한다면 직선은 다음의 형태로 나타난다:
+
+$$
+f(x) = \lambda x - b(\lambda) \tag{1.1}
+$$
+
+- 식 (1.1)은 $g(x)$ 를 직선으로 근사하는 직선의 방정식을 의미한다. 
+- $f(x)$ 가 모든 구간에서 곡선 $g(x)$ 보다 항상 위쪽에 위치하면서 동시에 곡선과 딱 한 점에서 접하도록 만들어야 한다. 이를 수식으로 나타내면 다음과 같다:
+
+$$
+\lambda x - b(\lambda) \geq \log(x) \rightarrow b(\lambda) \leq \lambda x - \log(x) \tag{1.2}
+$$
+
+- 식 (1.2)는 $\lambda x - \log(x)$ 를 최소화하면 그 값이 주어진 $\lambda$ 에 대해서 최적의 $b$ 가 된다는 것을 알려준다. 
+- 그러면, $x$ 를 변화시켜 가며 $\lambda$ 에 대해 최적의 $b$ 를 반환하는 함수를 $f^*(\lambda)$ 라고 한다면, 다음의 관계를 만족한다:
+
+$$
+f^*(\lambda) = \min_{x} \{\lambda x - f(x)\} \tag{1.3}
+$$
+
+- 단, 식 (1.3)에서의 $f(x)$ 는 식 (1.1)의 $f(x)$ 가 아니라, 어떤 근사하려는 원래 함수($\log(x)$ 등)를 의미한다는 점에서 주의가 필요하다.
+- 식 (1.3)을 풀면, 임의의 $b$ 가 도출되므로 기울기가 $\lambda$ 이고 $\log(x)$ 에 접하는 직선의 모임을 얻는다.
+- 이러한 직선들은 임의의 $x$, $\lambda$ 에 대해 $J(x,\lambda)$ 가 $\log(x)$ 보다 크거나 같다는 조건을 만족해야 한다:
+
+$$
+J(x, \lambda) = \lambda x - f^*(\lambda) \geq g(x), \quad for\ all\ \lambda, x \tag{1.4}
+$$
+
+- 식 (1.4)는 variational parameter $\lambda$ 를 도입하여, $x$ 에 대해 비선형인 함수 $\log(x)$ 를 선형으로 근사하는 규칙을 얻은 것으로 볼 수 있다.
+    - 이 과정에서 $\log(x)$ 의 복잡성은 $f^*(\lambda)$ 로 흡수되었다.
+- 즉, VI는 **variational parameter라는 변수를 추가로 도입하고, 추정 문제를 최적화 문제로 변화시킨다**는 것을 알 수 있다.
+
+---
+
+## 1.2. VI Case study - Probability Distribution 
+
+- 이번에는 확률분포에 대해서 VI를 어떻게 적용할 수 있는지 살펴보자. 
+- 임의의 확률분포 $p(X)$ 에 대해서 $A(X,\lambda) \leq p(X)$ 를 만족하는 $A$ 를 찾을 수 있다면, 관측값 $X_0$ 근처에서 $p(X)$ 를 근사한 함수 $q(X)$ 를 다음과 같이 정의할 수 있다:
+
+$$
+\begin{aligned}
+q(X) &= A(X, \lambda_0) \\
+(\text{where } \lambda_0 &= \arg\max_{\lambda} \{A(X_0, \lambda)\})
+\end{aligned} \tag{1.5}
+$$
+
+- $\arg\max_{\lambda} \{A(X_0, \lambda)\}$: 관측치 $X_0$ 가 고정되었을 때, 함수 $A(X_0, \lambda)$ 의 값을 최대로 만드는 parameter $\lambda$ 를 의미한다. 
+- 하지만, $p(X)$ 를 모르는 상황에서, 언제나 $p(X)$ 보다 작거나 같은 함수 $A(X, \lambda)$ 를 구하긴 어려워 보인다.
+- $p(X)$ 를 얻어내기 위해서 $q(Z \mid \lambda)$ 를 도입한다. 
+    - 이때, $\lambda$ 는 variational parameter이고, $Z$ 는 은닉 변수(Latent Variable)로 관측된 데이터($X$)가 만들어지는 과정이나 구조에 영향을 주는 숨겨진 확률 변수이다.
+- 은닉 변수를 도입하면, $p(X)$ 를 $p(X) = \sum_{Z} p(X,Z)$ 라고 나타낼 수 있다.
+- 그리고 **KL divergence**를 다음과 같이 정의하자:
+
+$$
+{\rm KL}(p \mid \mid q) = \sum_{Z}p(Z) \log\frac{p(Z)}{q(Z)} \tag{1.6}
+$$
+
+- 식 (1.6)은 두 분포 $p$, $q$ 가 서로 얼마나 떨어져 있는지를 정량적으로 나타내는 척도이다. 
+- KL divergence는 두 분포가 같다면 0, 그 이외의 경우에는 0보다 큰 값을 준다. 
+- 그러므로 KL divergence가 최소화될수록 두 분포가 가까워진다고 볼 수 있다. 
+- 자세한 유도 과정을 생략하면 $p(X)$ 를 다음과 같이 나타낼 수 있다: [1]
+
+$$
+\log p(X) \ge \mathbb{E}_{q(Z|\lambda)}[\log p(X|Z)] - KL(q(Z|\lambda)||p(Z)) \tag{1.7}
+$$
+
+$$
+\begin{aligned}
+\mathrm{ELBO} &= \sum_{Z} q(Z|\lambda) \log \frac{p(X, Z)}{q(Z|\lambda)} \\
+&= \mathbb{E}_{q(Z|\lambda)}[\log p(X|Z)] - \mathrm{KL}\bigl(q(Z|\lambda) \,\|\, p(Z)\bigr)
+\end{aligned} \tag{1.8}
+$$
+
+- 이러한 맥락에서 $\log P(X)$ 혹은 $p(X)$ 를 evidence라고 부른다. 
+- 그리고 $\log P(X)$ 의 lower bound를 **ELBO(Evidence Lower BOund)** 라고 한다.
+- 따라서 $q(Z \mid \lambda)$ 의 모양과 $\lambda$ 를 조절하여 ELBO를 최대화한다면 $\log p(X)$ 를 잘 근사했다는 결론을 얻는다.
+- 하지만 $q(Z \mid \lambda)$ 를 가우시안 분포로 재한했을 때, $p(X)$ 도 가우시안 분포로 한정되지는 않는다.
+- 실제 상황에서 VI는 posterior $p(Z\mid X)$ 를 근사하기 위해 주로 사용된다.
+- 예를 들어, $q(Z \mid \lambda)$ 를 $p(Z\mid X)$ 에 가깝게 만드는 상황을 생각하자. 즉, ${\rm KL}(q(Z\mid \lambda) \mid \mid p(Z\mid X))$ 를 고려한다. 
+- 이를 유도하면 다음과 같다: [1]
+
+$$
+{\rm KL}(q(Z\mid \lambda) \mid \mid p(Z\mid X)) = \log p(X) - {\rm ELBO} \tag{1.9}
+$$
+
+- $p(X)$ 는 복잡하여 바로 계산할 수 없다. 그래서 $p(X)$ 를 근사하기 위해서 ELBO를 찾고, ELBO를 최대화해야 한다.
+- 그러므로, ELBO 최대화 혹은 KL 최소화 둘 중 가능한 일을 수행하면 되므로, 분포 추정 문제가 최적화 문제로 바뀐 것을 알 수 있다.
+- 따라서 Variational Inference는 optimization을 통해 inference를 수행한다고 볼 수 있다.
+
+---
+
+## 1.3. Metric Gaussian Variational Inference(MGVI) 
+
+- resolve에서는 parameter $\xi$ 의 posterior distribution로부터, $I = I(\xi)$ 와 $G = G(\xi)$ 에 대해 추론된 correlation kernels을 포함하는 correlated posterior distribution을 얻을 수 있다.
+- resolve에서는 고차원 이미지 복원을 위한 posterior distribution을 추정하기 위해, **MGVI** 알고리즘 (Knollmüller & Enßlin 2019)을 이용한다. 
+- MGVI에서는 posterior distribution $\mathcal{P}(\xi \mid V)$ 를 inverse Fisher information metric $\Xi$ 를 공분산 행렬로 갖는 다변량의 가우시안 분포(multivariate Gaussian distribution) $\mathcal{G}(\xi - \bar{\xi}, \Xi)$ 로 근사한다.
+- posterior distribution은 근사적인 가우시안 분포와 실제 posterior distribution 사이의 Kullback-Leibler (KL) divergence이 최소화되도록 얻어진다:
+
+$$
+D_{\mathrm{KL}}\!\left(\mathcal{G}(\xi-\bar{\xi},\Xi)\,\|\,\mathcal{P}(\xi|V)\right) = \int d\xi\, \mathcal{G}(\xi-\bar{\xi},\Xi) \ln\!\left( \frac{\mathcal{G}(\xi-\bar{\xi},\Xi)} {\mathcal{P}(\xi|V)} \right). \tag{1.10}
+$$
+
+- MGVI 알고리즘에서는 KL divergence가 information Hamiltonian으로 표현된다: 
+
+$$
+D_{KL} = \langle \mathcal{H}(\xi|V) \rangle_{\mathscr{G}(\xi-\bar{\xi},\Xi)} - \langle \mathcal{H}(\xi-\bar{\xi},\Xi) \rangle_{\mathscr{G}(\xi-\bar{\xi},\Xi)} \tag{1.11}
+$$
+
+- $\mathcal{H}(\xi|V)$: posterior Hamiltonian 
+- $\mathcal{H}(\xi-\bar{\xi},\Xi)$: 근사적인 Gaussian posterior Hamiltonian 
+- posterior Hamiltonian을 likelihood와 prior Hamiltonian으로 나타낼 수 있다:
+
+$$
+D_{KL} \cong \left\langle \mathcal{H}(V|\xi) + \mathcal{H}(\xi) \right\rangle_{\mathcal{G}(\xi-\bar{\xi},\Xi)} \tag{1.12}
+$$
+
+- 식 (1.12)에서 evidence Hamiltonian $\mathcal{H}(V)$ 는 prior model의 hyperparameter에 독립적이어서 무시되었다. 
+- KL divergence는 likelihood Hamiltonian을 포함한다. 이는 data fidelity 항과 일치하며, 최종 이미지와 데이터 사이의 일관성을 유지하는 역할을 한다.
+- MGVI 알고리즘은 정규분포로 근사된 posterior distribution으로부터 parameter $\xi$ 를 추론한다.
+- 즉, posterior $I(\xi)$, $G(\xi)$ 의 평균과 표준편차는 정규분포로 표현된 posterior distribution으로부터 계산된다. 
+
+---
+
+### 1.3.1. MGVI Calculation Process
+
+- MGVI에서 계산은 다음과 같은 과정을 따라 수행된다:
+- $1.$ 초기 parameter $\hat{\xi}_0$ 를 설정한다. 이 값은 0에 가까운 작은 무작위 값으로 설정한다.
+    - 정확히 0으로 두면 구하는 gradient가 사라지거나 수치적 오류가 발생할 수 있기 때문이다.
+- $2.$ $\hat{\xi}_0$ 을 근사하는 가우시안 분포의 평균으로 사용한다: $\bar{\xi}_0 = \hat{\xi}_0$. 그리고 이 값을 이용하여 공분산 $\Xi_0$ 를 계산한다. 그 결과, 최초의 근사적인 Gaussian posterior distribution $Q_0(\xi) = \mathcal{N}(\bar{\xi}_0, \Xi_0)$ 을 얻어낼 수 있다.
+    - 단, 실제 코드에서 $\Xi_0$ 는 크기가 매우 크기 때문에 메모리에 행렬 전체를 계산해 저장하지 않고, 필요할 때마다 벡터에 연산자를 적용하는 형태로 작용한다. 
+- $3.$ 앞선 단계에서 생성한 가우시안의 모양에서 residual samples을 추출한다: $\Delta\xi_1^*, \dots, \Delta\xi_N^*$
+    - 단, 평균은 제외하고 퍼짐의 정도($\Xi_0$)만 반영된 샘플을 추출한다. 
+    - 즉, 이렇게 뽑아둔 $\{\Delta\xi_k^*\}$ 에 현재 평균 $\bar{\xi}$ 를 더하면($\bar{\xi} + \Delta\xi_k^*$), 언제든 현재 가우시안 분포에서 뽑은 샘플이 된다. 
+- $4.$ 이제 3단계에서 뽑은 $\{\Delta\xi_k^*\}$ 과 공분산 $\Xi_0$ 를 고정해 두고, 가우시안 분포의 중심인 평균 $\bar{\xi}$ 만 이동시켜 true posterior distribution에 최대한 가깝게 맞춘다.
+    - 각 샘플 위치에서의 기울기 평균과 Fisher information metric의 평균을 이용하여 경사 하강법(gradient descent) 방향을 구하고, 선형 탐색(line search)을 통해 $\bar{\xi}$ 를 한 스텝씩 이동시킨다.
+    - KL divergence가 최소화될 때까지(또는 정해진 횟수만큼) 위 과정을 반복하여 최적화된 새로운 평균 $\bar{\xi}_{\text{new}}$ 를 얻는다. 
+    - 실제 코드에서는 이 단계가 **안쪽 루프**에 해당한다.
+- $5.$ 4단계에서 평균이 새롭게 얻어졌으니, 기준점이 달라진다. 이제 새롭게 얻은 평균을 이용하여 2단계로 돌아가 새로운 공분산 $\Xi_1 = \Xi(\hat{\xi}_1)$ 을 구성하고, 3단계(새로운 샘플 뽑기)와 4단계(평균 최적화)를 반복한다.
+    - 이를 **바깥쪽 루프**라고 하며, $\hat{\xi}$ 가 더 이상 크게 변하지 않고 불확실성($\Xi$)과 일관된 상태에 도달할 때까지 계속된다. 
+- $6.$ 최종 수렴 후에 얻은 평균 $\bar{\xi}$ 와 마지막에 추출된 잔차 샘플 $\{\Delta\xi_i^*\}$ 을 합친 어떤 근사적인 posterior sample $\bar{\xi} + \Delta\xi_i^*$ 을 얻는다. 그리고 이 샘플들을 $I(\xi)$, $G(\xi)$ 등으로 변환한 뒤, 그 표본들의 평균(posterior mean)과 표준편차(불확실성)을 최종 결과로 채택한다.
+
+---
+
+### 1.3.2. MGVI Discussion 
+
+- MGVI는 parameter $\xi$ 간의 posterior correlations을 포착할 수 있게 해주지만, multimodality(여러 개의 봉우리를 갖는 분포 특성)은 설명할 수 없으며, posterior를 정규분포로 local approximation하기 때문에 불확실성 값이 과소평가되는 경향이 있다. (Frank et al. 2021a)
+    - 이러한 효과를 예방하기 위해 geoVI를 함께 쓰기도 한다.
+
+---
+
+# References 
+
+- $1.$ [Variational Inference 알아보기 - MLE, MAP부터 ELBO까지, 안형준, 2022](https://modulabs.co.kr/blog/variational-inference-intro)
+- $2.$ [Bayesian self-calibration and imaging in Very Long Baseline Interferometry Jong-Seo Kim et al., 2024](https://arxiv.org/abs/2407.14873)
+- $3.$ [Metric Gaussian Variational Inference, J. Knollmüller and T. A. Enßlin, 2019](https://arxiv.org/abs/1901.11033)
+
+

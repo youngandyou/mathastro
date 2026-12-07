@@ -87,14 +87,22 @@ $$T_pM = \{ \text{all tangent vectors to } M \text{ at } p \}.$$
 
 In fact, this is the same as the tangent plane at $P$ to any of the coordinate patches whose image contains $P$.
 
-**(ii)** Let $M$ be a surface, and let $\mathbf{x}: U \to \mathbb{R}^3$ be a coordinate patch about $p \in M$. The ***coefficients of the Riemannian metric*** (or the ***metric coefficients***) is a function $g_{ij}: U \to \mathbb{R}$ defined by
+**(ii)** Let $M$ be a surface, and let $\mathbf{x}: U \to \mathbb{R}^3$ be a proper coordinate patch about $p \in M$. (That is, $p \in \mathbf{x}(M)$.)
+
+1. The ***coefficients of the Riemannian metric*** (or the ***metric coefficients***) are functions $g_{ij}: U \to \mathbb{R}$ defined by
 
 $$g_{ij}(u_1, u_2) = \langle \mathbf{x}_i(u_1, u_2), \mathbf{x}_j(u_1, u_2) \rangle,$$
 
-or simply $g_{ij} = \langle \mathbf{x}_i, \mathbf{x}_j \rangle$. The ***first fundamental form*** of the surface $M$ is the bilinear form on $T_pM$ given by $g_{ij}$ with resepct to the basis $\{ \mathbf{x}_1, \mathbf{x}_2 \}$.
+or simply $g_{ij} = \langle \mathbf{x}_i, \mathbf{x}_j \rangle$.
+
+2. The ***first fundamental form*** or ***Riemannian metric*** of the surface $M$ is a bilinear form $g_p: T_pM \times T_pM \to \mathbb{R}$ defined by
+
+$$g_p(\mathbf{X}, \mathbf{Y}) = \sum_{i, j = 1}^2 X_i g_{ij} Y_j, \forall \mathbf{X}, \mathbf{Y} \in T_pM,$$
+
+where $\mathbf{X} = X_1 \mathbf{x}_1 + X_2 \mathbf{x}_2$ and $\mathbf{Y} = Y_1 \mathbf{x}_1 + Y_2 \mathbf{x}_2$.
 :::
 
-좌표공간 $\mathbb{R}^3$에서 우리는 기저 $\{ \mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3 \}$를 사용해왔다. 이 기저는 평평한 공간인 $\mathbb{R}^3$에서 기하학을 하기에 최적화된 좋은 기저이지만, 곡면 위에서 커브를 다루거나 거리를 재는 등의 기하적인 행위를 할 때 사용하기에는 다소 부적절하다. 예컨대 곡면 위에서의 곡선의 길이를 재기 위해서는 곡면 위에서 매개변수화된 곡선의 속도 벡터의 크기를 적분해야 한다. 벌써 여기서부터 문제가 생기는데, 크기를 잰다는 것은 곧 내적을 해야한다는 의미이고, 내적은 기저로 표현된 좌표들의 곱셈으로 얻어진다. 따라서 주어진 곡면에서부터 기저를 뽑아내서 사용할 수 있다면 좀 더 논의가 편해지지 않을까 하는 생각을 할 수 있고, 이를 구체화시킨 것이 **제 1 형식(fisrt fundamental form)**이다.
+좌표공간 $\mathbb{R}^3$에서 우리는 기저 $\{ \mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3 \}$를 사용해왔다. 이 기저는 평평한 공간인 $\mathbb{R}^3$에서 기하학을 하기에 최적화된 좋은 기저이지만, 곡면 위에서 커브를 다루거나 거리를 재는 등의 기하적인 행위를 할 때 사용하기에는 다소 부적절하다. 예컨대 곡면 위에서의 곡선의 길이를 재기 위해서는 곡면 위에서 매개변수화된 곡선의 속도 벡터의 크기를 적분해야 한다. 벌써 여기서부터 문제가 생기는데, 크기를 잰다는 것은 곧 내적을 해야한다는 의미이고, 내적은 기저로 표현된 좌표들의 곱셈으로 얻어진다. 따라서 주어진 곡면에서부터 기저를 뽑아내서 사용할 수 있다면 좀 더 논의가 편해지지 않을까 하는 생각을 할 수 있고, 이를 구체화시킨 것이 **제1 기본형식(fisrt fundamental form)**이다.
 
 곡면 $M$과 그 위의 점 $p \in M$이 주어졌을 때 적당한 좌표조각사상 $\mathbf{x}:U \to \mathbb{R}^3$가 존재해서 그 이미지가 $p$를 포함한다고 하자. 이때 접평면 $T_pM$에서 접벡터 $\mathbf{X}, \mathbf{Y}$를 들고오자. 이때 접평면은 기저 $\{ \mathbf{x}_1, \mathbf{x}_2 \}$로 생성되므로 접벡터를 이 기저로 표현할 수 있다.
 
@@ -103,7 +111,7 @@ $$\begin{align*}
 \mathbf{Y} &= Y_1 \mathbf{x}_1 + Y_2 \mathbf{x}_2
 \end{align*}$$
 
-이제 두 벡터의 내적은 다음과 같이 계산된다.
+이제 기저 $\{ \mathbf{x}_1, \mathbf{x}_2 \}$를 기준으로 한 두 벡터의 내적은 다음과 같이 계산된다.
 
 $$\begin{align*}
 \langle \mathbf{X}, \mathbf{Y} \rangle &= \langle X_1 \mathbf{x}_1 + X_2 \mathbf{x}_2, Y_1 \mathbf{x}_1 + Y_2 \mathbf{x}_2 \rangle \\
@@ -113,12 +121,159 @@ $$\begin{align*}
 &= \sum_{i, j = 1}^2 X_i g_{ij} Y_j
 \end{align*}$$
 
-따라서 $g_{ij}$라는 함수를 통해 새로운 이차형식을 유도해 낼 수 있음을 알 수 있다.
+따라서 $g_{ij}$라는 함수를 통해 기존 유클리드 공간에서의 내적의 또 다른 형태를 유도해 낼 수 있음을 알 수 있다.
+
+## How to measure the length of a curve on a surface
+앞서 우리는 곡면 위에서 커브와 같은 대상을 다루기 위해 새로운 쌍선형사상 $g_p$를 정의했었다. 이제 이를 통해 곡면 위의 커브의 길이를 계산할 수 있다.
+
+커브 $\alpha: [a, b] \to \mathbb{R}^3$가 곡면 $M \subset \mathbb{R}^3$ 위에 있고, 커브의 이미지 $\alpha([a, b])$를 포함하는 고유조각사상 $\mathbf{x}: U \to \mathbb{R}^3$가 있다고 하자. 그러면 커브는 로컬한 센스로 $\alpha(t) = \mathbf{x}(\alpha_1(t), \alpha_2(t))$와 같이 나타낼 수 있고, 체인 룰에 의해
+
+$$\begin{align*}
+\alpha'(t) &= \alpha_1'(t) \mathbf{x}_1(\alpha_1(t), \alpha_2(t)) + \alpha_2'(t) \mathbf{x}_2(\alpha_1(t), \alpha_2(t)) \\
+&= \sum_{i} \alpha_i'(t) \mathbf{x}_i(\alpha_1(t), \alpha_2(t))
+\end{align*}$$
+
+$$\begin{align*}
+\| \alpha'(t) \| &= \sqrt{g_p(\alpha'(t), \alpha'(t))} \\
+&= \sqrt{\sum_{i, j} \alpha_i'(t) g_{ij}(\alpha_1(t), \alpha_2(t)) \alpha_j'(t)}
+\end{align*}$$
+
+가 성립한다. 이제 제1 기본형식을 이용해 커브의 길이를 계산해주면 다음과 같다.
+
+$$\begin{align*}
+\ell_\alpha([a, b]) &= \int_a^b \| \alpha'(t) \| dt \\
+&= \int_a^b \sqrt{\sum_{i, j} \alpha_i'(t) g_{ij}(\alpha_1(t), \alpha_2(t)) \alpha_j'(t)} dt.
+\end{align*}$$
 
 ## Remark 1
-**(i)** The metric coefficient $g_{ij}$ is the standard inner product $\langle \cdot, \cdot \rangle : \mathbb{R}^3 \times \mathbb{R}^3 \to \mathbb{R}$ restricted to $T_pM$. That is, $g_{ij} = \langle \cdot, \cdot \rangle \Big \vert_{T_pM \times T_pM} : T_pM \times T_pM \to \mathbb{R}$.
+::: {.math-box}
+**(i)** The first fundamental form $g_p$ is the standard inner product $\langle \cdot, \cdot \rangle : \mathbb{R}^3 \times \mathbb{R}^3 \to \mathbb{R}$ restricted to $T_pM$. That is, $g_p = \langle \cdot, \cdot \rangle \Big \vert_{T_pM \times T_pM} : T_pM \times T_pM \to \mathbb{R}$.
 
 **(ii)** The matrix $[g_{ij}]$ is the representation of the restricted inner product with respect to the basis $\{ \mathbf{x}_1, \mathbf{x}_2 \}$. Thus, $[g_{ij}]$ is a invertible symmetric positive definite matrix.
+:::
+
+## Example 2
+::: {.math-box}
+Let $M$ be a surface and let $\mathbf{x} : U \to \mathbb{R}^3$ be a coordinate patch.
+
+**(i)** Let $M$ be a $xy$-plne and let $\mathbf{x} :\mathbb{R}^2 \to \mathbb{R}^3$ defined by $\mathbf{x}(u_1, u_2) = (u_1, u_2, 0)$. Then $\mathbf{x}_1 = (1, 0, 0)$ and $\mathbf{x}_2 = (0, 1, 0)$, so
+
+$$[g_{ij}] = \begin{bmatrix}
+1 & 0 \\
+0 & 1
+\end{bmatrix}.$$
+
+**(ii)** Consider a Monge patch $\mathbf{x}: U \to \mathbb{R}^3$ defined by $\mathbf{x}(u_1, u_2) = (u_1, u_2, f(u_1, u_2))$ for some differentiable function $f: U \to \mathbb{R}$. Then $\mathbf{x}_1 = (1, 0, f_1)$ and $\mathbf{x}_2 = (0, 1, f_2)$, so
+
+$$[g_{ij}] = \begin{bmatrix}
+1+f_1^2 & f_1f_2 \\
+f_1f_2 & 1 + f_2^2.
+\end{bmatrix}$$
+
+**(iii)** Let $M = S^2$ nad let $\mathbf{x}: D \to S^2$ defined by $\mathbf{x}(u_1, u_2) = (u_1, u_2)$. Then 
+
+$$\mathbf{x}_1 = \left( 1, 0, -\frac{u_1}{\sqrt{1 - u_1^2 - u_2^2}} \right) \quad \text{and} \quad \mathbf{x}_2 = \left( 0, 1, -\frac{u_2}{\sqrt{1 - u_1^2 - u_2^2}} \right),$$
+
+so
+
+$$\begin{align*}
+[g_{ij}] &= \begin{bmatrix}
+\frac{1-u_2^2}{1-u_1^2 - u_2^2} & \frac{u_1u_2}{1-u_1^2-u_2^2} \\
+\frac{u_1u_2}{1-u_1^2-u_2^2} & \frac{1-u_1^2}{1-u_1^2 - u_2^2}
+\end{bmatrix} \\
+&= \frac{1}{1-u_1^2 - u_2^2} \begin{bmatrix}
+1-u_2^2 & u_1u_2 \\
+u_1u_2 & 1-u_1^2
+\end{bmatrix}
+\end{align*}$$
+:::
+
+# Curvature
+## Definition 3
+::: {.math-box}
+Let $M$ be a surface and let $\mathbf{x} : U \to \mathbb{R}^3$ be a coordinate patch. Let $\alpha: I \to \mathbb{R}^3$ be a unit speed curve with $\alpha(I) \subset \mathbf{x}(U)$, and let $\{ \kappa, \tau, T, N, B \}$ be the Frenet-Serret apparatus of $\alpha$.
+
+**(i)** The ***intrinsic normal vector*** $S$ is defined by $S = \mathbf{n} \times T$ where $\mathbf{n}$ is the unit normal vector to the surface $M$.
+
+**(ii)** For a point $p \in M$, the ***normal space*** $N_pM$ of $M$ at $p$ is a set $N_pM = \{ r\mathbf{n} \mid r \in \mathbb{R} \}$. That is, $N_pM$ is the set of all vectors perpendicular to $M$ at $p$.
+
+**(iii)** The ***normal curvature*** $\kappa_n$ of $\alpha$ is defined as $\kappa_n = \langle \alpha'', \mathbf{n} \rangle$.
+
+**(iv)** The ***geodesic curvature*** $\kappa_g$ of $\alpha$ is defined as $\kappa_g = \langle \alpha'', \mathbf{S} \rangle$.
+:::
+
+우리는 커브를 다룰 때 프레네-세레 도구 $\{ \kappa, \tau, T, N, B \}$를 사용해서 $\{ T, N, B \}$로 로컬한 지점에서 곡선을 다뤘고, 곡률 $\kappa$와 토션 $\tau$를 통해 글로벌한 곡선의 특성을 다뤘다. 마찬가지로, 곡면에 대해서도 주어진 곡면이 얼마나 휘어있는지 다룰 수 있는, 곡률의 역할을 하는 값을 정의하려고 한다. 이를 위해 우선 곡면 위에 놓인 커브 $\alpha$와 $\alpha$의 이미지를 포함하는 조각사상 $\mathbf{x}$를 고려할텐데, 곡면이 더 많이 휘어있을수록 그 위에 놓인 커브도 함께 휘어있을 것이기 때문에 커브의 이론으로 접근하는 방향은 자연스럽다.
+
+한편 제1 기본형식을 정의할 때와 마찬가지로, 곡면 위 커브를 분석한다는 점에서 우리는 프레네-세레 기저가 아닌 새로운 기저를 도입함으로 커브를 분석하려고 한다. 커브 위 한 점 $p$를 고정한다면 여전히 곡면 위의 점이므로 그 점에서의 접공간 $T_pM$과 노말 벡터 $\mathbf{n}$을 생각할 수 있다. 이때 $T_pM$은 $\mathbb{R}^3$의 $2$차원 부분공간이고, 노말 벡터 $\mathbf{n}$으로 생성되는 **법공간(normal space)** $N_pM$은 자명하게 $T_pM$과 직교하는 $\mathbb{R}^3$의 $1$차원 부분공간임을 알 수 있다. 즉 $T_pM^\perp = N_pM$이므로 $\mathbb{R}^3 = T_pM \oplus N_pM$이다. 따라서 $\mathbb{R}^3$의 모든 벡터는 점 $p$를 기준으로 접공간의 벡터와 법공간의 벡터로 유일하게 분해되고, 즉
+
+$$\alpha''(s) = \mathbf{X}(s) + \mathbf{V}(s)$$
+
+와 같이 쓸 수 있다. 이때 $\mathbf{X} \in T_pM, \mathbf{V} \in N_pM$으로 주어진다.
+
+한편 $\| \alpha'(s) \|^2 = \langle \alpha'(s), \alpha'(s) \rangle = 1$이므로 양변을 미분하면 
+
+$$\langle \alpha''(s), T(s) \rangle = \langle \alpha''(s), \alpha'(s) \rangle = 0$$
+
+을 얻는다. 또한 자명하게 $\langle \mathbf{V}(s), T(s) \rangle = 0$이므로 $\langle \mathbf{X}(s), T(s) \rangle = 0$을 얻는다. 마찬가지로 $\langle \mathbf{X}(s), \mathbf{n}(s) \rangle = 0$이므로 벡터 $\mathbf{X}(s)$는 $T(s)$와 $\mathbf{n}(s)$에 모두 수직인 벡터이면서 $T_pM$에 속해야함을 알 수 있다. 즉, 위에서 정의한 $\mathbf{S} = \mathbf{n} \times T$로 생성되는 벡터임을 알 수 있고, 이 벡터는 $T$와 수직, 즉 선형독립이므로 $\{ T, \mathbf{S}\}$는 접공간 $T_pM$을 생성하는 기저이다.
+
+![](sphere_curve_frame.png)
+
+이제 두번 미분한 벡터인 $\alpha''$을 곡면 $M$의 언어로 표현해내는 두 벡터를 찾았고, 이 벡터의 크기와 곡면의 곡률을 자연스럽게 연결지을 수 있다. 따라서 **법곡률(normal curvature)** $\kappa_n$을 벡터 $\mathbf{n}$의 계수인 $\langle \alpha'', \mathbf{n} \rangle$로 정의하고, **측지곡률(geodesic curvature)** $\kappa_g$를 벡터 $\mathbf{S}$의 계수인 $\langle \alpha'', \mathbf{S} \rangle$로 정의한다. 직관적으로 생각했을 때 법곡률은 곡면 $M$ 자체가 얼마나 휘어있는지를 측정하는 지표이고 측지곡률은 곡면 위의 커브 $\alpha$가 얼마나 휘어있는지를 측정하는 지표라고 할 수 있겠다.
+
+두 곡률은 당연하지만 일반적으로 구분되는 값인데, 곡면 자체가 휘어지는 정도와 곡면 위의 커브가 휘어지는 정도가 반드시 같을 필요는 없기 때문이다. 원기둥과 같이 휘어진 공간에서도 전혀 굽지 않은 직선을 그을 수 있고, 아예 휘지 않은 평면에서도 휘어 있는 원을 그릴 수 있기 때문이다.
+
+## Remark 1
+::: {.math-box}
+**(i)** Although $\kappa \ge 0$, $\kappa_n$ and $\kappa_g$ can be negative. In fact, a change of the sign of $\mathbf{n}$ changes the signs of $\kappa_n$ and $\kappa_g$.
+
+**(ii)** Since $\alpha''(s) = \kappa(s) N(s)$ and $\alpha''(s) = \kappa_n(s) \mathbf{n}(s) + \kappa_g(s) \mathbf{S}(s)$, we have
+
+$$\kappa^2 = \kappa_n^2 + \kappa_g^2.$$
+:::
+
+# Second Fundamental Form
+## Definition 4
+::: {.math-box}
+Let $M$ be a surface, and let $\mathbf{x}: U \to \mathbb{R}^3$ be a coordinate patch.
+
+**(i)** The ***coefficients of the second fundamental form*** of a coordinate patch $\mathbf{x}$ are functions $L_{ij}: U \to \mathbb{R}$ defined by $L_{ij} = \langle \mathbf{x}_{ij}, \mathbf{n} \rangle$.
+
+**(ii)** The ***second fundamental form*** is a bilinear form $II: T_pM \times T_pM \to \mathbb{R}$ defined by
+
+$$II(\mathbf{X}, \mathbf{Y}) = \sum_{i, j} X_i L_{ij} Y_j, \forall \mathbf{X}, \mathbf{Y} \in T_pM,$$
+
+where $\mathbf{X} = X_1 \mathbf{x}_1 + X_2 \mathbf{x}_2$ and $\mathbf{Y} = Y_1 \mathbf{x}_1 + Y_2 \mathbf{x}_2$.
+:::
+
+## Example 3
+::: {.math-box}
+**(i)** Consider a Monge patch $\mathbf{x}: U \to \mathbb{R}^3$ defined by $\mathbf{x}(u_1, u_2) = (u_1, u_2, f(u_1, u_2))$ for some differentiable function $f: U \to \mathbb{R}$. Then 
+
+$$\begin{align*}
+\mathbf{x}_1 &= (1, 0, f_1) \\
+\mathbf{x}_2 &= (0, 1, f_2) \\
+\mathbf{x}_{11} &= (0, 0, f_{11}) \\
+\mathbf{x}_{22} &= (0,0, f_{22}) \\
+\mathbf{x}_{12} &= (0, 0, f_{12}) = \mathbf{x}_{21},
+\end{align*}$$
+
+and
+
+$$\mathbf{n} = \frac{\mathbf{x}_1 \times \mathbf{x}_2}{\| \mathbf{x}_1 \times \mathbf{x}_2\|} = \frac{(-f_1, -f_2, 1)}{\sqrt{1 + f_1^2 + f_2^2}}.$$
+
+Hence,
+
+$$\begin{align*}
+[L_{ij}] = \begin{bmatrix}
+\frac{f_{11}}{\sqrt{1 + f_1^2 + f_2^2}} & \frac{f_{12}}{\sqrt{1 + f_1^2 + f_2^2}} \\
+\frac{f_{12}}{\sqrt{1 + f_1^2 + f_2^2}} & \frac{f_{22}}{\sqrt{1 + f_1^2 + f_2^2}}
+\end{bmatrix} \\
+&= \frac{1}{\sqrt{1+f_1^2+f_2^2}} \begin{bmatrix}
+f_{11} & f_{12} \\
+f_{12} & f_{22}
+\end{bmatrix}.
+\end{align*}$$
+:::
 
 # Reference
 - R. S. Millman and G. D. Parker, Elements of Differential Geometry, Prentice-Hall, 1977.

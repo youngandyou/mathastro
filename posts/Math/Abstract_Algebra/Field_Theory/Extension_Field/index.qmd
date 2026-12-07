@@ -378,6 +378,8 @@ Let $E$ be an extension field of a field $F$, and let $K$ be an extension field 
 $$[F_r:F_1] = [F_r:F_{r-1}][F_{r-1}:F_{r-2}] \cdots [F_2:F_1].$$
 
 **(v)** Let $\alpha \in E$ be algebraic over $F$, and let $\beta \in F(\alpha)$. Then $\deg(\beta, F)$ divides $\deg(\alpha, F)$.
+
+**(vi)** Let $E$ be an algebraic extension of a field $F$. Then $E$ is a finite extension of $F$ $\iff$ $E = F(\alpha_1, \dots, \alpha_n)$ for some $\alpha_1, \dots, \alpha_n \in E$.
 :::
 
 ::: {.callout-note title="Proof" collapse="true" icon=false}
@@ -427,15 +429,37 @@ $$[K:F] = mn = [K:E][E:F].$$
 
 We will show that $F(\alpha)$ is a finite extension of $F(\beta)$. Since $\alpha$ is algebraic over $F$ and $F \le F(\beta)$, $\alpha$ is algebraic over $F(\beta)$. Then $F(\alpha, \beta) = (F(\beta))(\alpha)$ is a finite dimensional vector space over $F(\beta)$. By Remark 2 **(i)**, $F(\alpha, \beta) = F(\alpha)$, so $F(\alpha)$ is a finite dimensional vector space over $F(\beta)$. Hence, $F(\alpha)$ is a finite extension of $F(\beta)$.
 
-Since $\deg(\alpha, F) = [F(\alpha):F], \deg(\beta, F) = [F(\beta):F]$ and $[F(\alpha):F] = [F(\alpha):F(\beta)] [F(\beta):F]$ by Theorem 4 **(iii)**, $\deg(\beta, F)$ divides $\deg(\alpha, F)$. $\blacksquare$
+Since $\deg(\alpha, F) = [F(\alpha):F], \deg(\beta, F) = [F(\beta):F]$ and $[F(\alpha):F] = [F(\alpha):F(\beta)] [F(\beta):F]$ by Theorem 4 **(iii)**, $\deg(\beta, F)$ divides $\deg(\alpha, F)$.
+
+**(vi)** $(\implies)$ Suppose that $E$ is a finite extension of $F$. If $[E:F] = 1$, then $E = F$, so $E = F(1)$.
+
+If $[E:F] \ge 2$, then there is an algebraic element $\alpha_1 \in E \setminus F$ such that $F(\alpha_1) \subset E$. If $E = F(\alpha_1)$, then we are done.
+
+If $F(\alpha_1) \subsetneq E$, then $[E:F(\alpha_1)] \ge 2$ and there exists an algebraic element $\alpha_2 \in E \setminus F(\alpha_1)$ such that $F(\alpha_1, \alpha_2) = (F(\alpha_1))(\alpha_2) \subset E$. If $E = F(\alpha_1, \alpha_2)$, then we are done.
+
+Continuing this process, we must arrive at $\alpha_n$ such that 
+
+$$F(\alpha_1, \dots, \alpha_n) = E$$
+
+and
+
+$$[E:F] = [E:F(\alpha_1, \dots, \alpha_{n-1})] \cdots [F(\alpha_1):F]$$
+
+is finite, because $E$ is a finite extension of $F$.
+
+$(\impliedby)$ Suppose that $E = F(\alpha_1, \dots, \alpha_n)$ for some $\alpha_1, \dots, \alpha_n \in E$. Since $E$ is an algebraic extension of $F$, $\alpha_1$ is algebraic over $F$. Then $F(\alpha_1)$ is a finite extension of $F$ by Theorem 3 **(i)**.
+
+Since $\alpha_2$ is algebraic over $F$, so $F(\alpha_1)$, $F(\alpha_1, \alpha_2)$ is a finite extension of $F(\alpha_1)$. Repeating this process, $F(\alpha_1, \dots, \alpha_{n})$ is a finite extension of $F(\alpha_1, \dots, \alpha_{n-1})$. By **(iv)**, we conclude that $E = F(\alpha_1, \dots, \alpha_n)$ is a finite extension of $F$. $\blacksquare$
 :::
 
 ## Remark 2
+::: {.math-box}
 **(i)** Let $F \le E$, and let $\alpha \in E$ be algebraic over $F$. If $\beta \in F(\alpha)$, then $F(\alpha) = F(\alpha, \beta)$.
 
 **(ii)** The converse of Theorem 4 **(i)** does not hold in general, i.e., an algebraic extension of $F$ need not be a finite extension of $F$.
 
 **(iii)** A basis for $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ over $\mathbb{Q}$ is $\{ 1, \sqrt{2}, \sqrt{3}, \sqrt{6} \}$.
+:::
 
 ::: {.callout-note title="Proof" collapse="true" icon=false}
 **(i)** Since $F(\alpha, \beta) = (F(\alpha))(\beta)$ is the smallest subfield of $E$ containing $F(\alpha)$ and $\beta$, we have $F(\alpha) \subset F(\alpha, \beta)$. Furthermore, since $F(\alpha, \beta)$ is the smallest subfield of $E$ containing $F, \alpha, \beta$ and $F(\alpha)$ contains $F, \alpha, \beta$, we have $F(\alpha, \beta) \subset F(\alpha)$. Hence, $F(\alpha) = F(\beta)$.
@@ -489,6 +513,65 @@ Hence, $\sqrt{3} \notin \mathbb{Q}$.
 Since $x^2 - 3 \in (\mathbb{Q}(\sqrt{2}))[x]$, $\sqrt{3}$ is algebraic over $\mathbb{Q}(\sqrt{2})$. Then $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ has a basis $\{ 1, \sqrt{3} \}$ over $\mathbb{Q}(\sqrt{2})$.
 
 Hence, $\mathbb{Q} \lneq \mathbb{Q}(\sqrt{2}) \lneq \mathbb{Q}(\sqrt{2}, \sqrt{3})$, and therefore a basis for $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ is $\{ 1, \sqrt{2}, \sqrt{3}, \sqrt{2} \cdot \sqrt{3} \}$. $\blacksquare$
+:::
+
+# Algebraic Closure
+## Definition 5
+::: {.math-box}
+Let $E$ be an extension field of a field $F$.
+
+**(i)** The ***algebraic closure of $F$ in $E$*** is the set $\overline{F}_E = \{ \alpha \in E \mid \alpha \text{ is algebraic over } F \}.$
+
+**(ii)** A field $F$ is said to be ***algebraically closed*** if every nonconstant polynomial in $F[x]$ has a zero in $F$.
+:::
+
+위상수학에서 위상공간 $X$와 $A \subset X$에 대해서 클로저 $\overline{A}$가 $\overline{A} = A \cup A'$로 얻어졌듯이, 대수학에서 정의하는 클로저 또한 확대체 $E$가 주어졌을 때 $F$와 $F$에서 대수적인 $E$의 원소들을 모두 더한 집합으로 받아들이면 된다. 
+
+한편 $\mathbb{R}$ 위에서는 영점이 존재하지 않던 $x^2+1 \in \mathbb{R}[x]$와 같은 다항식이 체를 $\mathbb{C}$로 확장하면 영점을 가질 수 있었고, 대수학의 기본 정리를 생각해본다면 복소수체 $\mathbb{C}$는 그 자체로 "닫혀있는" 체라고 받아들일 수 있다. 정수, 유리수, 실수 모두 그 자체만으로는 모든 다항식의 영점을 품을 수 없지만 복소수에서는 모든 영점이 존재한다.
+
+이제 논의를 확장시켜서, 그렇다면 모든 체 $F$에 대해서도 대수적으로 "닫혀있는" 대수적 확대체를 항상 찾을 수 있을까? 언뜻 생각하면 위에서 정의한 클로저 $\overline{F}_E$를 택하면 될 것 같지만, 클로저 $\overline{F}_E$는 대수적 확대체이지만 항상 대수적으로 닫혀있지는 않다.
+
+예컨대 $\overline{\mathbb{Q}}_{\mathbb{Q}(x)}$를 생각해보자. 임의의 유리식 $\frac{p(x)}{q(x)} \in \mathbb{Q}(x) \setminus \mathbb{Q}$가 $\mathbb{Q}$ 위에서 대수적이라고 가정하자. 이때 $\frac{p(x)}{q(x)}$는 공통인수가 없다고 가정한다. 즉, $p(x)$와 $q(x)$는 서로소라고 둔다.
+
+그러면 영이 아닌 다항식 $f(t) = a_nt^n + a_{n-1}t^{n-1} + \cdots + a_0 \in \mathbb{Q}[t]$가 존재해서
+
+$$\begin{align*}
+&f \left( \frac{p(x)}{q(x)} \right) = a_n \frac{p^n(x)}{q^n(x)} + a_{n-1} \frac{p^{n-1}(x)}{q^{n-1}(x)} + \cdots + a_0 = 0 \\
+\implies &a_np^n(x) + a_{n-1}p^{n-1}(x)q(x) + \cdots + a_0q^n(x) = 0 \\
+\implies & a_np^n(x) = q(x) (-a_{n-1}p^{n-1}(x) + \cdots -a_nq^{n-1}(x))
+\end{align*}$$
+
+이 성립한다. 따라서 $q(x) \mid a_np^n(x)$이고, $a_n$은 상수이므로 $q(x) \mid p^n(x)$가 성립한다. 한편 $p(x)$와 $q(x)$가 서로소이기 때문에 $q(x)$는 영이 아닌 상수, 즉 $\mathbb{Q}$의 원소일 수 밖에 없다. 따라서 
+
+$$r(x) = \frac{p(x)}{q(x)} \in \mathbb{Q}[x] \setminus \mathbb{Q}$$
+
+로 둘 수 있다. 그러면 $\deg(r(x)) \ge 1$이고 $f(t)$ 또한 영이 아닌 다항식이므로 $\deg(f(t)) \ge 1$이다. 따라서 $\deg (f(r(x))) \ge 1$이고, 이는 $f(r(x)) \neq 0$을 의미하므로 모순이다. 따라서 $\mathbb{Q}(x) \setminus \mathbb{Q}$의 모든 원소는 $\mathbb{Q}$ 위에서 초월적이고, 따라서 대수적인 원소는 오직 자기 자신의 원소 뿐이다. 다시 말해 $\overline{\mathbb{Q}}_{\mathbb{Q}(x)} = \mathbb{Q}$가 성립하는데, 유리수체 $\mathbb{Q}$는 대수적으로 닫혀있지 않으므로 클로저와 대수적으로 닫혀있음은 관련이 없음을 알 수 있다.
+
+따라서 우리는 체 $F$의 대수적 확대체이면서 동시에 대수적으로 닫혀있는 집합을 찾고 싶고, 그러한 집합을 단순히 체 $F$의 클로저 $\overline{F}$로 정의한다. 여기서는 굳이 $F$의 확대체 $E$가 주어질 필요없이, 체 $F$가 주어진 것만으로 정의할 수 있다. 이제 $\overline{F}$는 그 자체로 완벽한 $F$의 대수적 확대체라고 볼 수 있는데, 첫째로는 아래 정리 **(iii)**에 의해 여기서 더 대수적으로 확장할 수 없음이 보장되어 있고, 다시 말해 빠뜨린 것이 없고, 둘째로는 $\overline{F}$가 $F$를 포함하는 대수적으로 닫힌 확대체 중 가장 작기 때문이다. 마치 위상수학에서 클로저 $\overline{A}$가 $A$를 포함하는 가장 작은 닫힌 집합인 것과 동일하다. 따라서 한 마디로 요약하면 $\overline{F}$는 대수적 확대체 중에서는 가장 크고, 대수적으로 닫힌 확대체 중에서는 가장 작다.
+
+## Theorem 5
+::: {.math-box}
+Let $E$ be an extension field of a field $F$.
+
+**(i)** $\overline{F}_E \le E$.
+
+**(ii)** A field $F$ is algebraically closed $\iff$ every nonconstant polynomial in $F[x]$ factors in $F[x]$ into linear factors.
+
+**(iii)** An algebraically closed field $F$ has no proper algebraic extensions, that is, no algebraic extensions $E$ with $F \lneq E$.
+
+**(iv)** Every field $F$ has an algebraic closure $\overline{F}$.
+
+**(v)** **(Fundamental Theorem of Algebra)** $\mathbb{C}$ is algebraically closed.
+:::
+
+::: {.callout-note title="Proof" collapse="true" icon=false}
+**(i)** Let $\alpha, \beta \in \overline{F}_E$. Since $\alpha, \beta$ are algebraic over $F$, $F(\alpha, \beta)$ is an algebraic extension of $F$, so $F(\alpha, \beta) \subset \overline{F}_E$. Thus, $\overline{F}_E$ contains $\alpha \pm \beta, \alpha \beta$ and $\frac{\alpha}{\beta} (\beta \neq 0)$. Furthermore, $\overline{F}_E$ contains $0$ and $1$ because $x, x-1 \in F[x]$. Thus, $\overline{F}_E \le E$.
+
+**(ii)** $(\implies)$ Suppose that $F$ is algebraically closed. Let $f(x) \in F[x] \setminus F$. Since $f(x)$ has a zero $\alpha$ in $F$, $f(x) = (x-\alpha)g(x)$ for some $g(x) \in F[x]$ by the factor theorem. If $g(x) \in F[x] \setminus F$, then it has a zero $\beta$ in $F$, so $f(x) = (x-\alpha)(x-\beta)h(x)$ for some $h(x) \in F[x]$. Continuing, we get a factorization of $f(x)$ in $F[x]$ into linear factors.
+
+$(\impliedby)$ Let $f(x) \in F[x] \setminus F$. Then there exists a linear polynomial $ax+b \in F[x]$ such that $ax+b \mid f(x)$. Then $-\frac{b}{a}$ is a zero of $f(x)$ in $F$. Hence, $F$ is algebraically closed.
+
+**(iii)** Let $E$ be an algebraic extension of $F$, and let $\alpha \in E$. Since $F$ is algebraically closed, $\mathrm{irr}(\alpha, E)$ factors in $F[x]$ into linear factors by **(ii)**. Since $\mathrm{irr}(\alpha, E)$ divides $f(x)$ for any $f(x) \in F[x]$ with $f(\alpha) = 0$, we must have $\mathrm{irr}(\alpha, E) = x-\alpha$. Hence, $\alpha \in F$, and therefore $F = E$. $\blacksquare$
 :::
 
 # Reference

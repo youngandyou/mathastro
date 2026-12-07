@@ -1,5 +1,5 @@
 ---
-title: "Simple Surface"
+title: "Coordinate Patch"
 author: "Youmin Chun"
 date: "2026-11-23 00:00:01"
 description: "단순 곡면(Simple Surface) 혹은 좌표조각사상(Coordinate Patch), 좌표 변환(Coordinate Transformation) 접평면(Tangent Plane)과 접벡터(Tangent Vector)에 대해서 다룬다."
@@ -10,7 +10,7 @@ categories:
 # Simple Surface
 ## Definition 1
 ::: {.math-box}
-Let $U$ be an open subset of the Euclidean space $\mathbb{R}^2$ with coordinates $u_1, u_2$. A ***simple surface*** (or a ***coordinate patch***) is a one-to-one $C^\infty$ function $\mathbf{x}: U \to \mathbb{R}^3$ if
+Let $U$ be an open subset of the Euclidean space $\mathbb{R}^2$ with coordinates $u_1, u_2$. A ***coordinate patch*** (or a ***simple surface***) is a one-to-one $C^\infty$ function $\mathbf{x}: U \to \mathbb{R}^3$ if
 
 $$\frac{\partial \mathbf{x}}{\partial u_1}(p) \times \frac{\partial \mathbf{x}}{\partial u_2}(p) \neq \mathbf{0}, \forall p \in U.$$
 :::
@@ -21,7 +21,7 @@ $$\frac{\partial \mathbf{x}}{\partial u_1}(p) \times \frac{\partial \mathbf{x}}{
 
 또한 곡선을 공부할 때 편의를 위해 속력이 $0$이 되지 않는 정칙 곡선(regular curve)을 항상 가정했듯이, 곡면의 경우에도 이와 대응되는 이른바 "정칙 곡면"을 정의할 필요가 생기고 이를 위와 같이 ***단순 곡면(simple surface)*** 혹은 ***좌표조각사상(coordinate patch)***이라고 부른다. 접평면(tangent plane)의 정의를 보면 알겠지만, 단순 곡면의 정의는 사실상 모든 점에서 접평면이 존재할 조건과 동일하다. 때에 따라 함수 $\mathbf{x}$가 아니라 이미지 $\mathbf{x}(U)$를 단순 곡면이라고 부르기도 한다.
 
-한편 위에서 "조각"이라고 표현한 이유는 한번에 전체 곡면을 표현하는 매개변수화를 찾는 일이 무척이나 어렵고, 때로는 불가능하기 때문이다. 당장 $S^2$만 해도 하나의 매개변수화가 $S^2$ 전체를 표현할 수 없는데, 단순 곡면 $\mathbf{x}: U \to \mathbb{R}^3$가 $S^2$를 이미지로 갖는다면 역함수가 존재해서 $\mathbf{x}^{-1}(S^2) = U$가 성립한다. 이때 $\mathbf{x}$는 연속함수이고 $S^2$는 컴팩트여서 $U$ 역시 컴팩트해야 하지만 일반적으로 $U$는 컴팩트하지 않기 때문에 모순이다. 따라서 아래 예시와 같이 구를 여러 부분으로 나누는 방법과 같이 매개변수화를 해야 하고, 이는 실제로 일반적인 곡면의 정의가 된다. 이와 같이 곡면을 수학적으로 표현하기 위해서 조각 조각 잘라서 매개변수화로 표현해야 하고, 이때 겹치는 부분에서 매개변수화가 "잘 정의"될 필요가 생긴다. 이는 아래에서 소개할 좌표 변환(coordinate transformation)으로 해결된다.
+한편 위에서 "조각"이라고 표현한 이유는 한번에 전체 곡면을 표현하는 매개변수화를 찾는 일이 무척이나 어렵고, 때로는 불가능하기 때문이다. 당장 $S^2$만 해도 하나의 매개변수화가 $S^2$ 전체를 표현할 수 없는데, 단순 곡면 $\mathbf{x}: U \to \mathbb{R}^3$가 $S^2$를 이미지로 갖는다면 역함수가 존재해서 $\mathbf{x}^{-1}(S^2) = U$가 성립한다. 이때 $\mathbf{x}$는 연속함수이고 $S^2$는 컴팩트여서 $U$ 역시 컴팩트해야 하지만 일반적으로 $U$는 컴팩트하지 않기 때문에 모순이다. 따라서 아래 예시와 같이 구를 여러 부분으로 나누는 방법과 같이 매개변수화를 해야 하고, 이는 실제로 일반적인 곡면의 정의가 된다. 이와 같이 곡면을 수학적으로 표현하기 위해서 조각 조각 잘라서 매개변수화로 표현해야 하고, 이때 겹치는 부분에서 매개변수화가 "잘 정의"될 필요가 생긴다. 이는 아래에서 소개할 **좌표 변환(coordinate transformation)**으로 해결된다.
 
 ## Example 1
 ::: {.math-box}
@@ -29,7 +29,7 @@ $$\frac{\partial \mathbf{x}}{\partial u_1}(p) \times \frac{\partial \mathbf{x}}{
 
 $$x(u_1, u_2) = (u_1, u_2, 0), \forall (u_1, u_2) \in \mathbb{R}^2.$$
 
-Then $\mathbf{x}$ is clearly a simple surface.
+Then $\mathbf{x}$ is clearly a coordinate patch.
 
 **(ii)** **(Monge Patch)** Let $U$ be an open subset of $\mathbb{R}^2$, and let $f: U \to \mathbb{R}$ be a $C^\infty$ map. Define $\mathbf{x}: U \to \mathbb{R}^3$ by 
 
@@ -42,13 +42,13 @@ $$\begin{align*}
 \implies \frac{\partial \mathbf{x}}{\partial u_1} \times \frac{\partial \mathbf{x}}{\partial u_1} = (- \frac{\partial \mathbf{x}}{\partial u_1}, - \frac{\partial \mathbf{x}}{\partial u_2}, 1) \neq \mathbf{0},
 \end{align*}$$
 
-$\mathbf{x}$ is a simple surface, which is called a ***Monge patch***.
+$\mathbf{x}$ is a coordinate patch, which is called a ***Monge patch***.
 
 **(iii)** For the disk $D = \{ (u_1, u_2) \in \mathbb{R}^2 \mid u_1^2 + u_2^2 < 1 \}$, define $\mathbf{x}: D \to \mathbb{R}^3$ by
 
 $$\mathbf{x}(u_1, u_2) = \left(u_1, u_2, \sqrt{1 - u_1^2 - u_2^2} \right), \forall (u_1, u_2) \in D.$$
 
-This is a Monge patch, so it is a simple surface. Note that the image is the upper half of $S^2$.
+This is a Monge patch, so it is a coordinate patch. Note that the image is the upper half of $S^2$.
 
 **(iv)** For $U = (0, 2\pi) \times (0, \pi)$, define $\mathbf{x} : U \to \mathbb{R}^3$ by
 
@@ -90,11 +90,11 @@ Let $V, U$ be open subsets of $\mathbb{R}^2$. A ***coordinate transformation*** 
 
 ## Theorem 1
 ::: {.math-box}
-Let $V, U$ be open subsets of $\mathbb{R}^2$, and let $f: V \to U$ be a coordinate transformation. Let $\mathbf{x} : U \to \mathbb{R}^3$ is a simple surface.
+Let $V, U$ be open subsets of $\mathbb{R}^2$, and let $f: V \to U$ be a coordinate transformation. Let $\mathbf{x} : U \to \mathbb{R}^3$ is a coordinate patch.
 
 **(i)** The Jacobian $Jf$ of $f$ is invertible, so $\det(Jf) \neq 0$.
 
-**(ii)** The function $\mathbf{y} = \mathbf{x} \circ f : V \to \mathbb{R}^3$ is a simple surface with the same image as $\mathbf{x}$.
+**(ii)** The function $\mathbf{y} = \mathbf{x} \circ f : V \to \mathbb{R}^3$ is a coordinate patch with the same image as $\mathbf{x}$.
 
 **(iii)** The inverse $f^{-1}$ of $f$ is also a coordinate transformation.
 
@@ -145,15 +145,15 @@ for all points in $V$. $\blacksquare$
 # Tangent Plane
 ## Definition 3
 ::: {.math-box}
-Let $\mathbf{x}: U \to \mathbb{R}^3$ be a simple surface. 
+Let $\mathbf{x}: U \to \mathbb{R}^3$ be a coordinate patch. 
 
 **(i)** The $u_1$-curve $\alpha$ through $p = \mathbf{x}(a, b)$ is given by $\alpha(u_1) = \mathbf{x}(u_1, b)$, and the $u_2$-curve $\beta$ through $p = \mathbf{x}(a, b)$ is given by $\beta(u_2) = \mathbf{x}(a, u_2)$. We denote
 
 $$\mathbf{x}_1(a, b) = \frac{\partial \mathbf{x}}{\partial u_1}(a, b) = \frac{d \alpha}{du_1}(a) \quad \text{and} \quad \mathbf{x}_2(a, b) = \frac{\partial \mathbf{x}}{\partial u_2}(a, b) = \frac{d \beta}{du_2}(b).$$
 
-**(i)** The ***tangent plane*** to a simple surface $\mathbf{x}$ at the point $p = \mathbf{x}(a, b)$, denoted by $T_p \mathbf{x}(U)$, is the plane through $p$ perpendicular to $\mathbf{x}_1(a, b) \times \mathbf{x}_2(a, b)$.
+**(i)** The ***tangent plane*** to a coordinate patch $\mathbf{x}$ at the point $p = \mathbf{x}(a, b)$, denoted by $T_p \mathbf{x}(U)$, is the plane through $p$ perpendicular to $\mathbf{x}_1(a, b) \times \mathbf{x}_2(a, b)$.
 
-**(ii)** The ***unit normal vector*** to the surface at $P$ is 
+**(ii)** The ***unit normal vector*** to the surface at $p$ is 
 
 $$\mathbf{n}(a, b) = \frac{\mathbf{x}_1(a, b) \times \mathbf{x}_2(a, b)}{\| \mathbf{x}_1(a, b) \times \mathbf{x}_2(a, b) \|}.$$
 :::
@@ -162,7 +162,7 @@ $$\mathbf{n}(a, b) = \frac{\mathbf{x}_1(a, b) \times \mathbf{x}_2(a, b)}{\| \mat
 
 ## Theorem 2
 ::: {.math-box}
-Let $f: V \to U$ be a coordinate transformation, and let $\mathbf{x} : U \to \mathbb{R}^3$ is a simple surface. Let $\mathbf{y} = \mathbf{x} \circ f$. Then 
+Let $f: V \to U$ be a coordinate transformation, and let $\mathbf{x} : U \to \mathbb{R}^3$ is a coordinate patch. Let $\mathbf{y} = \mathbf{x} \circ f$. Then 
 
 **(i)** the tangent plane to $\mathbf{x}$ at $\mathbf{x}(a, b)$ is equal to the tangent plane to $\mathbf{y}$ at $\mathbf{y}(a, b) = \mathbf{x}(f(a, b))$ for any $(a, b) \in U$.
 
@@ -183,7 +183,7 @@ On the other hands, $\mathbf{x} = y \circ f^{-1}$, so each $\mathbf{x}_i$ is spa
 
 ## Definition 4
 ::: {.math-box}
-A vector $\mathbf{X}$ is called a ***tangent vector*** to a simple surface $\mathbf{x}: U \to \mathbb{R}^3$ at $p = \mathbf{x}(a, b)$ if there is a curve $\alpha : (-\varepsilon, \varepsilon) \to \mathbf{x}(U)$ such that $\alpha(0) = p$, $\alpha'(0) = \mathbf{X}$ and $\alpha(t) = \mathbf{x}(\alpha_1(t), \alpha_2(t))$.
+A vector $\mathbf{X}$ is called a ***tangent vector*** to a coordinate patch $\mathbf{x}: U \to \mathbb{R}^3$ at $p = \mathbf{x}(a, b)$ if there is a curve $\alpha : (-\varepsilon, \varepsilon) \to \mathbf{x}(U)$ such that $\alpha(0) = p$, $\alpha'(0) = \mathbf{X}$ and $\alpha(t) = \mathbf{x}(\alpha_1(t), \alpha_2(t))$.
 :::
 
 한편 접평면에 속해있는 벡터들을 접벡터라고 부른다. 구체적으로는 곡면 위의 어떤 커브가 존재해서 그 커브의 접벡터가 접평면에 속하면 충분하다. 이때 이 커브는 국소적으로 단순 곡면 $\mathbf{x}(U)$를 표현해내야 하는데, 식 $\alpha(t) = \mathbf{x}(\alpha_1(t), \alpha_2(t))$이 이를 보여준다. 
@@ -194,7 +194,7 @@ A vector $\mathbf{X}$ is called a ***tangent vector*** to a simple surface $\mat
 
 ## Theorem 3
 ::: {.math-box}
-Let $\mathbf{x}: U \to \mathbb{R}^3$ be a simple surface. The set $\{ \text{all tangent vectors to } \mathbf{x}(U) \text{ at } p = \mathbf{x}(a, b) \}$ is a $2$-dimensional real vector space with a basis $\{ \mathbf{x}_1(a, b), \mathbf{x}_2(a,b)\}$. Actually, this set is the same as the tangent plane $T_p\mathbf{x}(U)$.
+Let $\mathbf{x}: U \to \mathbb{R}^3$ be a coordinate patch. The set $\{ \text{all tangent vectors to } \mathbf{x}(U) \text{ at } p = \mathbf{x}(a, b) \}$ is a $2$-dimensional real vector space with a basis $\{ \mathbf{x}_1(a, b), \mathbf{x}_2(a,b)\}$. Actually, this set is the same as the tangent plane $T_p\mathbf{x}(U)$.
 :::
 
 ::: {.callout-note title="Proof" collapse="true" icon=false}

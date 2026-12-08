@@ -15,8 +15,9 @@ categories:
 For points $(x_0, y_0), (x_1, y_1), \dots, (x_n, y_n)$ with distinct $x_i$'s, a polynomial $P_n$ is called an ***interpolating polynomial*** of $f$ at $x_0, x_1, \dots, x_n$ or $P_n$ is said to ***interpolate*** $f$ at $x_0, x_1, \dots, x_n$ if $P_n(x_i) = f(x_i)$ for all $i = 0, 1, \dots, n$ and $\deg P_n \le n$. Then there exists a unique interpolating polynomial $P_n(x)$.
 :::
 
-## Proof
+::: {.callout-note title="Proof" icon=false collapse="true"}
 The existence comes directly from the Lagrange's interpolation formula. Suppose that there are two interpolating poloynomial $P_n(x)$ and $Q_n(x)$ at $x_0, x_1, \dots, x_n$. Define $R(x) = P_n(x) - Q_n(x)$. Since $\deg P_n, \deg Q_n \le n$, we have $\deg R \le n$. Since $R(x_i) = P_n(x_i) - Q_n(x_i) = 0$ for all $i = 0, 1, \dots, n$ and all $x_i$'s are distinct, $R(x)$ has $n+1$ distinct roots. Since $R$ has at most $n$ roots, we must obtain $R \equiv 0$, which implies $P_n = Q_n$. $\blacksquare$
+:::
 
 # Lagrange Interpolation
 ![](int1.png)
@@ -68,7 +69,8 @@ The ***Lagrange interpolating polynomial*** for the $n+1$ points $\{ (x_0, y_0),
 $$P_n(x) = y_0L_0(x) + y_1L_1(x) + \dots + y_nL_n(x)$$
 :::
 
-### Proof
+::: {.callout-note title="Proof" icon=false collapse="true"}
+:::
 
 # Newton's Divided Difference Interpolation
 라그랑주 보간법은 다항식 공간 $P_n$의 기저를 제시하고 단순한 선형결합으로 다항식을 표현하게 만들어 줄 수 있다는 점에서 유용하나, 계산 코스트는 $\mathcal{O}(n^2)$ 정도로 다소 높다고 할 수 있다. 아래에서 설명할 뉴턴 계차상 보간법(Newton's Divided Difference Interpolation)은 라그랑주 보간법과 동일한 결과를 제공하면서도 $\mathcal{O}(n)$의 계산 코스트로 다항식을 구성할 수 있다.
@@ -141,7 +143,7 @@ $$P_n(x) = f(x_0) + (x-x_0) \left\{ f[x_0, x_1] + (x-x_1) \left\{ f[x_0, x_1, x_
 
 마지막 nested form은 마치 [Horner's method](../Horner_Method/index.qmd#sec-horner's-method)와 비슷한 구조를 가진다. 이렇게 공통인수를 묶어서 나타내면 곱셈 횟수를 더욱 줄일 수 있고, 결과적으로 더 적은 계산 비용으로 보간 다항식을 계산할 수 있다.
 
-### Proof
+::: {.callout-note title="Proof" icon=false collapse="true"}
 We use induction on $n$. As we have shown above, the case $n = 1$ is given by
 
 $$P_1(x) = f(x_0) + f[x_0, x_1](x-x_0).$$
@@ -195,6 +197,7 @@ Q_n(x_n) &= P_{n-1}(x_n) + \prod_{j=0}^{n-1}(x_n - x_j) f[x_0, \dots, x_n] \\
 \end{align*}$$
 
 which means that $Q_n$ interpolates $f$ at $x_0, \dots, x_n$. By Theorem 1, $Q_n = P_n$. $\blacksquare$
+:::
 
 ## Theorem 3
 ::: {.math-box}
@@ -221,8 +224,7 @@ for some $c \in H(x_0, \dots, x_n)$.
 
 $$f[\underbrace{x_0, x_0, \dots, x_0}_{(n+1) \text{ times}}] = \frac{f^{(n)}(x_0)}{n!}.$$
 
-### Proof
-
+::: {.callout-note title="Proof" icon=false collapse="true"}
 **(i)** We use induction on $n$. If $n = 1$, then we have
 
 $$\begin{align*}
@@ -267,6 +269,7 @@ $$P^{(n)}(c) = n! f[x_0, \dots, x_n],$$
 which gives
 
 $$f[x_0, \dots, x_n] = \frac{f^{(n)}(c)}{n!}. \blacksquare$$
+:::
 
 ## Theorem 4
 ::: {.math-box}
@@ -281,7 +284,7 @@ $$f(x) - P_n(x) = f[x_0, \dots, x_n, x] \prod_{j=0}^n (x - x_j)$$
 $$f(x) - P_n(x) = \frac{f^{(n+1)}(c_x)}{(n+1)!} \prod_{j=0}^n (x - x_j)$$
 :::
 
-### Proof
+::: {.callout-note title="Proof" icon=false collapse="true"}
 **(i)** Construct the polynomial $P_{n+1}$ interpolating $f$ at $x_0, x_1, \dots, x_n, x$.
 
 By the recursive Newton's formula, 
@@ -297,6 +300,7 @@ Therefore
 $$f(x) - P_n(x) = f[x_0,x_1,\ldots,x_n,x] \prod_{j=0}^n (x-x_j)$$
 
 **(ii)** It follows directly from **(i)** and Theorem 3 **(iii)**. $\blacksquare$
+:::
 
 ## Runge Phenomenon
 Let $\displaystyle x_i = a+\frac{i}{n}(b-a)$ for $i=0,\dots,n$ be equally spaced interpolation nodes, and let $P_n$ be the corresponding interpolating polynomial of $f$. The failure of the sequence $\{P_n\}$ to converge to $f$, accompanied by increasingly large oscillations near the endpoints of the interpolation interval as $n$ increases, is called the ***Runge phenomenon***.

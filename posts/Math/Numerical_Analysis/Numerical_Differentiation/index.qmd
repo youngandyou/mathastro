@@ -1,5 +1,5 @@
 ---
-title: "Numerical Integration"
+title: "Numerical Differentiation"
 author: "Youmin Chun"
 date: "2026-10-13 00:00:01"
 description: "수치해석학에서 수치미분법(Numerical Differentiation)에 대해서 살펴본다"

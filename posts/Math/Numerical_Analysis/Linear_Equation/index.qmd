@@ -362,10 +362,10 @@ $$\mathrm{cond}(A) = \| A \| \| A^{-1} \| = \frac{\max_{1 \le i \le n} | \lambda
 **(i)** Note that $A(x - \hat{x}) = b - \hat{b}$. Then
 
 $$\begin{align*}
-&x - \hat{x} = A^{-1}(b - \hat{b}) \\
-\implies &\| x - \hat{x} \| = \| A^{-1} \| \| b - \hat{b} \| \\
-\implies &\frac{\| x - \hat{x} \|}{\| x \|} \le \frac{\| A^{-1} \|}{\|x\|} \| b - \hat{b}\| = \| A \| \| A^{-1} \| \frac{\|b - \hat{b}\|}{\|A\|\|x\|} \\
-\le \mathrm{cond}(A) \frac{\| b - \hat{b} \|}{\| b \|}. \blacksquare
+x - \hat{x} &= A^{-1}(b - \hat{b}) \\
+\implies \| x - \hat{x} \| &= \| A^{-1} \| \| b - \hat{b} \| \\
+\implies \frac{\| x - \hat{x} \|}{\| x \|} &\le \frac{\| A^{-1} \|}{\|x\|} \| b - \hat{b}\| = \| A \| \| A^{-1} \| \frac{\|b - \hat{b}\|}{\|A\|\|x\|} \\
+&\le \mathrm{cond}(A) \frac{\| b - \hat{b} \|}{\| b \|}. \blacksquare
 \end{align*}$$
 :::
 

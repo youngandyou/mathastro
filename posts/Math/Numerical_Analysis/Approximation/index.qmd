@@ -161,5 +161,26 @@ $$\begin{align*}
 
 이 성립하고, 자명하게 두 벡터 $\mathbf{x}, \mathbf{1}$은 선형독립이므로 등호가 성립하지 않는다. 따라서 위 선형연립방정식을 풀면 우리가 원하는 계수 $(b, a)$를 유일하게 얻는다.
 
+역행렬을 곱해서 계산해주면
+
+$$\begin{align*}
+\begin{bmatrix}
+b \\
+a \end{bmatrix} = \frac{1}{n\sum_{i=1}^n x_i^2 - \left( \sum_{i=1}^n x_i \right)^2}\begin{bmatrix}
+\sum_{i=1}^n x_i^2 & -\sum_{i=1}^n x_i \\
+-\sum_{i=1}^n x_i & n
+\end{bmatrix}\begin{bmatrix}
+\sum_{i=1}^n y_i \\
+\sum_{i=1}^n x_iy_i
+\end{bmatrix}
+\end{align*}$$
+
+$$\begin{align*}
+b &= \frac{1}{n\sum_{i=1}^n x_i^2 - \left( \sum_{i=1}^n x_i \right)^2} \left[ \left(\sum_{i=1}^n x_i^2 \right) \left(\sum_{i=1}^n y_i \right) - \left(\sum_{i=1}^n x_i \right)\left(\sum_{i=1}^n x_iy_i \right) \right] \\
+a &= \frac{1}{n\sum_{i=1}^n x_i^2 - \left( \sum_{i=1}^n x_i \right)^2} \left[ n\left(\sum_{i=1}^n x_iy_i \right) - \left(\sum_{i=1}^n x_i \right)\left(\sum_{i=1}^n y_i \right) \right]
+\end{align*}$$
+
+를 얻는다. 
+
 # Reference
 - K. E. Atkinson and W. Han, Elementary Numerical Analysis, 3rd ed., John Wiley & Sons, 2004.

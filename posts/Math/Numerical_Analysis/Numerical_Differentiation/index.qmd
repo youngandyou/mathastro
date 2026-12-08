@@ -1,0 +1,150 @@
+---
+title: "Numerical Integration"
+author: "Youmin Chun"
+date: "2026-10-13 00:00:01"
+description: "수치해석학에서 수치미분법(Numerical Differentiation)에 대해서 살펴본다"
+categories: 
+  - Math > Numerical Analysis
+---
+
+# Numerical Integration
+적분을 수치적으로 근사해서 계산했던 것처럼, 미분이라고 못할 건 없다. 미분계수를
+
+$$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+
+로 계산했듯이, 우리는
+
+$$f'(x) \approx \frac{f(x+h) - f(x)}{h} =: D_hf(x)$$
+
+와 같이 쓰고 $D_hf(x)$를 $f(x)$의 스텝사이즈 $h$의 **수치적 도함수(numerical derivative)**라고 부른다.
+
+한편 꼭 위와 같이 $f'(x)$를 근사할 필요는 없는데,
+
+$$f'(x) \approx \frac{f(x) - f(x-h)}{h}$$
+
+와 같이 근사할 수도 있다. 주어진 점 $x$를 기준으로 앞의 점 $x+h$를 계산에 사용할 것이냐, 뒤의 점 $x-h$를 사용할 것이냐에 따라 다르다. 이를 구분하기 위해 처음 구한 식을 **전방차분법(forward difference formula)**, 나중에 구한 식을 **후방차분법(backward difference formula)**이라고 부른다.
+
+굳이 앞 아니면 뒤 하나만 사용할 필요는 없다. 테일러 정리를 사용하면
+
+$$\begin{align*}
+f(x+h) &= f(x) + hf'(x) + \frac{h^2}{2}f''(x) + \cdots \\
+f(x-h) &= f(x) - hf'(x) + \frac{h^2}{2}f''(x) - \cdots
+\end{align*}$$
+
+이고, 두 식을 빼면
+
+$$f(x+h) - f(x-h) = 2hf'(x) + \cdots$$
+
+를 얻는다. 이를 정리해서 근사식으로 쓰면
+
+$$f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}$$
+
+를 얻고, 이 식을 **중앙차분법(central difference formula)**이라고 부른다.
+
+한편 일차 미분계수 뿐만 아니라 임의의 차수의 미분계수 또한 같은 방식으로 근사해낼 수 있다. 예를 들어 위에서 중앙차분법을 얻기 위해 두 식을 뺐는데, 더해보면
+
+$$f(x+h) + f(x-h) = 2f(x) + h^2 f''(x) + \cdots$$
+
+를 얻고, 이를 정리해서 근사식으로 쓰면
+
+$$f''(x) \approx \frac{f(x+h) + f(x-h) - 2f(x)}{h^2} =: D_h^{(2)}f(x)$$
+
+을 얻는다. 위와 같이 이차 미분계수 $f''(x)$를 수치적으로 근사할 수 있고, 이를 $D_h^{(2)}f(x)$라고 쓴다. 이 식 또한 중앙차분법이라고 볼 수 있다.
+
+## The Method of Undetermined Coefficients
+한편 수치적 도함수를 구하기 위해 위와 같은 방법이 아닌 **미정계수법(The Method of Undetermined Coefficients)**을 사용할 수도 있다. 예컨대 주어진 점 $x$를 기준으로 $x+h, x, x-h$의 값으로 이차 미분계수 $f''(x)$를 근사하고자 한다. 즉,
+
+$$f''(x) \approx Af(x+h) + Bf(x) + Cf(x-h)$$
+
+를 만족하는 계수 $A, B, C$를 찾고자 한다. 이때 위에서 사용한 테일러 정리의 식을 가져오면
+
+$$\begin{align*}
+f(x+h) &\approx f(x) + hf'(x) + \frac{h^2}{2}f''(x) \\
+f(x-h) &\approx f(x) - hf'(x) + \frac{h^2}{2}f''(x)
+\end{align*}$$
+
+이고, 이 식들을 위 미지수들을 포함한 식에 대입해서 정리하면 다음과 같다.
+
+$$f''(x) \approx (A+B+C)f(x) + h(A-C)f'(x) + \frac{h^2}{2}(A+C)f''(x)$$
+
+따라서 위 근사식이 성립하려면 다음의 선형연립방정식을 풀어야 함을 알 수 있다.
+
+$$\begin{cases}
+A+B+C = 0 \\
+h(A-C) = 0 \\
+\frac{h^2}{2}(A+C) = 1
+\end{cases}$$
+
+위 방정식을 풀면 
+
+$$A = \frac{1}{h^2} = C, \quad B = - \frac{2}{h^2}$$
+
+을 얻고, 따라서
+
+$$f''(x) \approx \frac{f(x+h) + f(x-h)-2f(x)}{h^2}$$
+
+를 얻는다. 따라서 미정계수법으로 구한 근사식이 위에서 테일러 정리를 직접 계산해서 얻은 결과와 동일함을 알 수 있다.
+
+## Differentiation Using Interpolation
+비슷한 방법으로, 이번엔 수치적 도함수를 구하기 위해 보간법을 이용해보자. 주어진 함수 $f(x)$를 보간하는 $n$차 다항식 $P_n$을 가져오면, 두 함수의 차는
+
+$$f(x) - P_n(x) = \frac{f^{(n+1)}(\xi_x)}{(n+1)!} \prod_{j=0}^n (x-x_j)$$
+
+로 주어진다. 이제 원하는 차수의 미분계수를 얻기 위해 위 식을 미분해서 정리하면 된다.
+
+위에서와 마찬가지로 이차 미분계수 $f''(x)$를 근사하기 위해 함수 $f(x)$를 보간하는 $2$차 다항식 $P_2(x)$를 가져오자. 이때 보간점은 $x_0 = x-h, x_1 = x, x_2 = x+h$로 사용한다. 그러면 $P_2(x)$는 다음과 같이 주어진다.
+
+$$P_2(x) = f(x_1) \frac{(x-x_2)(x-x_3)}{(x_1 - x_2)(x_1 - x_3)} + f(x_2) \frac{(x-x_1)(x-x_3)}{(x_2 - x_1)(x_2 - x_3)} + f(x_3) \frac{(x-x_1)(x-x_2)}{(x_3 - x_1)(x_3 - x_2)}$$
+
+위 식을 두번 미분해서 정리하면 다음을 얻는다.
+
+$$\begin{align*}
+P_2''(x) &= f(x_1) \frac{2}{(x_1 - x_2)(x_1 - x_3)} + f(x_2) \frac{2}{(x_2 - x_1)(x_2 - x_3)} + f(x_3) \frac{2}{(x_3 - x_1)(x_3 - x_2)} \\
+&= f(x_1) \frac{2}{h^2} - f(x_2) \frac{2}{h^2} + f(x_3) \frac{2}{h^2} \\
+&= \frac{f(x+h) + f(x-h) - 2f(x)}{h^2}
+\end{align*}$$
+
+따라서 이 경우에도 다른 방법으로 유도한 근사식들과 동일한 결과를 가져다 줌을 알 수 있다.
+
+# Error
+한편 오차를 구해서 분석해보면 꽤나 흥미로운 결과를 볼 수 있다. 처음에 일차 미분계수를 근사하면, 특별히 전방차분법을 사용하면
+
+$$D_hf(x) = \frac{f(x+h) - f(x)}{h}$$
+
+로 근사할 수 있음을 보였다. 그런데 이 값을 사용하려고 하더라도 어쨌든 $f(x+h), f(x), h$와 같은 값의 근사값을 사용할 수 밖에 없고, 연산 과정에서도 어느정도 오차가 존재한다. 때문에 컴퓨터가 계산한 $D_hf(x)$의 값을 $\hat{D_h}f(x)$라고 쓰면 수학적으로는 다음과 같이 적어줄 수 있다.
+
+$$\hat{D_h}f(x) = \frac{\hat{f}(x+h) - \hat{f}(x)}{h} = \frac{(f(x+h) - \varepsilon_1) - (f(x) + \varepsilon_2)}{h}$$
+
+이제 이 값과 $f'(x)$의 오차를 계산해주면 다음과 같다.
+
+$$\begin{align*}
+\hat{E_h}f(x) &= f'(x) - \hat{D_h}f(x) \\
+&= f'(x) - \frac{(f(x+h) - \varepsilon_1) - (f(x) + \varepsilon_2)}{h} \\
+&= f'(x) - \frac{f(x+h) - f(x)}{h} - \frac{\varepsilon_1 - \varepsilon_2}{h} \\
+&= E_hf(x) - \frac{\varepsilon_1 - \varepsilon_2}{h}
+\end{align*}$$
+
+여기서 
+
+$$E_hf(x) = f'(x) - \frac{f(x+h) - f(x)}{h} = f'(x) - D_hf(x)$$
+
+로 두었다. 이 오차값을 테일러 정리를 사용해 계산해보면
+
+$$E_hf(x) \approx \frac{h}{2}f''(x)$$
+
+와 같이 $h^1$에 의존함을 알 수 있다. 이제 각 오차 $\varepsilon_1, \varepsilon_2$이 어떤 $\delta$의 값으로 바운드되어 있다고 하면, 즉 $|\varepsilon_i| < \delta$라고 하면 다음의 결론을 얻는다.
+
+$$|\hat{E_h}f(x)| = |f'(x) - \hat{D_h}f(x)| < C \cdot h + \frac{2\delta}{h}$$
+
+가장 우변을 $h$에 대한 함수로 보면 다음과 같은 개형을 가짐을 알 수 있다.
+
+![](error_vs_h.png)
+
+즉 어떤 특정한 지점에서 오차의 크기 $|\hat{E_h}f(x)|$는 최소값을 가지고, 스텝사이즈 $h$를 여기서 더 줄이면 오히려 오차가 더 커질 수 있다는 결론을 얻는다. 마찬가지로 이차 미분계수에 대해서 계산해봐도
+
+$$|\hat{E_h^{(2)}}f(x)| \le C \cdot h^2 + \frac{D \cdot\delta}{h^2}$$
+
+과 같은 결과를 얻고, 마찬가지로 $h$를 마냥 줄이면 오차가 더 커질 수 있음을 확인할 수 있다.
+
+# Reference
+- K. E. Atkinson and W. Han, Elementary Numerical Analysis, 3rd ed., John Wiley & Sons, 2004.

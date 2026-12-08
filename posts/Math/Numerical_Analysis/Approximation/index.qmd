@@ -78,5 +78,88 @@ $$\begin{align*}
 
 ![](approx1.png)
 
+## Linear Least Square Approximation
+위에서는 특정한 함수 $f$의 최적근사다항식을 찾으려 했는데, 이번에는 함수를 주지 않고 데이터의 관점에서 최적다항식을 찾으려고 한다. 예컨대 데이터 집합 $\{ (x_i, y_i) \mid i = 1, \dots, n \}$이 주어졌고, 이 데이터들이 $y = f(x)$라는 관계를 나타내준다고 하자. 그러나 실제로 데이터로부터 바로 $y = f(x)$라는 관계를 파악하기란 어렵기 때문에, 이 함수를 가장 잘 나타내는 근사식을 이미 주어진 함수들 $\{ \varphi_1, \dots, \varphi_m \}$들의 선형 결합으로 나타내려고 한다. 다시 말해 $\mathcal{F} = \mathrm{span}\{ \varphi_1, \dots, \varphi_m\}$으로 두었을 때, 함수
+
+$$\psi^\ast = \underset{\psi \in \mathcal{F}}{\mathrm{argmin}} \| f(x) - \psi(x) \|_2$$
+
+를 찾고자 한다. 이는 위에서 살펴본 최소제곱근사다항식과 같은 맥락이다. 좀 더 구체적으로, 데이터의 각 점에서 볼 때
+
+$$E(a_1, \dots, a_m) := \sqrt{\frac{1}{n}\sum_{i=1}^n \left(y_i - \sum_{j=1}^m a_j \varphi_j(x_i) \right)^2}$$
+
+를 최소화하는 계수 $a_1, \dots, a_m$을 찾는 문제가 되고, 위에서 정의한 $E$를 평균제곱근오차(Root Mean Square Error; RMS Error)라고 부른다. 벡터의 언어로 쓰면
+
+$$E(\mathbf{a}) = \frac{1}{\sqrt{n}} \| \mathbf{y} - A \mathbf{a} \|_2$$
+
+으로 주어진다. 여기서
+
+$$\begin{align*}
+\mathbf{y} &= [y_1 \,\, \dots \,\, y_n]^\mathsf{T} \\
+A &= [\varphi_j(x_i)] \\
+\mathbf{a} &= [a_1 \,\, \dots \,\, a_m]^\mathsf{T}
+\end{align*}$$
+
+이다. 따라서 우리의 목표는 $\mathbf{a}^\ast = \underset{\mathbf{a} \in \mathbb{R}^m}{\mathrm{argmin}} E(\mathbf{a})$을 찾는 것이기도 하다.
+
+여기서는 일반적인 논의를 다루기 보다는, 가장 간단한 케이스로 $\psi^\ast$가 선형함수인 경우, 즉 $\psi^\ast(x) = ax + b$인 경우를 다루고자 한다. 다르게 말하면 $\mathbf{a} = [a \,\, b]^\mathsf{T}$인 경우이다. 선형의 경우 특별히 $\psi^\ast$ 대신 $\hat{f}$라고 쓴다.
+
+이제 계수를 찾기 위해
+
+$$G(b, a) = \sum_{i=1}^n (y_i - (ax_i + b))^2$$
+
+이라고 두고, 이 함수를 최소화하는 $a, b$를 찾아보자. 이러한 $a, b$는
+
+$$\frac{\partial G}{\partial b} (a, b) = 0 \quad \text{and} \quad \frac{\partial G}{\partial a}(a, b) = 0$$
+
+을 만족할 것이기에 이 식으로부터 가능한 후보들을 찾고자 한다. 따라서 차례로 미분하면 다음을 얻는다.
+
+$$\begin{align*}
+0 &= \frac{\partial G}{\partial b} (a, b) \\
+&= -2 \sum_{i=1}^n (y_i - (ax_i + b)) \\
+&= -2 \left[ \sum_{i=1}^n y_i - \left( \sum_{i=1}^n 1 \right)b - \left( \sum_{i=1}^n x_i \right)a \right]
+\end{align*}$$
+
+$$\begin{align*}
+0 &= \frac{\partial G}{\partial a} (a, b) \\
+&= -2 \sum_{i=1}^n x_i(y_i - (ax_i + b)) \\
+&= -2 \left[ \sum_{i=1}^n x_i y_i - \left( \sum_{i=1}^n x_i \right)b - \left( \sum_{i=1}^n x_i^2 \right)a \right]
+\end{align*}$$
+
+정리하면 다음을 얻는다
+
+$$\begin{align*}
+\sum_{i=1}^n y_i &= nb + \left( \sum_{i=1}^n x_i \right)a \\
+\sum_{i=1}^n x_iy_i &= \left( \sum_{i=1}^n x_i \right)b + \left( \sum_{i=1}^n x_i^2 \right)a
+\end{align*}$$
+
+이제 위 식을 선형연립방정식의 형태로 쓰면 다음과 같다.
+
+$$\begin{bmatrix}
+n & \sum_{i=1}^n x_i \\
+\sum_{i=1}^n x_i & \sum_{i=1}^n x_i^2
+\end{bmatrix} \begin{bmatrix}
+b \\
+a \end{bmatrix} = \begin{bmatrix}
+\sum_{i=1}^n y_i \\
+\sum_{i=1}^n x_iy_i
+\end{bmatrix}$$
+
+위 방정식이 유일한 해를 가지러면 계수행렬이 가역이어야 하고, 즉 행렬식이 $0$이 아니면 된다. 따라서
+
+$$n\sum_{i=1}^n x_i^2 - \left( \sum_{i=1}^n x_i \right)^2 \neq 0$$
+
+을 만족하면 되는데, 이는 코시슈바르츠 부등식으로 얻어진다. 정확히는 
+
+$$\mathbf{x} = [x_1 \,\, \dots \,\, x_n]^\mathsf{T}, \quad \mathbf{1} = [1 \,\, \dots \,\, 1]^\mathsf{T}$$
+
+로 두고 코시슈바르츠 부등식을 적용하면
+
+$$\begin{align*}
+\sum_{i=1}^n x_i = \mathbf{x} \cdot \mathbf{1} \le \| \mathbf{x} \| \| \mathbf{1} \| = \sqrt{\sum_{i=1}^n x_i^2} \sqrt{n} \\
+\implies \left( \sum_{i=1}^n x_i \right)^2 \le n \sum_{i=1}^n x_i^2
+\end{align*}$$
+
+이 성립하고, 자명하게 두 벡터 $\mathbf{x}, \mathbf{1}$은 선형독립이므로 등호가 성립하지 않는다. 따라서 위 선형연립방정식을 풀면 우리가 원하는 계수 $(b, a)$를 유일하게 얻는다.
+
 # Reference
 - K. E. Atkinson and W. Han, Elementary Numerical Analysis, 3rd ed., John Wiley & Sons, 2004.

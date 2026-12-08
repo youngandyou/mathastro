@@ -85,7 +85,7 @@ Then the function $H(x, y) = h[u(x, y), v(x, y)]$ is harmonic in $D_z$.
 
 **(ii)** Suppose that
 
-1. a conformal mapping $w = f(z) = u(x, y) + i v(x, y)$ at each point of a smooth arc $C$ and that $\Gamma = f(C)$.
+1. $w = f(z) = u(x, y) + i v(x, y)$ is conformal at each point of a smooth arc $C$ and that $\Gamma = f(C)$.
 
 2. $h(u, v)$ is a function that satisfies one of the conditions
 
@@ -100,7 +100,7 @@ $$H = h_0 \quad \text{or} \quad \frac{dH}{dN} = 0$$
 on points on $C$, where $\frac{dH}{dN}$ denotes directional derivatives of $H$ normal to $C$.
 :::
 
-위 두 정리를 종합하면 등각사상 $w = f(z)$는 기존 라플라스 방정식을 그대로 유지하고 경계조건 또한 그대로 보존한 채 정의역을 옮길 수 있다는 결론을 얻는다. 따라서 영역을 등각사상으로 바꿔 놓고 솔루션 $h$를 찾고 다시 원래 영역으로 돌아가는 풀이를 사용할 수 있다.
+위 두 정리를 종합하면 등각사상 $w = f(z)$는 기존 라플라스 방정식을 그대로 유지하고 경계조건 또한 그대로 보존한 채 정의역을 옮길 수 있다는 결론을 얻는다. 따라서 영역을 등각사상으로 바꿔 놓은 뒤 솔루션 $h$를 찾고 다시 원래 영역으로 돌아가는 풀이를 사용할 수 있다.
 
 ::: {.callout-note title="Proof" icon=false collapse="true"}
 **(i)** We first prove the theorem for the case in which the domain $D_w$ is simply connected. By Theorem 1 **(iii)**, there is a harmonic conjugate $g(u, v)$ of $h(u, v)$. Then the function
@@ -391,7 +391,7 @@ whenever $y > 0$. This is called the ***Schwarz integral formula***.
 :::
 
 ::: {.callout-note title="Proof" collapse="true" icon=false}
-Let $C_r$ denote the upper half of a positively oriented circle of radius $R$ centered at origin. By the Cauchy integral formula, we have
+Let $C_R$ denote the upper half of a positively oriented circle of radius $R$ centered at origin. By the Cauchy integral formula, we have
 
 $$\begin{align*}
 f(z) &= \frac{1}{2\pi i} \int_{C_R \cup [-R, R]} \frac{f(s)}{s-z} ds \\
@@ -483,7 +483,7 @@ $$f(z) = \frac{1}{\pi i} \int_{-\infty}^\infty \frac{(t-x)f(t)}{|t-z|^2} dt.$$
 Since $f(t) = u(x,0) + i v(x, 0)$, we have
 
 $$\begin{align*}
-u(x, y) &= \frac{1}{\pi} \int_{-\infty}^\infty \frac{yu(t, 0)}{(t-x)^2 + y^2} dt
+u(x, y) &= \frac{1}{\pi} \int_{-\infty}^\infty \frac{yu(t, 0)}{(t-x)^2 + y^2} dt \\
 v(x, y) &= \frac{1}{\pi} \int_{-\infty}^\infty \frac{(x-t)u(t, 0)}{(t-x)^2 + y^2} dt
 \end{align*}$$
 

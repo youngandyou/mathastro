@@ -130,10 +130,10 @@ Ux = z
 즉 $Lz = b$를 풀어서 $z$를 계산하고, 이를 이용해 $x$를 계산하면 방정식을 풀 수 있다. 구체적으로 쓰면 다음과 같다.
 
 $$\begin{bmatrix}
-\ell_{11} & 0 & \cdots & 0 \\
+1 & 0 & \cdots & 0 \\
 \vdots & \ddots & & \vdots \\
 \vdots & & \ddots & 0 \\
-\ell_{n1} & \cdots & \cdots & \ell_{nn} 
+\ell_{n1} & \cdots & \cdots & 1
 \end{bmatrix} \begin{bmatrix}
 z_1 \\
 \vdots \\
@@ -147,10 +147,10 @@ b_n
 행별로 계산하면 다음의 결과를 얻는다.
 
 $$\begin{align*}
-z_1 &= \frac{b_1}{\ell_{11}} \\
-z_2 &= \frac{b_2 - \ell_{21}z_1}{\ell_{22}} \\
+z_1 &= b_1 \\
+z_2 &= b_2 - \ell_{21}z_1 \\
 &\vdots \\
-z_n &= \frac{b_n - \ell_{n(n-1)}z_{n-1} - \cdots - \ell_{n1}z_1}{\ell_{nn}}
+z_n &= b_n - \ell_{n(n-1)}z_{n-1} - \cdots - \ell_{n1}z_1
 \end{align*}$$
 
 따라서 방정식 하나를 풀기 위해서 $\mathcal{O}(n^2)$ 만큼의 연산 횟수가 필요하다. 이렇게 구한 $z$를 가지고 $Ux = z$를 풀면 $x$를 구할 수 있다.
@@ -329,7 +329,11 @@ x^{(k+1)} = x^{(k)} + \hat{e}^{(k)}
 ::: {.math-box}
 Let $A$ be an invertible matrix. The ***condition number*** of $A$, denoted by $\mathrm{cond}(A)$, is defined by
 
-$$\mathrm{cond}(A) = \| A \| \| A^{-1} \|.$$
+$$\mathrm{cond}(A) = \| A \| \| A^{-1} \|$$
+
+where
+
+$$\| A \| = \max_{1 \le i \le n} \sum_{j=1}^n |a_{ij}|.$$
 
 **(i)** The solutions of $Ax = b$ and $A \hat{x} = \hat{b}$ satisfy
 
@@ -370,13 +374,15 @@ x - \hat{x} &= A^{-1}(b - \hat{b}) \\
 :::
 
 # Iteration Method
+::: {.math-box}
 Rewrite the linear system $Ax = b$ as $Nx = b + Px$ whrere $A = N - P$ is a splitting of $A$. The matrix $N$ must be invertible, and usually it is chosen so that the linear systems $Nz = f$ are relatively easy to solve for vectors $f$. (For example, $N$ could be diagonal, triangular, or tridiagonal.) The ***iteration method*** is defined by 
 
 $$Nx^{(k+1)} = b + Px^{(k)}, \quad k = 0, 1, \dots$$
+:::
 
 학부 선형대수학에서 다루는 세 줄 짜리 선형 방정식 $Ax = b$ 정도야 가우스 소거법을 사용하면 손으로도 쉽게 풀리지만, 방정식의 사이즈가 조금만 더 커져도 손으로 풀기 싫어지고 컴퓨터로 계산하여도 효율적인 방법이 필요해진다. 가우스 소거법과 같이 정확하게 솔루션을 구해내는 방법을 ***direct method***라고 부르는데, 여기서는 정확한 해를 구하는 대신 점화식을 세워서 원하는 만큼 실제 해와 가까운 근사해를 구하는 방법인 ***iteration method***에 대해서 살펴본다.
 
-Iteration method는 방정식 $Ax = b$에서 계수 행렬 $A$를 $N - P$와 같이 분해하고, $N$에 대해서 방정식을 다시 쓰고, 이 방정식을 반복적으로 계산하여 해를 점차 개선시킨다. 이때 $N$을 어떤 행렬로 쓸 것인지에 따라 ***야코비 방법(Jacobi Method)***인지, ***가우스-세이델 방법(Gauss-Seidel Method)***인지가 나뉜다. 야코비 방법은 $N$을 대각행렬로, 가우스-세이델 방법은 하삼각행렬로 사용한다.
+Iteration method는 방정식 $Ax = b$에서 계수 행렬 $A$를 $N - P$와 같이 분해해서 $N$에 대해서 방정식을 다시 쓰고, 이 방정식을 반복적으로 계산하여 해를 점차 개선시킨다. 이때 $N$을 어떤 행렬로 쓸 것인지에 따라 ***야코비 방법(Jacobi Method)***인지, ***가우스-세이델 방법(Gauss-Seidel Method)***인지가 나뉜다. 야코비 방법은 $N$을 대각행렬로, 가우스-세이델 방법은 하삼각행렬로 사용한다.
 
 ## Jacobi Method
 다음과 같은 방정식 
@@ -449,7 +455,7 @@ $$A = \begin{bmatrix}
 와 같이 $A$를 분해한 경우이다. 다시 말해 가우스-세이델 방법은 위에서 언급한 것처럼 $N$을 $A$의 대각성분 아래 성분들로 선택하는 방법이다. 
 
 ## Convergence
-앞서 고정점 반복법을 다룰 때 점화식 $x_{n+1} = g(x_n)$이 수렴하려면 $\lambda = \max | g'(x) | < 1$이라는 조건이 필요했었다. 즉 반복해서 식을 계산할 때마다 이 경우에는 변화율 $g'$의 크기에 따라 $x_n$의 크기가 바뀔테니 수렴하려면 당연히 변화율의 크기가 $1$보다 작아야 했던 것이다.
+고정점 반복법(fixed point iteration)을 다룰 때 점화식 $x_{n+1} = g(x_n)$이 수렴하려면 $\lambda = \max | g'(x) | < 1$이라는 조건이 필요했었다. 즉 반복해서 식을 계산할 때마다 변화율 $g'$의 크기에 따라 $x_n$의 크기가 바뀔테니 수렴하기 위해서는 당연히 변화율의 크기가 $1$보다 작아야 했던 것이다.
 
 여기서의 반복법 또한 같은 맥락에서 수렴 조건을 찾을 수 있다. 점화식
 

@@ -7,7 +7,7 @@ categories:
   - Math > Numerical Analysis
 ---
 
-# Numerical Integration
+# Numerical Differentiation
 적분을 수치적으로 근사해서 계산했던 것처럼, 미분이라고 못할 건 없다. 미분계수를
 
 $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
@@ -119,7 +119,7 @@ $$\hat{D_h}f(x) = \frac{\hat{f}(x+h) - \hat{f}(x)}{h} = \frac{(f(x+h) - \varepsi
 
 $$\begin{align*}
 \hat{E_h}f(x) &= f'(x) - \hat{D_h}f(x) \\
-&= f'(x) - \frac{(f(x+h) - \varepsilon_1) - (f(x) + \varepsilon_2)}{h} \\
+&= f'(x) - \frac{(f(x+h) + \varepsilon_1) - (f(x) + \varepsilon_2)}{h} \\
 &= f'(x) - \frac{f(x+h) - f(x)}{h} - \frac{\varepsilon_1 - \varepsilon_2}{h} \\
 &= E_hf(x) - \frac{\varepsilon_1 - \varepsilon_2}{h}
 \end{align*}$$

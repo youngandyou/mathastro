@@ -92,8 +92,7 @@ where $\overline{d}$ is the standard bounded metric on $\mathbb{R}$. Then $D$ is
 **(iii)** $(\mathbb{R}^\omega, D)$ is complete.
 :::
 
-::: {.callout-note collapse="true" icon=false}
-### Proof
+::: {.callout-note title="Proof" icon=false collapse="true"}
 **(i)** Let $\{ x_n \}$ be a Cauchy sequence of $(\mathbb{R}^n, d_{\text{Euclidean}})$. Then there exists $N \in \mathbb{N}$ such that $\vert x_n, x_m \vert < 1, \forall n, m \ge N$. Let $M := \max \{ \vert x_1 \vert, \dots, \vert x_N \vert \}$, and let $C := \{ x \in \mathbb{R}^n \mid \vert x \vert \le M + 1 \}$. Since $1 > \vert x_n, x_N \vert \ge \vert x_n \vert - \vert x_N \vert, \forall n \ge N$, we have $\vert x_n \vert < \vert x_N \vert + 1, \forall n \ge N$. Thus, $x_n \in C, \forall n \in \mathbb{N}$. Since $C$ is closed and bounded, $C$ is compact, which means that $\{ x_n \}$ has a convergent subsequence. By Theorem 1 **(ii)**, $(\mathbb{R}^n, d_{\text{Euclidean}})$ is complete. 
 
 **(ii)** First, we show that $D$ is a metric. Let $\mathbf{x}, \mathbf{y}, \mathbf{z} \in \mathbb{R}^\omega$. Clearly $D(\mathbf{x}, \mathbf{y}) \ge 0$. Note that
@@ -204,8 +203,7 @@ Then $\overline{d}$ is a metric that induces the same topology as $d$, and we ca
 **(v)** $(X, d)$ is complete $\iff$ $(X, \overline{d})$ is complete.
 :::
 
-::: {.callout-note collapse="true" icon=false}
-### Proof
+::: {.callout-note title="Proof" icon=false collapse="true"}
 **(i)** Let $x, y, z \in \mathbb{R}$. Clearly, $\overline{d}(x, y) \ge 0$. Note that
 
 1. 
@@ -271,8 +269,7 @@ for all $f, g \in X^J$. Then $\overline{\rho}$ is a metric on $X^J$, which is ca
 **(iii)** Let $X$ be a space and let $(Y, d)$ be a metric space. Then $C(X, Y)$ and $B(X, Y)$ are closed in $(Y^X, \overline{\rho})$. If $(Y, d)$ is complete, then $C(X, Y)$ and $B(X, Y)$ are complete in $(Y^X, \overline{\rho})$.
 :::
 
-::: {.callout-note collapse="true" icon=false}
-### Proof
+::: {.callout-note title="Proof" icon=false collapse="true"}
 **(i)** Let $f, g, h \in X^J$. Clearly, $\overline{\rho}(f, g) \ge 0$. Note that
 
 1. 
@@ -367,6 +364,7 @@ If $(Y, d)$ is complete, then so is $(Y^X, \overline{\rho})$ by **(ii)**. Hence,
 :::
 
 # Space-Filling Curve
+::: {.math-box}
 Let $I = [0, 1]$.
 
 **(i)** There exists a continuous surjective map $f: I \to I^2$.
@@ -374,8 +372,9 @@ Let $I = [0, 1]$.
 **(ii)** For each $n \in \mathbb{N}$, there exists a continuous surjective map $g: I \to I^n$.
 
 **(iii)** There exists a countinuous surjective map $f: \mathbb{R} \to \mathbb{R}^n$.
+:::
 
-## Proof
+::: {.callout-note title="Proof" icon=false collapse="true"}
 **(i)** Consider the sequence of functions $f_n: I \to I^2$ given by
 
 ![](space1.png)
@@ -429,11 +428,24 @@ d(\mathbf{x}, f(t_0)) &\le d(\mathbf{x}, f_N(t_0)) + d(f_N(t_0), f(t)) \\
 
 which implies that $f(I) \cap B_d(\mathbf{x}, \varepsilon) \neq \emptyset, \forall \varepsilon > 0$. Thus, $\mathbf{x} \in \overline{f(I)}$. Since $I$ is compact and $f$ is continuous, $f(I)$ is compact and it is closed because $I^2$ is Hausdorff. Hence, $\mathbf{x} \in \overline{f(I)} = f(I)$, so $f(I) = I^2$. 
 
-**(ii)** Let $f: I \to I^2$ be a continuous surjective function. By composing and multiplying $f$ and the identity function $i: I \to I$, we can get $g: I \to I^n$ for each $n = 1, 2, \dots$.
+**(ii)** we use induction on $n$. We have proven the base case $n=2$ in **(i)**.
 
-**(iii)** Let $g: I \to I^n$ be a continuous surjective function. Note that $\sin : \mathbb{R} \to I$
+Suppose that there is a continuous surjective map $g: I \to I^n$. Note that $g \times \mathrm{id}: I^2 \to I^{n+1}$ is continuous and surjective. Then $(g \times \mathrm{id}) \circ f : I \to I^{n+1}$ is continuous and surjective. Hence, we complete induction.
 
-$\blacksquare$
+**(iii)** Let $g: I \to I^n$ be a continuous surjective function. Since $I \cong [2k-1, 2k]$ and $I \cong [-k, k]$ for each $k = 1, 2, \dots$, we can construct a continuous surjective function $g_k: [2k-1, 2k] \to [-k, k]^n$ for each $k = 1, 2, \dots$. Define a function $f: \mathbb{R} \to \mathbb{R}^n$ by 
+
+$$f(x) = \begin{cases}
+g_1(1) & x \le 1 \\
+g_k(x) & x \in [2k-1, 2k], k = 1, 2, \dots \\
+g_k(2k)(2k+1-x) + g_{k+1}(2k+1)(x-2k) & x \in [2k, 2k+1], k = 1, 2, \dots
+\end{cases}$$
+
+for any $x \in \mathbb{R}$. The formulas agree at $x=1$ and at each common endpoint $x=2k$ and $x=2k+1$, so $f$ is well defined.
+
+Since the constant functon $g_1(1)$ and $g_k(x), g_k(2k)(2k+1-x) + g_{k+1}(2k+1)(x-2k)$ are continuous, $f$ is continuous on $\mathbb{R}$ by the pasting lemma.
+
+For a given $y = (y_1, \dots, y_n) \in \mathbb{R}^n$, $y \in [-k, k]^n$ for some $k \in \mathbb{N}$. Since $g_k : [2k-1, 2k] \to [-k, k]^n$ is surjective, $f(x) = g_k(x) = y$ for some $x \in [2k-1, 2k]$. Hence, $f$ is surjective. $\blacksquare$
+:::
 
 # Reference
 - James R. Munkres. (2000). Topology (2nd ed.). Pearson.

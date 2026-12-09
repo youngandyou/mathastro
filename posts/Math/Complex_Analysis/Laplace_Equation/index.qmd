@@ -326,10 +326,8 @@ $$\begin{align*}
 | I_1(r) | &\le \frac{1}{2\pi} \int_{\theta - \alpha}^{\theta + \alpha} P(r_0, r, \phi - \theta) |F(\phi) - F(\theta)| d\phi \\
 &\le \frac{\varepsilon}{4\pi} \int_0^{2\pi} P(r_0, r, \phi - \theta) d \phi \\
 &= \frac{\varepsilon}{4\pi} \cdot 2 \pi \\
-&= \frac{\varepsilon}{2}
+&= \frac{\varepsilon}{2}.
 \end{align*}$$
-
-whenever $|\phi - \theta| \le \alpha$.
 
 Note that
 

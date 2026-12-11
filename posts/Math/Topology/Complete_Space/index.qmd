@@ -275,12 +275,12 @@ for all $f, g \in X^J$. Then $\overline{\rho}$ is a metric on $X^J$, which is ca
 1. 
 
 $$\begin{align*}
-\overline{rho}(f, g) = 0 & \iff \overline{d}(f(\alpha), g(\alpha)) = 0, \forall \alpha \in J \\
+\overline{\rho}(f, g) = 0 & \iff \overline{d}(f(\alpha), g(\alpha)) = 0, \forall \alpha \in J \\
 &\iff f(\alpha) = g(\alpha), \forall \alpha \in J \\
 &\iff f = g.
 \end{align*}$$
 
-2. Clearly, $\overline{rho}(f, g) = \overline{rho}(g, f)$.
+2. Clearly, $\overline{\rho}(f, g) = \overline{\rho}(g, f)$.
 
 3. Note that for any $\alpha \in J$, we have
 
@@ -315,17 +315,17 @@ Let $\varepsilon > 0$. Then there exists $N_1 \in \mathbb{N}$ such that
 
 $$\overline{\rho}(f_n, f_m) < \frac{\varepsilon}{2}, \forall n, m \ge N_1.$$
 
-Then for $n, m \ge N_1$ and $\alpha \in J$, we have
+For each $\alpha \in J$, we have
 
-$$\overline{d}(f_n(\alpha), f_m(\alpha)) < \frac{\varepsilon}{2}.$$
+$$\bar{d}(f_n(\alpha), f_m(\alpha)) \le \overline{\rho}(f_n, f_m) < \frac{\varepsilon}{2}, \forall n, m \ge N_1.$$
 
-On the other hands, for each $\alpha \in J$, there exists $N_\alpha \in \mathbb{N}$ such that
+Choose some $n \ge N_1$ and $\alpha \in J$. Since the metric $\bar{d}$ is continuous, we have
 
-$$\overline{d}(f_n(\alpha), f(\alpha)) < \frac{\varepsilon}{2}, \forall n \ge N_\alpha.$$
+$$\bar{d}(f_n(\alpha), f(\alpha)) = \lim_{m \to \infty} \bar{d}(f_n(\alpha), f_m(\alpha)) \le \frac{\varepsilon}{2}.$$
 
-Let $N := \max \{ N_1, N_\alpha \}$. Then we have
+Since we have chosen $n$ and $\alpha$ arbitrarily, we obtain
 
-$$\overline{\rho}(f_n, f) = \sup_{\alpha \in J} \overline{d}(f_n(\alpha), f(\alpha)) \le \frac{\varepsilon}{2} < \varepsilon, \forall n \ge N.$$
+$$\overline{\rho}(f_n, f) = \sup_{\alpha \in J} \bar{d}(f_n(\alpha), f(\alpha)) \le \frac{\varepsilon}{2} < \varepsilon, \forall n \ge N_1.$$
 
 Hence, $\lim_{n \to \infty} f_n = f$.
 

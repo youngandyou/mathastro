@@ -2,7 +2,7 @@
 // These checks read the collection; they never render or change source posts.
 import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
-import { buildCatalog, orderedPosts, learningStages } from "../assets/knowledge-tree.mjs";
+import { buildCatalog, orderedPosts } from "../assets/knowledge-tree.mjs";
 
 const project = new URL("../", import.meta.url);
 const window = {};
@@ -34,37 +34,18 @@ function checkCategoryIdentity() {
 
 function checkReadingOrder() {
   const data = [
-    post("advanced", ["Math > Topic"], 1),
     post("newer", ["Math > Topic"], 20),
-    post("basics", ["Math > Topic"], 100),
-    post("older", ["Math > Topic"], 10),
+    post("first", ["Math > Topic > B"], 1),
+    post("part-10", ["Math > Topic > A"], 10),
+    post("part-2", ["Math > Topic", "Math > Topic > B"], 10),
     post("undated-b", ["Math > Topic"], NaN),
-    post("undated-a", ["Math > Topic"], 0)
+    post("undated-a", ["Math > Topic > A"], 0)
   ];
-  const config = { orders: { Topic: ["basics", "advanced"] } };
   const node = buildCatalog(data).get("Math").children.get("Topic");
-  assert.deepEqual(orderedPosts(node, config).map(item => item.key),
-    ["basics", "advanced", "older", "newer", "undated-a", "undated-b"]);
-
-  const branches = buildCatalog([
-    post("last", ["Math > Topic > Final"]),
-    post("first", ["Math > Topic > Intro"])
-  ]).get("Math").children.get("Topic");
-  assert.deepEqual(orderedPosts(branches, { orders: { Topic: ["Intro", "Final"] } }).map(item => item.key),
-    ["first", "last"], "Editorial branch order must win over alphabetical order");
-  console.log("PASS: concept order overrides dates; new and undated posts have stable fallbacks");
-}
-
-function checkStages() {
-  for (const count of [0, 1, 2, 3, 4, 5, 8, 9, 16, 43, 219]) {
-    const posts = Array.from({ length: count }, (_, index) => post(`article-${index}`, ["Math"]));
-    const stages = learningStages(posts);
-    assert.deepEqual(stages.flatMap(stage => stage.posts), posts,
-      `Partitioning ${count} articles must preserve every article and its order`);
-    assert.ok(stages.every(stage => stage.name && stage.posts.length), "No empty learning branches");
-    assert.ok(stages.length <= 3, "The overview stays readable for large collections");
-  }
-  console.log("PASS: empty, short, and long learning paths preserve every article exactly once");
+  assert.deepEqual(orderedPosts(node).map(item => item.key),
+    ["first", "part-2", "part-10", "newer", "undated-a", "undated-b"]);
+  assert.deepEqual(orderedPosts(node.children.get("B")).map(item => item.key), ["first", "part-2"]);
+  console.log("PASS: chronological order across branches, numeric ties, and undated articles last");
 }
 
 function readPublishedPosts(directory = new URL("posts/", project), relative = "posts") {
@@ -101,7 +82,7 @@ function checkRealCollection() {
   const allLinks = new Set();
 
   function visit(node) {
-    const ordered = orderedPosts(node, editorial);
+    const ordered = orderedPosts(node);
     assert.deepEqual(new Set(ordered.map(item => item.href)), new Set(node.posts.keys()),
       `${node.path}: all descendants must reach the learning map`);
     assert.equal(ordered.length, node.posts.size, `${node.path}: no duplicate map links`);
@@ -113,7 +94,7 @@ function checkRealCollection() {
 
   for (const [key, root] of tree) {
     assert.equal(root.posts.size, expected.topCategories[key], `${key}: field card count`);
-    for (const item of orderedPosts(root, editorial)) allLinks.add(item.href);
+    for (const item of orderedPosts(root)) allLinks.add(item.href);
     visit(root);
   }
   assert.equal(allLinks.size, posts.length, "Every published article appears in a field's reading tree");
@@ -122,5 +103,4 @@ function checkRealCollection() {
 
 checkCategoryIdentity();
 checkReadingOrder();
-checkStages();
 checkRealCollection();

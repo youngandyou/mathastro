@@ -1,0 +1,298 @@
+---
+title: "제트의 구조(Jet Structure)"
+author: "Young Jeong Lee"
+date: "2026-12-12"
+description: "상대론적 제트의 구조에 대해서 소개한다."
+categories: 
+  - Astronomy > Relativistic Jets 
+---
+
+# 1. 제트의 구조(Jet Structure)
+
+## 1.1. Radio Core 
+
+- **Core**: 전파 이미지 상에서 compact하고 밝고, 분해되지 않는 영역을 의미한다. 좀 더 깊은 의미는 아래에서 설명한다. (아래 그림 참고)
+
+![**그림**: 블레이자(blazar) 3C 345의 43GHz 이미지. 이미지는 2017년 1월 VLBA 관측 데이터로 얻어냈다. [1]](3C345.png){width="45%"}
+
+<div style="height: 2rem;"></div>
+
+- 아래 그림과 같이 중심 블랙홀 근처에서 광자의 주파수가 거리에 따라서 $\nu_1$, $\nu_2$, $\nu_3$ 가 있는 상황을 고려하자. 각 주파수, 물리량의 대소관계는 다음을 따른다:
+
+![**그림**: 동그란 원은 블랙홀을 의미하며, 그 바깥으로 제트가 북서쪽으로 퍼져나가고 있는 모습을 보여준다. 천문학 좌표계에서는 동서가 반전 됨에 유의하자. $\nu$ 는 관측 주파수를 의미한다.](radio_core1.png){width="50%"}
+
+$$
+\nu_1 > \nu_2 > \nu_3 \quad\cdots
+$$
+
+$$
+\gamma_1 > \gamma_2 > \gamma_3 \quad\cdots
+$$
+
+$$
+N_1 < N_2 < N_3 \quad \cdots 
+$$
+
+- 이때, $\gamma$ 는 싱크로트론 전자의 Lorentz factor이고 $N$ 해당 주파수의 싱크로트론 전자의 개수이다. 
+    - 이는 전자의 에너지 분포가 power-law를 따르기 때문에 나타나는 현상이다.
+- 이러한 상황에서 우리의 관측 주파수가 $\nu_3$ 라고 하자. 그 경우, $\nu_3$ 의 optical depth가 "1"이 되는 지점까지 관측할 수 있다. 이때, $\tau(\nu_3) \approx 1$ 인 지점을 **radio core**라고 한다.
+- radio core는 compact하며, 높은 brightness temperature를 갖는다.  
+- radio core 다른 주파수에도 적용하면 다음 그림처럼 나타낼 수 있다.
+
+![**그림**: $\nu$ 에 따라서 관측되는 radio core의 위치를 초록색으로 표시했다.](radio_core2.png){width="50%"}
+
+- 위 그림 통해서 관측 주파수에 따라 radio core의 위치가 달라지는 것을 알 수 있는데, 이러한 현상을 **core shift**라고 한다. 
+	- 혹은 관측 주파수가 높아짐에 따라 방출 영역이 중심 엔진(central engine)으로부터 점차 더 가까운 거리에서 검출되는 현상이라고 이해할 수 있다. (Marcaide and Shapiro, 1984; Lobanov, 1998)
+- core shift가 나타나는 이유는 SSA 때문인데, 낮은 주파수일수록 더 쉽게 흡수되어 중심부를 보지 못하고 더 바깥쪽에서 관측되기 때문이다.
+- 보다 엄밀히 core shift를 논의하면, radio core를 (RA, DEC) 좌표계로 표시했을 때, radio core 위치 변화를 의미한다. (아래 그림 참고)
+
+![**그림**: (RA, DEC) 평면 상에서 radio core의 위치가 달라져 보이는 현상을 보여준다.](radio_core3.png){width="50%"}
+
+---
+
+### 1.1.1. Radio Core Discussion 
+
+- 평탄한 스펙트럼(flat spectrum)과 약한 편광(weak polarization)을 보이며, 보통 블랙홀로부터 pc 거리에 위치하는 radio core는 SSA 영역에서 optically thin 영역으로 전환되는 지점을 나타내는 것으로 해석된다. (Blandford 및 Königl, 1979; Königl, 1981)
+    - 스펙트럼의 평탄함(flatness)은 원뿔형 기하구조(conical geometry) 내에서 서로 다른 SSA 성분들이 중첩된 결과로 설명된다. (see also Marscher, 1996)
+
+![**그림**: conical jet의 모습을 보여주는 모식도이다. [2]](conical_jet.png){width="65%"}
+
+<div style="height: 2rem;"></div>
+
+- 아무리 baseline의 길이가 길어져도 관측 주파수는 대체로 일정하기 때문에 같은 주파수의 radio core를 더 좋은 분해능으로 관측할 뿐이다. 따라서 더 깊은 구조를 보기 위해서는 관측 주파수를 높여야 한다.
+- core의 절대적 위치 $r_{\rm core}$는 오로지 관측 주파수에 의존한다. Konigl (1981)은 $r_{\rm core} \sim (\nu_{\rm obs})^{-1/k_r}$ 의 관계를 제시했다. 
+	- $k_r$: 전자 에너지 스펙트럼의 모양, ultracompact jet 내의 자기장, 입자 밀도 분포에 의존하는 값이다.
+- core shift 현상의 여부를 판별하기 위해서 두 주파수에서 구조 사이의 거리를 알아내야 한다. 이러한 거리를 도출하는 과정을 **측성학(astrometry)** 라고 한다.
+- core shift 정보를 통해 다양한 물리량을 도출할 수 있다. (예: 코로나 자기장)
+- core shift는 관측 해상도, 제트 기하의 복잡성 등으로 인해 모든 제트에서 나타나는 것은 아니다. (Pushkarev et al., 2012) 
+- 인접한 거리에 있는 서로 다른 두 천체라면 메인 target의 core-shift를 다른 calibrator를 통해서 얻어낼 수도 있다.
+
+---
+
+## 1.2. Jet Components 
+
+- 일반적으로 관측 데이터는 어떤 전파원에 대한 "밝기 정보($F$, $I$)"만 알려준다. 아래 그림과 같은 관측 데이터를 고려하자:
+
+![**그림**: 왼쪽 그림은 관측된 제트의 구조, 오른쪽 그림은 주파수에 따라 optically thin, thick 구조의 스펙트럼이 어떤 형태로 나타나는지 그린 것이다.](obs_case.png){width="75%"}
+
+- 실제로는 위와 같은 데이터에서 밝기 정보만 알기 때문에, 바로 optically thick core 혹은 optically thin jet라고 단정지을 수 없다.
+- 이러한 성분을 구분하기 위해서는 서로 다른 주파수의 관측 데이터를 이용하여 주파수에 따른 플럭스(혹은 intensity)를 피팅하여 선이 어떻게 그려지는지 살펴보아야 해당 구조를 판단할 수 있다. 
+	- 위 그림에서는 주파수에 따라서 각 영역이 thick, thin 한 것을 알았으므로 각 요소를 결정할 수 있다. 
+	- 이 상황에서 제트 성분은 optically thick core, optically thin jet 2개의 성분이 존재함을 알 수 있다.
+
+<div style="height: 2rem;"></div>
+
+- radio core로부터 멀어지는 components의 양상을 **downstream**이라고 부르며, 반대로 radio core로 가까워지는 양상을 **upstream**이라고 한다.
+
+---
+
+
+## 1.3. Knots and Radio lobes 
+
+- **Knot**: 제트 흐름을 따라 나타나는 특정 위치에서 밝기가 갑자기 증가한 점 같은 구조 (아래 그림 참고)
+
+![**그림**: 블레이자(blazar) 3C 345의 43GHz 이미지. 이미지는 2017년 1월 VLBA 관측 데이터로 얻어냈다. Knot 부근에서 제트의 방출이 강해지고 knot 사이 구간이 상대적으로 어두워져 "끊긴 것처럼" 보이는 구조를 볼 수 있다. [1]](3C345.png){width="45%"}
+
+- knot에서 제트의 밝기가 증가하는 이유는 **shock**으로 생각된다. 제트 내부의 빠른 물질이 느린 물질 혹은 외부 매질과 충돌하면서 shock이 형성되고 그 영역에서 전자가 다시 가속된다. 그 결과, 싱크로트론 방출이 증가하여 밝기가 증가한다. 
+- Knot 사이의 어두운 구간이 생기는 이유는 다음과 같이 표로 정리할 수 있다:
+
+| 원인 | 설명 |
+| :--- | :--- |
+| 입자 에너지 손실 | 상대론적 전자가 싱크로트론 복사와 역컴프턴 산란으로 에너지를 잃음 |
+| 자기장 약화 | 자기장이 약하면 같은 전자 수가 있어도 방출이 약함 |
+| 입자 가속 부족 | shock이나 난류가 약하면 고에너지 전자가 적음 |
+| 도플러 증폭 변화 | 제트 방향이 조금만 바뀌어도 밝기가 크게 달라질 수 있음 |
+| 관측 감도 한계 | 실제로는 이어져 있지만 이미지에서 검출 한계 이하로 떨어짐 |
+: {.striped .hover tbl-colwidths="[25, 75]"}
+
+- knot의 속도는 $\lesssim 1c$ 일 수도 있고, $\gtrsim 50c$ 일 수도 있으며, 둘 사이의 값을 가질 수도 있다.
+
+<div style="height: 2rem;"></div>
+
+- **전파엽(Radio lobes)**: AGN에서 방출된 제트가 은하 바깥의 가스와 상호작용하면서 만들어 낸, 상대론적 입자와 자기장으로 채워진 거대한 전파 방출 영역 (아래 그림 참고)
+	- radio lobes는 제트와 hot spot complex를 둘러싼 구조라고 볼 수 있다.
+
+![**그림**: Radio lobes는 제트가 아닌 확장된 방출 영역으로, 물결 모양(billowy) 또는 필라멘트(filamentary) 형태의 하위 구조를 보인다. 천구 상에 투영된 자기장이 radio lobe 원을 따라 평행하게 분포하고, 고유 편광이 40%를 초과하며, 가장자리에 가까워질수록 intensity가 0이 되는 영역이다. [4]](radio_lobe.png){width="70%"}
+
+- lobe에는 **hot spot** 구조가 포함될 수 있다. 
+	- **hot spot**: lobe 내에서 가장 밝은 구조로, 표면 밝기가 주변 방출보다 4배 이상 크고, FWHM이 전파원의 최대 지름의 5% 미만이며, (제트가 검출되는 경우) 제트의 끝보다 AGN으로부터 더 멀리 위치하는 구조이다.
+- 제트의 에너지와 운동량은 radio lobe에서 소산(dissipated)된다.
+
+---
+
+## 1.4. Jet Bends 
+
+- 제트가 최종 이미지 영상에서 휘어져 보이는 현상을 **bend**라고 하며, 이는 pc규모 및 kpc과 같은 대규모 영역에서도 나타난다. (아래 그림 참고)
+
+![**그림**: 제트의 bend 현상을 보여주는 예시이다. [3]](jet_bend.png){width="60%"}
+
+- **pc 규모에서 bend가 나타나는 원인** 
+- $1.$ 제트가 나오는 방향 자체가 시간에 따라 변하는 nozzle precession
+	- **nozzle**: 제트가 방출되는 기저부
+- $2.$ 제트와 주변 매질 사이의 속도 차이에서 생기는 Kelvin-Helmholtz instability
+- $3.$ 자기장 구조에 의한 나선형 모양 또는 magnetic-tower로 인한 bending 
+- **kpc 규모에서 bend가 나타나는 원인**
+- $1.$ 모은하가 은하단 가스 속을 움직일 때, 발생하는 cross-wind의 ram pressure 
+- $2.$ 은하단 및 소은하단 병합으로 인해 발생한 대규모 가스 흐름에 의해서 제트가 밀려서 나타남
+- $3.$ 앞선 pc 규모에서 나타난 원인들이 복합적으로 작용
+- pc 규모에서는 제트 구조 자체에 초점이 맞춰진 반면, kpc 규모에서는 주변 환경에 의한 영향도 함께 고려해야 한다.
+
+---
+
+## 1.5. Jet Wiggles, Wobbles, Kinks
+
+- **Jet Wiggles**: 제트의 평균 방향은 대체로 유지되지만, 그 주위에서 제트가 여러번 흔들리듯 굽이치는 작은 스케일의 굴곡 (아래 그림 참고)
+
+![**그림**: 제트의 Wiggles을 보여주는 대표적인 사례인 3C 273 [3]](jet_wiggles.png){width="55%"}
+
+- **kink**: 제트 축 전체가 국소적으로 옆으로 밀려 나가며 큰 나선형 또는 bend를 만드는 현상이다. 특히, 일반적인 bend와 다르게 제트 축 전체가 자기적 불안정성 등에 의해 변형되는 경우를 지칭한다. 
+	- kink과 연관된 불안정성을 **kink instability**라고 한다. 이로 인해, 자기력선이 꼬이면서 자기장이 비틀릴 수 있으며, 그 결과, 제트의 자기 에너지를 방출시키고, 비열적 입자 가속과 준주기적인 복사 변동을 형성할 수 있다.
+
+<div style="height: 2rem;"></div>
+
+- **Wobble**: 제트가 향하는 방향 자체가 시간에 따라 빠르게 흔들리거나 회전하는 현상이다. (아래 그림 참고)
+
+![**그림**: 제트 wobble을 확인할 수 있는 여러 epoch에 걸쳐 얻은 0003-066의 이미지이다. [3]](jet_wobble.png){width="45%"}
+
+- Wiggle이 한 장의 영상에서도 볼 수 있는 공간적인 bend라면, wobble은 여러 epoch을 비교해서 확인할 수 있는 시간적인 흔들림이다.
+- Wiggle과 wobble은 나선형 제트를 인지할 수 있는 현상으로 여겨지며, wobble의 경우에는 제트가 짧은 시간 척도로 precession하는 것을 시사하는 증거가 될 수 있다.
+
+---
+
+## 1.6. Jet Spine-Sheath Structure
+
+- Spine-sheath 구조는 제트 중심축 부근의 빠른 흐름인 **spine**과, 그 바깥을 감싸는 상대적으로 느린 흐름인 **sheath**으로 이루어진 구조이다. (Sol et al., 1989) (아래 그림 참고)
+
+![**그림**: 중심의 어두운 부분은 spine, 그 외곽 부분에 sheath가 있는 모습을 보여준다. 더 바깥에는 부착원반에 의해서 발생하는 AGN wind도 보여준다. [5]](jet_spine_sheath.png){width="50%"}
+
+- 위 그림에서 제트 축에서 멀어질수록 제트의 속도가 달라지는데, 이러한 구조를 **radio velocity 구조**라고 한다.
+- 보통 축에 가까운 spine에서는 Lorentz factor $\Gamma \sim 50$, 축에서 먼 sheath에서는 Lorentz factor가 $\Gamma \sim 10$ 정도를 가진다.
+- Spine-sheath 구조와 연관되는 현상 중 하나는 **edge brightening** 혹은 **limb brightening**이다. (아래 그림 참고)
+
+![**그림**: 43GHz에서 얻은 M87의 VLBA 이미지이다. 이 이미지는 2007년 4월 23일 데이터에 기반하여 얻어졌다. 가장 낮은 contours를 -1, 1, 2, 2.83, 4mJy/beam으로 $\sqrt{2}$ 배 만큼 증가시켰다. 길쭉한(elongated) PA $16^\circ$ 를 따라 convolution beam 0.43 x 0.21mas이 적용되었다. 십자가는 시각적으로 확인된 local maxima이다. local maxima는 2007~2008년 데이터의 23개의 epoch에서 평가되었다. [6]](limb_brighting.png){width="65%"}
+
+- 위 그림처럼 limb brightening이 일어나는 이유는 횡방향 속도 구배(transverse velocity gradient) 때문으로 생각된다. 제트의 중심축에서는 속도가 가장자리보다 더 빠르다. 이 경우, 관측각($\theta$)은 spine에 대한 임계각보다 크므로, $\theta > \theta_{\mathrm{crit,spine}}$, spine의 방출은 deboosting된다. 반면, sheath의 경우, $\theta < \theta_{\mathrm{crit,sheath}}$ 이므로 limb에서 방출은 상대적으로 증강된다. 
+	- 쉽게 말해 관측자가 제트를 관측할 때, spine보다 sheath를 먼저 보게되어 sheath에서 상대론적 효과가 더욱 증폭되어 방출이 더 밝게 보일 수 있다는 의미이다.
+- 물론, 제트 emissivity가 본질적으로 제트 축에 가까울수록 낮게 나타나서 limb-brightening 현상이 나타난다고 이야기할 수 있다.
+
+<div style="height: 2rem;"></div>
+
+- **Ridge line**: 제트 단면을 잘랐을 때, 밝기가 큰 위치를 점으로 이어서 하나의 선으로 나타낸 것이다. 
+
+---
+
+### 1.6.1. Two-flow model
+
+- 초기에는 spine-sheath라고 부르지 않고, **two-flow model**로 설명되었다. 이 모델은 2가지의 flow를 포함한다:
+- $1.$ **Relativistic beam**: beam을 이루는 입자는 전자 또는 양전자로 생각되며, 이 flow는 깔때기 모양(funnel) 혹은 부착원반의 안쪽 부분에서 추출되었을 것으로 추정된다. 이 flow는 Bulk Lorentz factor가 대략 10정도 되도록 가속된다. 
+	- Relativistic beam은 VLBI pc 스케일 제트에서 중요할 것으로 생각되며, 관측된 superluminal motion을 설명할 수 있다. 
+	- 제트의 전체 에너지 중 무시할 수 있을 정도로 작은 일부만을 운반한다. 
+	- 현대적 모델로 보면 이것이 spine에 해당한다.
+- $2.$ **Classical / mildly relativistic wind**: 부착원반에서 방출되어 나오는 전자와 양성자로 구성된다. 
+	- 이는 kpc 스케일의 제트와 연관되며, extended radio source의 주요 에너지원으로 생각된다. 
+	- 현대적 모델로 이 wind의 일부가 sheath라고 볼 수 있다. 
+- 위와 같은 flow는 종방향(longitudinal) 자기장을 따라 흐른다.
+
+<div style="height: 2rem;"></div>
+
+- 종방향 자기장이 충분히 강하면, 즉, 전자 자이로주파수 $\omega_c$가 주변 플라즈마 주파수 $\omega_p$보다 큰 한, two-flow는 two-stream(beam-plasma) instability에 의해 파괴되지 않는다. 
+	- **two-stream instability**: relativistic beam이 BLR 영역을 지나면 intercloud medium 전자들과 상대적인 속도 차이가 매우 크기 때문에 발생하는 불안정성이다.
+    - two-stream instability는 제트의 초기 영역을 채우고 있는 intercloud medium과의 상호작용을 통해 relativistic beam을 파괴할 가능성이 있다.
+- 약한 자기장 영역에서는 주변 플라즈마 혹은 wind의 강한 Langmuir 난류가 발달함에 beam이 에너지와 운동량을 잃는다. 
+	- **Langmuir 난류**: 플라즈마에서 전자들의 집단적인 정전기적 진동인 Langmuir wave가 비선형적으로 강하게 요동하는 상태이다. 
+- 이후, beam은 어느 정도의 relaxation length를 지나면서 조용히 소멸하며, 이 과정에서 주변 매질의 가열과 유입(entrainment)이 일어난다.
+
+---
+
+#### 1.6.1.1. Two-flow model Discussion
+
+- two-flow model은 2가지 주요 이점이 있다.
+- $1.$ superluminal motion을 설명하는데 필요한 bulk Lorentz factor에 도달해야 하는 전자와 양전자는 극히 일부에 불과하므로, 제트 형성의 문제를 크게 완화한다. 
+	- 실제로 radio lobes와 hotspot에 물질을 공급하는 제트 물질의 대부분은 kpc 규모에서 예상되는 비상대론적 또는 약한 상대론적 bulk 속도에만 도달하면 된다.
+- $2.$ VLBI pc 스케일에서 관측되는 매우 상대론적인 속도와 큰 kpc 스케일에서 예상되는 비상대론적 혹은 거의 상대론적인 불일치를 작은 규모에서 큰 규모에 이르기까지 제트 구조의 연속성에 어떠한 뚜렷한 break를 도입하지 않고 설명할 수 있다.
+	- 특히, two-flow model은 VLBI 스케일에서 관측되는 wind의 신호, 즉, superluminal 제트와 연관되는 아주 희미하고 non-superluminal radio 방출을 설명할 수 있다.
+
+<div style="height: 2rem;"></div>
+
+- two-stream model은 제트의 규모와 관계없이 $L_{\rm relax} < L_{\rm jet}$ 이 성립하여 two-stream instability가 충분히 성장할 시간이 있다면 작동할 수 있다.
+
+---
+
+## 1.6.2. Jet Spine-Sheath Structure Discussion
+
+- 시뮬레이션에 의하면, 약하게 자기화된 조건에서는 spine-sheath 구조가 크게 변형될 수 있다. 반면, 강한 자기장 및 wind의 존재는 spine-sheath 구조를 안정화하는 역할을 한다. 
+- 같은 source라도 부착 상태에 따라 서로 다른 Lorentz factor를 생성할 수 있는데, 이는 spine/sheath 구조의 제트로 이어질 수 있다.
+
+---
+
+## 1.7. Jet Launching, Acceleration and collimation, Kinetic-flux dominated, and Dissipation
+
+- 오랫동안 Jet를 관측한 결과, 제트의 **Launching** -> **Acceleration and collimation** -> **Kinetic-flux dominated** -> **Dissipation** 순서로 제트가 시간에 따라 나타나고 사라지는 것으로 생각된다. (아래 그림 참고)
+
+![**그림**: 위 그림에서 거리 스케일은 $10^9 M_{\odot}$ 블랙홀을 기준으로 나타냈다. 0.1~10pc에 달하는 영역은 **ultracompact**하다고 표현한다. 위 그림은 보편적인 모델이며, 제트마다 다를 수 있다. [1]](jet_structure.png){width="50%"}
+
+- AGN 제트의 총 에너지는 매우 크지만, 그 에너지가 처음부터 전부 복사로 나오는 것은 아니다. 
+- 블랙홀 근처에서는 Poynting-flux dominated 였다가 bulk flow이 가속됨에 따라 더 큰 규모에서는 주로 운동학적 형태로 전환되며 (예: Meier, 2012), 10 정도의 값을 갖는 terminal Lorentz factor에 도달한다. (Lister et al., 2016)
+
+---
+
+### 1.7.1. Launching
+
+- 제트는 SMBH의 아주 인접한 구역(약 $10^2 R_S$ 이하)에서 방출되는 것으로 생각된다. (Meier et al., 2001)
+- 제트 방출 영역에서 플라즈마는 강한 자기장의 작용을 통해 유도되며, 이 자기장은 부착원반에 저장된 에너지 (Blandford and Payne, 1982) 및/또는 회전하는 블랙홀의 에너지 (Blandford and Znajek, 1977)의 일부를 추출한다. 
+	- 추출된 물질의 구성에 대해선 아직 명확히 밝혀지지 않았다. 일반적인 전자-양성자 플라즈마로 구성되었을 수도 있고 (예: Celotti and Fabian, 1993), 혹은 가벼운 입자들인 전자와 양전자로만 형성되었을 수도 있다. (예: Reynolds et al., 1996) 
+- 플라즈마의 입자 밀도 변화는 central engine의 가장 안쪽 주변부에 위치한 SSA 영역에서 발생한다. 
+	- 제트 내의 상대론적 전자들은 광학, 자외선(UV) 광자들을 BLR에서 감마선 에너지 대역으로 역컴프턴 산란시킬 수 있다.
+
+---
+
+### 1.7.2. Acceleration and collimation 
+
+- $10^3 \sim 10^5R_S$(약 sub-pc에서 pc 규모)에서 launching이 마무리되고 순수하게 전자기파 흐름이 가속되어 collimated 된다. (Vlahakis and Konigl, 2003, 2004)
+	- **collimated**: 한 줄기로 가늘고 길게 모인 또는 나란하게 정렬된 상태를 의미하는 용어이다. 제트에서는 강력한 자기장이나 주변 가스압에 의해 가스가 넓게 퍼지지 않고, 좁은 각도를 유지하며 멀리 퍼져나간다는 의미로 사용된다. 
+- 초기에 폭 넓은 흐름은 자기장 또는 외부 매질에 의한 confinement 덕분에 빠르게 수렴되며, 자기압 구배에 의해 상대론적 속도로 가속된다. (예: Spruit et al., 1997; Komissarov et al., 2007; Lyubarsky, 2009)
+- 위와 같은 가속과 collimated 과정이 끝나면 대부분의 자기 에너지는 운동 에너지로 전환된다. 
+- 이 영역에서 자기장은 정렬되어 있을 것으로 예상되며, 그 기하학적 구조는 순수한 폴로이달(poloidal) 형태에서 나선형(helical), 또는 순수한 토로이달(toroidal) 형태로 점진적으로 진화할 수 있다.
+
+---
+
+### 1.7.3. Kinetic-flux dominated and Dissipation
+
+- 운동 에너지가 우세한 영역은 $10^5 - 10^9 R_S$(pc에서 kpc 수준)까지 확장된다. 
+- 이 영역에서는 가스의 역학이 중요한 것으로 생각된다. (Daly and Marscher, 1988)
+- 운동 에너지가 우세했던 영역은 hydrodynamic shocks의 영향을 받거나 (Blandford and Königl, 1979; Marscher and Gear, 1985) 플라즈마 불안정성 (Blake, 1972; Hardee, 1979)에 의해서 복사의 형태로 퍼지게 된다. 
+- $10^9 R_S$(kpc 이상의 거리)에 형성된 lobes 내부에서는 hotspots이 종종 관측된다. 이는 플라즈마의 일부가 큰 스케일에서도 여전히 상대론적 상태를 유지할 수 있음을 시사한다. (Georganopoulos and Kazanas, 2004)
+- 시간이 흘러 강하게 꼬여있던 자기장이 점차 소산되며, 제트의 진화 과정이 마무리 된다.
+
+---
+
+# 2. Jet Structure Discussion
+
+- Roland et al. (1994)에서 ultracompact 영역을 크기가 $\lesssim 1\mathrm{pc}$인 난류 영역으로 모델링 하였다.
+- 전파 은하의 hot spot은 입자가 diffusive shock 가속을 통해 나타나는 jet-terminal shock으로 다루어진다. 이러한 hot spot의 가속 기작은 자기장의 세기를 평가할 수 있다. (Isobe et al. 2025)
+- 이론에 따르면, magneto-hydrodynamic process를 통한 가속은 conical flow에서 비효율적이며, 플라즈마가 differential collimation을 거칠 때만 큰 규모로 확장될 수 있다. (예: Komissarov, 2012 참조)
+
+<div style="height: 2rem;"></div>
+
+- **남아있는 질문들** 
+- $1.$ 플라즈마 유동 속도는 얼마나 빠른가?
+- $2.$ 자기장과 입자의 에너지 균형은 어떻게 이루는가?
+- $3.$ 자기장은 진짜로 정렬되어(ordered) 있는가?
+- $4.$ 제트는 무엇으로 구성되는가? 
+- $5.$ VLBI로 어떤 관측 연구를 할 수 있는가?
+- $6.$ 제트가 어디서 시작되고, 어떻게 가속되고, 어떤 형태로 좁혀지는가? 
+- $7.$ 제트 내부에서 자기장은 어떻게 구성되는가?
+
+---
+
+# References 
+
+- $1.$ [Radio observations of active galactic nuclei with mm-VLBI, Boccardi, B et al., 2017](https://scixplorer.org/abs/2017A&ARv..25....4B/abstract?fromADS=true&ads_compat=1)
+- $2.$ [Studying Accelerating Jets from Black Holes, adafruit blog](https://blog.adafruit.com/2025/03/24/studying-accelerating-jets-from-black-holes/)
+- $3.$ Relativistic Jets from Active Galactic Nuclei 
+- $4.$ [Researchgate Figure](https://www.researchgate.net/figure/Extragalactic-radio-source-Cygnus-A-The-host-galaxy-is-imaged-in-the-optical-band-shown_fig1_242684990)
+- $5.$ [What makes radio-quiet AGN radio-quiet? A polarization perspective, CosmicVarta, Silpa Sasikumar](https://cosmicvarta.in/radio_quiet_agn_polarization_silpa)
+- $6.$ [Observations of the Structure and Dynamics of the Inner M87 Jet Walker et al. 2016](https://arxiv.org/pdf/1610.08600)
+
+
+

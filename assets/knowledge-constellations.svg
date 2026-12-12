@@ -158,24 +158,81 @@
   </symbol>
 
   <symbol id="radio-software" viewBox="0 0 180 108">
+    <!-- A sampled radio pulse between code chevrons. -->
     <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Outer synthesis frame & UV tracks -->
-      <rect x="34" y="20" width="112" height="68" rx="8" fill="currentColor" fill-opacity=".06" stroke-width="1.35" opacity=".72"/>
-      <path d="M34 34h112" stroke-width="1" opacity=".42"/>
-      <!-- Elliptical UV coverage tracks & reconstructed clean peak -->
-      <ellipse cx="90" cy="61" rx="34" ry="18" stroke-width="1.2" stroke-dasharray="3 3" opacity=".62"/>
-      <ellipse cx="90" cy="61" rx="20" ry="10.5" stroke-width="1.45" opacity=".82"/>
-      <path d="M56 61h68M90 41v40" stroke-width=".95" opacity=".38"/>
-      <!-- Code prompt chevron on top bar -->
-      <path d="M46 25l4 2.5-4 2.5m8 0h10" stroke-width="1.3" opacity=".82"/>
+      <path d="M20 54h140" stroke-dasharray="2 5" opacity=".46"/>
+      <path d="M46 33 20 54l26 21M134 33l26 21-26 21" stroke-width="2"/>
+      <path d="M42 54h12l9-16 11 36 14-58 13 75 12-53 9 16h16" stroke-width="2.1"/>
+      <path d="M63 38v16M74 74V54M88 16v38M101 91V54M113 38v16" opacity=".38"/>
     </g>
-    <use href="#atlas-beacon" x="90" y="61"/>
-    <use href="#atlas-star" x="56" y="61"/>
-    <use href="#atlas-star" x="124" y="61"/>
-    <use href="#atlas-star" x="90" y="43"/>
-    <use href="#atlas-star" x="90" y="79"/>
-    <use href="#atlas-star" x="72" y="52"/>
-    <use href="#atlas-star" x="108" y="70"/>
+    <use href="#atlas-star" x="46" y="33"/>
+    <use href="#atlas-beacon" x="20" y="54"/>
+    <use href="#atlas-star" x="46" y="75"/>
+    <use href="#atlas-star" x="63" y="38"/>
+    <use href="#atlas-star" x="74" y="74"/>
+    <use href="#atlas-beacon" x="88" y="16"/>
+    <use href="#atlas-star" x="101" y="91"/>
+    <use href="#atlas-star" x="113" y="38"/>
+    <use href="#atlas-star" x="134" y="33"/>
+    <use href="#atlas-beacon" x="160" y="54"/>
+    <use href="#atlas-star" x="134" y="75"/>
+  </symbol>
+
+  <symbol id="interferometry" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 49Q22 83 56 83ZM124 83Q158 83 158 49ZM34 75l-6 18h17l-7-16M142 77l-7 16h17l-6-18"/>
+      <path d="M44 59 90 14l46 45M32 55l8-8M27 50l8-8M140 47l8 8M145 42l8 8M38 84h104" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="22" y="49"/>
+    <use href="#atlas-star" x="56" y="83"/>
+    <use href="#atlas-star" x="124" y="83"/>
+    <use href="#atlas-star" x="158" y="49"/>
+    <use href="#atlas-star" x="38" y="84"/>
+    <use href="#atlas-star" x="142" y="84"/>
+    <use href="#atlas-beacon" x="44" y="59"/>
+    <use href="#atlas-beacon" x="90" y="14"/>
+    <use href="#atlas-beacon" x="136" y="59"/>
+  </symbol>
+
+  <symbol id="synthesis" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 29 67 16l45 28 41-7-22 47-43 8-40-25ZM48 67l64-23 19 40-64-68ZM88 92l24-48"/>
+      <path d="M26 29 131 84M48 67l105-30M88 92 67 16M26 29l86 15" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="26" y="29"/>
+    <use href="#atlas-star" x="67" y="16"/>
+    <use href="#atlas-star" x="88" y="92"/>
+    <use href="#atlas-star" x="153" y="37"/>
+    <use href="#atlas-beacon" x="48" y="67"/>
+    <use href="#atlas-beacon" x="112" y="44"/>
+    <use href="#atlas-beacon" x="131" y="84"/>
+  </symbol>
+
+  <symbol id="contours" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 73C20 38 56 55 76 27S159 9 153 45 115 54 100 78 28 108 24 73ZM47 71C47 53 78 59 88 39S141 16 134 39 110 48 93 68 46 89 47 71Z"/>
+      <path d="M94 44c-1-15 34-25 28-7s-28 22-28 7ZM55 71q18-18 30-7-17 18-30 7Z" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="24" y="73"/>
+    <use href="#atlas-star" x="76" y="27"/>
+    <use href="#atlas-star" x="153" y="45"/>
+    <use href="#atlas-star" x="100" y="78"/>
+    <use href="#atlas-star" x="47" y="71"/>
+    <use href="#atlas-star" x="88" y="39"/>
+    <use href="#atlas-star" x="134" y="39"/>
+    <use href="#atlas-beacon" x="108" y="40"/>
+    <use href="#atlas-beacon" x="69" y="68"/>
+  </symbol>
+
+  <symbol id="free-fall" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M46 28V86m-9-10 9 10 9-10M134 28V86m-9-10 9 10 9-10M89 48h2m-8 10h16"/>
+      <path d="M33 28a13 13 0 1 0 26 0 13 13 0 1 0-26 0M128 28a6 6 0 1 0 12 0 6 6 0 1 0-12 0M30 93h120" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="46" y="86"/>
+    <use href="#atlas-star" x="134" y="86"/>
+    <use href="#atlas-beacon" x="46" y="28"/>
+    <use href="#atlas-beacon" x="134" y="28"/>
   </symbol>
 
   <symbol id="general-relativity" viewBox="0 0 180 108">
@@ -421,6 +478,126 @@
     <use href="#atlas-star" x="92" y="20"/>
     <use href="#atlas-star" x="134" y="78"/>
     <use href="#atlas-beacon" x="92" y="50"/>
+  </symbol>
+
+  <symbol id="curve" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 82C-13 4 174 5 112 53S35 88 68 42 169 36 147 84"/>
+      <path d="M42 65 90 12M68 42l46 39M33 85Q90 12 147 84" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="32" y="82"/>
+    <use href="#atlas-star" x="112" y="53"/>
+    <use href="#atlas-star" x="147" y="84"/>
+    <use href="#atlas-star" x="90" y="12"/>
+    <use href="#atlas-star" x="114" y="81"/>
+    <use href="#atlas-beacon" x="68" y="42"/>
+  </symbol>
+
+  <symbol id="tree" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 87 52 50l23 37M52 50 90 18l38 32-23 37M128 50l28 37"/>
+      <path d="M24 87h132M52 50h76" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="24" y="87"/>
+    <use href="#atlas-star" x="75" y="87"/>
+    <use href="#atlas-star" x="105" y="87"/>
+    <use href="#atlas-star" x="156" y="87"/>
+    <use href="#atlas-beacon" x="52" y="50"/>
+    <use href="#atlas-beacon" x="90" y="18"/>
+    <use href="#atlas-beacon" x="128" y="50"/>
+  </symbol>
+
+  <symbol id="graph" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 12 147 51 124 94H56L33 51ZM90 12l34 82L33 51h114L56 94Z"/>
+      <path d="M90 12 56 94" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="147" y="51"/>
+    <use href="#atlas-star" x="56" y="94"/>
+    <use href="#atlas-star" x="124" y="94"/>
+    <use href="#atlas-beacon" x="33" y="51"/>
+    <use href="#atlas-beacon" x="90" y="12"/>
+  </symbol>
+
+  <symbol id="network" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 54 51 24 66 64 20 54l24 32 22-22 50-24 17 46 24-43-41-3 17-23 24 26M116 40l-8 39 25 7"/>
+      <path d="M51 24 44 86M66 64l42 15 49-36M51 24l65 16M133 17v69" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="20" y="54"/>
+    <use href="#atlas-star" x="51" y="24"/>
+    <use href="#atlas-star" x="44" y="86"/>
+    <use href="#atlas-star" x="108" y="79"/>
+    <use href="#atlas-star" x="133" y="86"/>
+    <use href="#atlas-star" x="157" y="43"/>
+    <use href="#atlas-star" x="133" y="17"/>
+    <use href="#atlas-beacon" x="66" y="64"/>
+    <use href="#atlas-beacon" x="116" y="40"/>
+  </symbol>
+
+  <symbol id="route" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 79 55 46l42 20 31-41h30m-8-8 8 8-8 8"/>
+      <path d="M22 79 64 88l33-22 41 22 20-63M55 46 83 17l45 8M83 17l14 49" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="64" y="88"/>
+    <use href="#atlas-star" x="55" y="46"/>
+    <use href="#atlas-star" x="83" y="17"/>
+    <use href="#atlas-star" x="128" y="25"/>
+    <use href="#atlas-star" x="138" y="88"/>
+    <use href="#atlas-beacon" x="22" y="79"/>
+    <use href="#atlas-beacon" x="97" y="66"/>
+    <use href="#atlas-beacon" x="158" y="25"/>
+  </symbol>
+
+  <symbol id="binary-operation" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 18 90 56l56-38M90 56v36M72 78l18 14 18-14"/>
+      <path d="M34 18Q55 85 90 92 125 85 146 18M34 18h112" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="34" y="18"/>
+    <use href="#atlas-star" x="146" y="18"/>
+    <use href="#atlas-star" x="90" y="92"/>
+    <use href="#atlas-beacon" x="90" y="56"/>
+  </symbol>
+
+  <symbol id="symmetry" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 12 146 85H34ZM61 49h58L90 85Z"/>
+      <path d="M25 62Q9 17 68 17l-11-7M68 17l-8 9M155 45q21 44-24 52l9-10M131 97l14 3" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="61" y="49"/>
+    <use href="#atlas-star" x="119" y="49"/>
+    <use href="#atlas-star" x="90" y="85"/>
+    <use href="#atlas-beacon" x="90" y="12"/>
+    <use href="#atlas-beacon" x="146" y="85"/>
+    <use href="#atlas-beacon" x="34" y="85"/>
+  </symbol>
+
+  <symbol id="rings" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M54 36a45 18 30 1 0 77 44 45 18 30 1 0-77-44M51 79a45 18-30 1 0 78-45 45 18-30 1 0-78 45"/>
+      <path d="M23 57h134M90 11v86" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="54" y="36"/>
+    <use href="#atlas-star" x="131" y="80"/>
+    <use href="#atlas-star" x="51" y="79"/>
+    <use href="#atlas-star" x="129" y="34"/>
+    <use href="#atlas-beacon" x="90" y="57"/>
+  </symbol>
+
+  <symbol id="field" viewBox="0 0 180 108">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 12 144 42 90 72 36 42ZM36 42v24l54 30 54-30V42M90 72v24"/>
+      <path d="M90 12v24L36 66M90 36l54 30M62 27l55 30M62 57l55-30" stroke-width="1.15" opacity=".56"/>
+    </g>
+    <use href="#atlas-star" x="90" y="12"/>
+    <use href="#atlas-star" x="36" y="66"/>
+    <use href="#atlas-star" x="144" y="66"/>
+    <use href="#atlas-star" x="90" y="72"/>
+    <use href="#atlas-star" x="90" y="96"/>
+    <use href="#atlas-beacon" x="36" y="42"/>
+    <use href="#atlas-beacon" x="144" y="42"/>
   </symbol>
 
   <symbol id="graph-theory" viewBox="0 0 180 108">

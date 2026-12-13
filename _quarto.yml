@@ -2,6 +2,8 @@ project:
   type: website
   pre-render:
     - scripts/update_category_counts.js
+  post-render:
+    - python3 scripts/seo.py
   resources:
     - assets/category-counts.json
     - assets/knowledge-tree.mjs
@@ -20,8 +22,10 @@ project:
     - assets/work-status.css
     - assets/lang-switcher.html
 
+lang: ko
+
 website:
-  description: "A blog built with Quarto"
+  description: "Mathastro는 세상 모든 학문의 백과사전화를 추구하는 블로그입니다. 현재는 수학, 천문학과 연관된 내용을 전공책과 논문 사이에서 깊이 있게 다루고 있습니다"
   site-url: https://youngandyou.github.io/mathastro/
   title: "MathAstro"
   google-analytics: "G-Q8DT9CBS02"
@@ -118,6 +122,7 @@ website:
     right: []
 format:
   html:
+    canonical-url: true
     theme:
       light: cosmo
       dark: darkly

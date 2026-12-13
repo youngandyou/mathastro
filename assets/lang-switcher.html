@@ -177,6 +177,12 @@
 
   // Combined post-translation processor
   function applyEnglishRefinements() {
+    // A saved preference alone does not mean translation has finished.
+    if (document.documentElement.classList.contains('translated-ltr') ||
+        document.body.classList.contains('translated-ltr')) {
+      document.documentElement.lang = 'en';
+      document.documentElement.setAttribute('xml:lang', 'en');
+    }
     if (!isEnglishMode()) return;
     fixMathSpacing();
     normalizeAdminNames();
@@ -241,9 +247,9 @@
     li.setAttribute('translate', 'no');
     li.innerHTML = [
       '<div class="lang-switcher-pill" role="group" aria-label="언어 선택 / Language Selection">',
-      '  <button type="button" class="lang-btn ' + (currentLang === 'ko' ? 'active' : '') + '" data-lang="ko" title="한국어로 보기">한국어</button>',
+      '  <button type="button" class="lang-btn ' + (currentLang === 'ko' ? 'active' : '') + '" lang="ko" data-lang="ko" title="한국어로 보기">한국어</button>',
       '  <span class="lang-divider">/</span>',
-      '  <button type="button" class="lang-btn ' + (currentLang === 'en' ? 'active' : '') + '" data-lang="en" title="View in English">English</button>',
+      '  <button type="button" class="lang-btn ' + (currentLang === 'en' ? 'active' : '') + '" lang="en" data-lang="en" title="View in English">English</button>',
       '</div>'
     ].join('\n');
 

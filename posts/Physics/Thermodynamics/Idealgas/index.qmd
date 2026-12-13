@@ -1,5 +1,6 @@
 ---
 title: "Ideal Gas"
+description: "이상 기체의 정의와 상태 방정식을 살펴보고 열역학적 극한의 의미를 설명한다."
 author: "Youmin Chun"
 date: "2026-07-08"
 categories: 

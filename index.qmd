@@ -1,7 +1,7 @@
 ---
 title: "MathAstro"
-pagetitle: "MathAstro | 과학과 수학의 지평"
-description: "수학과 천문학을 중심으로 세상 모든 학문의 백과사전화를 추구하는 오픈 아카데믹 웹진"
+pagetitle: "과학과 수학의 지평"
+description: "Mathastro는 세상 모든 학문의 백과사전화를 추구하는 블로그입니다. 현재는 수학, 천문학과 연관된 내용을 전공책과 논문 사이에서 깊이 있게 다루고 있습니다"
 title-block-style: none
 title-block-banner: false
 page-layout: full
@@ -13,6 +13,8 @@ listing:
   id: sample-listings
   contents: posts
   sort: "date desc"
+  # Avoid interpreting Korean dotted dates as numbered lists in grid cards.
+  date-format: "YYYY-MM-DD"
   type: grid
   grid-columns: 3
   grid-item-border: true

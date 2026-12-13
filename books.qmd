@@ -1,5 +1,6 @@
 ---
 title: "교재 및 참고문헌"
+description: "MathAstro 운영진이 학문 분야별로 추천하는 전공 교재와 참고문헌을 도서 정보 및 학습 경험과 함께 소개합니다."
 toc: true
 toc-depth: 3
 toc-location: right

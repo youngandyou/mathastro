@@ -1,5 +1,6 @@
 ---
 title: "블로그 소개"
+description: "MathAstro가 여러 분야의 전공자와 함께 학술 지식을 정리하고 나누는 이유와 운영진 연락 방법을 소개합니다."
 toc: false
 title-block-banner: false
 format:

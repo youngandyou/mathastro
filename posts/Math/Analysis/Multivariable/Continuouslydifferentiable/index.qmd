@@ -1,5 +1,6 @@
 ---
 title: "Continuously Differentiable Functions"
+description: "다변수 함수의 연속 미분 가능성을 정의하고 미분의 연속성과 C¹, Cʳ, C∞ 함수의 의미를 설명한다."
 author: "Youmin Chun"
 date: "2026-07-03"
 categories: 

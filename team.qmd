@@ -1,5 +1,6 @@
 ---
 title: "운영진 소개"
+description: "MathAstro의 글을 쓰고 편집하는 운영진의 전공, 연구 분야와 연락처를 소개합니다."
 toc: false
 ---
 

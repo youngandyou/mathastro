@@ -137,6 +137,7 @@ format:
     include-in-header:
       - assets/magazine-header.html
     include-after-body:
+      - assets/search-highlight.html
       - assets/navbar-submenus.html
       - assets/category-tree.html
       - assets/pseudocode.html

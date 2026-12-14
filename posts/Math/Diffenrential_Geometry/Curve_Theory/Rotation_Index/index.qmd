@@ -116,7 +116,7 @@ Let $\beta$ be a regular curve.
 ::: {.math-box}
 Let $\beta(t)$ be a regular curve, and let $\alpha(s)$ be $\beta$ reparametrized by arc length $s(t)$. Let $t, n$ be tangent and normal vector of $\beta(t)$, and let $k$ be the plane curvature of $\beta(t)$.
 
-**(i)** If $\alpha$ is closed with period $a$, then $\beta$ is closed with period $\displaystyle L = \int_0^a \| \beta'(t) \| dt$.
+**(i)** If $\beta$ is closed with period $a$, then $\alpha$ is closed with period $\displaystyle L = \int_0^a \| \beta'(t) \| dt$.
 
 **(ii)** Let $\displaystyle J = \begin{bmatrix}
 0 & -1 \\
@@ -134,7 +134,7 @@ Furthermore,
 $$\begin{bmatrix}
 t' \\
 n'
-\end{bmatrix} = \| \dot{\beta} \| \begin{bmatrix} 
+\end{bmatrix} = \begin{bmatrix} 
 0 & k\| \dot{\beta} \| \\
 -k\| \dot{\beta} \| & 0
 \end{bmatrix}$$
@@ -186,7 +186,7 @@ Note that
 $$\begin{align*}
 \ddot{\beta}(t) &= \frac{d}{dt}(T_\alpha(s(t)) \cdot \dot{s}(t)) \\
 &= T'_\alpha(s(t)) \cdot (\dot{s}(t))^2 + T_\alpha(s(t)) \cdot \ddot{s}(t) \\
-&= \| \dot{\beta} \|^2 T'_\alpha(s(t)) + T_\alpha(s(t)) \cdot \ddt{s}(t).
+&= \| \dot{\beta} \|^2 T'_\alpha(s(t)) + T_\alpha(s(t)) \cdot \ddot{s}(t).
 \end{align*}$$
 
 Then 

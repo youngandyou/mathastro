@@ -1,0 +1,24 @@
+<script>
+(() => {
+  const main = document.querySelector("main");
+  if (!main) return;
+
+  // Quarto adds plain <mark> elements on DOMContentLoaded, after parsing the article.
+  const originalMarks = new Set(main.querySelectorAll("mark"));
+  document.addEventListener("DOMContentLoaded", () => {
+    const matches = [...main.querySelectorAll("mark")].filter(mark => !originalMarks.has(mark));
+    if (!matches.length) return;
+
+    function dismiss(event) {
+      if (event.target.closest("#quarto-search, #quarto-search-results, .aa-DetachedContainer")) return;
+
+      document.removeEventListener("click", dismiss, true);
+      for (const mark of matches) {
+        if (main.contains(mark)) mark.replaceWith(...mark.childNodes);
+      }
+    }
+
+    document.addEventListener("click", dismiss, true);
+  }, { once: true });
+})();
+</script>

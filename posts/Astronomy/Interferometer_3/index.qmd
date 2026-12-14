@@ -11,12 +11,12 @@ categories:
 
 - 전파 망원경의 배열(array) 내 안테나들의 상대적 위치를 지정하기 위해 아래 그림과 같은 **오른손 좌표계(right-handed Cartesian coordinate system)** 를 이용한다. 
 
-![**그림 1**: 위 그림은 오른손 좌표계를 나타낸다. $X$, $Y$ 는 지구 적도와 평행한 평면에서 측정된다. $X$ 축은 자오면(meridain plane) 안에 놓이며, VLBI 관측에서는 $X$ 축 방향을 그리치니 자오면 쪽을 향하는 방향으로 설정하는 것이 관례이다. 이때, 자오면은 지구의 양극과 배열 내의 기준점을 지나는 평면으로 정의된다. | 출처: [1]](cartesian.png){width="60%"}
+![**그림 1**: 위 그림은 오른손 좌표계를 나타낸다. $X$, $Y$ 는 지구 적도와 평행한 평면에서 측정된다. $X$ 축은 자오면(meridian plane) 안에 놓이며, VLBI 관측에서는 $X$ 축 방향을 그리치니 자오면 쪽을 향하는 방향으로 설정하는 것이 관례이다. 이때, 자오면은 지구의 양극과 배열 내의 기준점을 지나는 평면으로 정의된다. | 출처: [1]](cartesian.png){width="60%"}
 
 - $Y$ 축의 경우, 동쪽을 향하고, $Z$ 축은 북극 방향을 향한다. 각 좌표를 시간각(hour angle) $H$ 와 적위 $\delta$ 의 관점에서 바라보면 좌표 $(X, Y, Z)$ 는 각각 $(H=0,\ \delta=0)$, $(H=-6^{\mathrm h},\ \delta=0)$, $(\delta=90^\circ)$ 방향을 향해 측정된다.
     - **시간각(hour angle)**: 자오선에서 시계방향으로 측정되는 값이다.
 - 만약 $(X_\lambda,Y_\lambda,Z_\lambda)$ 가 $(X,Y,Z)$ 좌표계에서 $\mathbf{D}_\lambda$ 의 성분이라면 $(u,v,w)$ 성분은 다음과 같이 주어진다:
-    - 단, $X_{\lambda} = X / \lambda$ 는 두 안테나 사이의 $X$ 방향 간격을 파장 단위로 나타낸 것이며, $\mathbf{D}_\lambda$ baseline 벡터(vector) $\mathbf{D}$ 를 파장 $\lambda$ 로 나눈 값이다.
+    - 단, $X_{\lambda} = X / \lambda$ 는 두 안테나 사이의 $X$ 방향 간격을 파장 단위로 나타낸 것이며, $\mathbf{D}_\lambda$ 는 baseline 벡터(vector) $\mathbf{D}$ 를 파장 $\lambda$ 로 나눈 값이다.
 
 $$
 \begin{bmatrix}  
@@ -42,7 +42,7 @@ $$
 
 ![**그림 2**: $(X,Y,Z)$ 좌표계와 $(u,v,w)$ 좌표계 사이의 관계. $(u,v,w)$ 좌표계는 시간각 $H$ 와 적위 $\delta$ 를 갖는 점 $S$ 방향의 관측을 위해 정의된다. | 출처: [1]](uvwcoord.png){width="80%"}
 
-<div width=2rem></div>
+<div style="height: 2rem;"></div>
 
 - baseline 벡터를 나타내는 방법은 baseline의 길이 $D$ 와 baseline 방향을 무한히 연장하여 천구와 만나는 임의의 좌표를 시간각과 적위 $(h,d)$ 를 이용하여 나타내는 것이다. 이 경우, $(X,Y,Z)$ 좌표계 좌표는 다음과 같이 주어진다:
 
@@ -104,11 +104,11 @@ $$
 # 2. UV-Plane
 
 - 천체 입장에서 망원경의 분포를 보면 다양한 점으로 찍힌다. 이때, 각 점은 complex visibility에 해당하며, 이러한 visibility의 모임을 **uv-plane** 이라고 한다. uv-plane 이미지는 **전체 관측 시간 동안 망원경이 움직이는 경로**를 보여준다. 
-- 앞선, 1. 안테나 공간 좌표계(Antenna Spacing Coordinates)의 논의를 이용하면 2개의 전파 망원경이 동서 방향으로 배열되어 지구 표면에서 자전하는 경우와 2개의 전파 망원경이 남북 방향으로 배열되어 지구 표면에서 자전하는 경우를 다음과 같이 그릴 수 있다. 
+- 앞선 1. 안테나 공간 좌표계(Antenna Spacing Coordinates)의 논의를 이용하면 2개의 전파 망원경이 동서 방향으로 배열되어 지구 표면에서 자전하는 경우와 2개의 전파 망원경이 남북 방향으로 배열되어 지구 표면에서 자전하는 경우를 다음과 같이 그릴 수 있다. 
 
 ![**그림 4**: 오른쪽 그림이 **uv-plane**이며, 이는 source가 $w$ 축 방향에 있고 "source 기준 좌표계에서 지구의 망원경이 움직이는 궤적"을 보여준다. | 출처: [2]](uv-plane.png){width="80%"}
 
-- 일반적으로 uv-plane을 그릴 때, $u$ 축은 반전되서 나타난다. 
+- 일반적으로 uv-plane을 그릴 때, $u$ 축은 반전되어 나타난다. 
 
 
 ![**그림 5**: EAVN 22GHz 관측으로 얻어낸 NRAO 530의 uv-plane. $u$ 축이 반전된 모습을 볼 수 있다.](nrao530.png){width="50%"}
@@ -117,7 +117,7 @@ $$
 - 위 그림을 보면, uv-plane은 모든 간섭계 배열에 대해서 채울 수 없다. 왜냐하면 지구의 자전으로 인해 망원경이 천체를 계속 관측할 수 없기 때문이다. 
 - 이를 보완하기 위해 배열에 더 많은 망원경을 추가하거나 source 관측 시간을 최대 12시간까지 늘려서 uv-plane을 개선할 수 있다. 
 
-<div width=2rem></div>
+<div style="height: 2rem;"></div>
 
 - $(u,v,w)$ 좌표계를 나타내기 위해 다음과 같이 식을 나타내보자.
 
@@ -142,7 +142,7 @@ $$
 - 식 (2.3)은 $(u,v,w)$ 좌표계에 대한 표현이며, 각 축은 **공간 주파수**에 해당한다. 
 - VLBI는 각 망원경 쌍이 측정한 complex visibility를 이용해 하늘 밝기 분포의 푸리에(Fourier) 정보를 모은다. uv-plane이 좋을수록 이미지가 개선된다.
 
-<div width=2rem></div> 
+<div style="height: 2rem;"></div> 
 
 - **uv distance**: 두 망원경의 baseline을 천구의 관측 방향에 수직인 평면에 투영한 길이를 파장 단위로 나타낸 값이다. 이는 다음과 같이 쓸 수 있다: 
 
@@ -150,7 +150,7 @@ $$
 r_{\rm uv} = \sqrt{u^2 + v^2} \tag{2.4}
 $$
 
-- 관측 주파수가 고정되면 vu distance는 baseline 길이에 의존한다. 따라서 긴 baseline을 가질수록 uv distance 값은 커진다.
+- 관측 주파수가 고정되면 uv distance는 baseline 길이에 의존한다. 따라서 긴 baseline을 가질수록 uv distance 값은 커진다.
 
 <div style="height: 2rem;"></div>
 

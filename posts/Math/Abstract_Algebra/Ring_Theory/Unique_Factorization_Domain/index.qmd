@@ -42,9 +42,7 @@ Let $D$ be a PID, and let $p$ be a nonzero element in $D$.
 
 Suppose that $p$ is irreducible in $D$. If $p \vert ab$ for some $a, b \in D$, then $ab \in (p)$. By **(i)**, $(p)$ is a maximal ideal of $D$. Then $(p)$ is also a prime ideal of $D$, so $a \in (p)$ or $b \in (p)$. Hence, $p \vert a$ or $p \vert b$, so $p$ is a prime element in $D$. 
 
-**(iii)**
-
-$\blacksquare$
+**(iii)** We use induction on $n$. If $n=2$, then the result clearly holds from **(ii)**. Suppose that the statement holds for $n=m$ for some $m \ge 2$. Let $a_1, \dots, a_{m+1} \in D$, and suppose that $p \mid (a_1\cdots a_m)a_{m+1}$. Since $p$ is prime in $D$, we have $p \mid a_1\cdots a_m$ or $p \mid a_{m+1}$. If $p \mid a_{m+1}$, then it is done. If $p \mid a_1 \cdots a_{m}$, then the induction hypothesis says that $p \mid a_i$ for some $i \in \{ 1, \dots, m \}$. Hence, $p \mid a_i$ for some $i \in \{ 1, \dots, m, m+1 \}$. By the mathematical induction, the statement holds for all $n \ge 2$. $\blacksquare$
 :::
 
 ## Theorem 2
@@ -148,7 +146,43 @@ An integral domain $D$ is called a ***unique factorization domain (UFD)*** if th
 참고로 UFD에서는 $p$가 기약원이어도 $(p)$가 극대 아이디얼이라는 사실을 보장할 수가 없다. PID에서는 모든 아이디얼이 주 아이디얼이었으므로 극대라는 사실이 보장이 되었지만, UFD에서는 주 아이디얼 말고도 다른 아이디얼이 존재할 수 있으므로 일반적으로 극대가 되지는 않는다.
 
 ::: {.callout-note title="Proof" icon=false collapse="true"}
-**(i)**
+**(i)** **(Uniqueness)** Let $a$ be a nonzero nonunit in $D$. If $a$ is irreducible in $D$, then it is done. 
+
+Suppose that $a$ is not irreducible in $D$. We will show that $a$ has at least one irreducible factor in $D$. Since $a$ is not irreducible in $D$, we have $a=a_1b_1$ for some nonunits $a_1, b_1$ in $D$. Then $(a) \subsetneq (a_1)$. (If $(a) = (a_1)$, then $b$ is a unit.) If $a_1$ is irreducible in $D$, then $a_1$ is an irreducible factor of $a$.
+
+Suppose that $a_1$ is not irreducible in $D$. Then $a_1 = a_2b_2$ for some nonunits $a_2,b_2 \in D$, so $(a_1) \subsetneq (a_2)$ and $a = a_2b_2b_1$. If $a_2$ is irreducible in $D$, then $a_2$ is an irreducible factor of $a$. 
+
+If $a_2$ is not irreducible in $D$, then we continue the same process. If this procedure does not stop, then we can construct a strictly ascending chain of ideals of $D$:
+
+$$(a) \subsetneq (a_1) \subsetneq (a_2) \subsetneq \cdots$$
+
+However, this is impossible by Theorem 3. Hence, the procedure terminates after finitely many steps, which means that $a_r$ is an irreducible element of $D$ for some $r \in \mathbb{N}$. 
+
+Then $a = p_1c_1$ for some irreducible element $p_1$ and nonunit $c_1$. Since $p_1$ and $c_1$ are nonunits, we have $(a) \subsetneq (c_1)$. If $c_1$ is irreducible, then we are done.
+
+If $c_1$ is not irreducible, then $c_1 = p_2c_2$ for some irreducible element $p_2$ and nonunit $c_2$. Since $p_2,c_2$ are nonunit, we have $(c_1) \subsetneq (c_2)$.
+
+If $c_2$ is irreducible, then we are done. If $c_2$ is not irreducible, then we continue the same process. If this procedure does not stop, then we can obtain a strictly ascending chain of ideals of $D$:
+
+$$(a) \subsetneq (c_1) \subsetneq (c_2) \subsetneq \cdots$$
+
+However, this is impossible by Theorem 3. Hence, the procedure stops in finitely many steps, which means that $c_s$ is irreducible in $D$ for some $s \in \mathbb{N}$. Then $a = p_1p_2\cdots p_sc_s$ is a finite product of irreducible elements in $D$.
+
+**(Uniqueness)** Suppose that
+
+$$a_1\cdots a_r = d = b_1 \cdots b_s$$
+
+for some irreducible elements $a_1, \dots, a_r, b_1, \dots, b_s$ in $D$. WLOG, we may assume that $r \le s$.
+
+Since $a_1 \mid b_1 \cdots b_s$, $a_1 \mid b_j$ for some $j \in \{ 1, \dots, s \}$. By renumbering $b_1, \dots, b_s$ if necessary, we may assume that $a_1 \mid b_1$. Then $b_1 = a_1u_1$ for some $u_1 \in D$. Since $a_1, b_1$ are irreducible in $D$, $u_1$ is a unit in $D$, so $a_1 \sim b_1$.
+
+Now, we have $a_1 \cdots a_r = a_1u_1b_2 \cdots b_s$, so $a_2a_3 \cdots a_r = u_1 b_2 \cdots b_s$. Since $a_2 \mid u_1b_2 \cdots b_s$, $a_2 \mid b_t$ for some $t \in \{ 2, \dots, s \}$. By renumbering $b_2, \dots, b_s$ if necessary, we may assume that $a_2 \mid b_2$. Then $b_2 = a_2u_2$ for some $u_2 \in D$. Since $a_2, b_2$ are irreducible in $D$, $u_2$ is a unit in $D$, so $a_2 \sim b_2$.
+
+By repeating this process, we have that $a_i \sim b_i, \forall i \in \{ 1, \dots, r \}$ and 
+
+$$1 = u_1u_2 \cdots u_r q_{r+1} \cdots q_{s}.$$
+
+Since $q_{r+1}, \dots, q_s$ are irreducible in $D$, we have $r = s$. Hence, $D$ is a UFD.
 
 **(ii)** Since $\mathbb{Z}$ is a PID, it is a UFD by **(i)**.
 

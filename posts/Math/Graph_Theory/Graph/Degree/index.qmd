@@ -1,12 +1,13 @@
 ---
 title: "Degree"
 author: "Youmin Chun"
-date: "2026-08-05"
-description: "그래프에서 노드의 차수(degree)의 정의와 성질에 대해서 소개한다."
+date: "2026-12-18 00:00:05"
+description: "그래프에서 버텍스의 차수(degree)의 정의와 성질에 대해서 소개한다."
 categories: 
   - Math > Graph Theory > Graph
 ---
 
+# Degree
 ## Definition 1
 ::: {.math-box}
 Let $G$ be an undirected graph with $n$ vertices and $m$ edges, and let $v_i \in V(G)$.

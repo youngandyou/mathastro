@@ -1,12 +1,13 @@
 ---
 title: "Triangle Free Graph"
 author: "Youmin Chun"
-date: "2026-08-05"
+date: "2026-12-18 00:00:09"
 description: "Triangle free와 Turan number에 대해서 소개한다."
 categories: 
   - Math > Graph Theory > Graph
 ---
 
+# Triangle Free Graph
 ## Definition
 ::: {.math-box}
 **(i)** A graph $G$ is called ***triangle-free*** if $G$ does not contain $K_3$ as a subgraph. In general, a graph $G$ is called ***$K_k$-free*** if $G$ does not contain $K_k$ as a subgraph. 
@@ -15,6 +16,7 @@ categories:
 :::
 
 ## Problem
+::: {.math-box}
 Let $G$ be a graph on $n$ verticies. 
 
 **(i)** How many edges must $G$ have to be connected?
@@ -28,6 +30,7 @@ Let $G$ be a graph on $n$ verticies.
 **(iii)** How many edges can $G$ have to be triangle-free?
 
 - $\displaystyle \left\lfloor \frac{n^2}{4} \right\rfloor$
+:::
 
 ## Answer
 **(i)** 자명하게 적어도 $n-1$개의 에지가 필요하다.
@@ -56,7 +59,7 @@ For all $n \ge 1$, we have
 $$T(n) = \left\lfloor \frac{n^2}{4} \right\rfloor$$
 :::
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 We prove by induction on $n$. 
 
 The case $n = 1$ and $n=2$ hold clearly. Assume that $n \ge 3$ and $T(m) = \left\lfloor \frac{m^2}{4} \right\rfloor$ for all $m < n$. 
@@ -93,6 +96,7 @@ $$
 $$
 
 Hence, in any cases, we obtain the desired result. $\blacksquare$ $\big]$
+:::
 
 # Reference
 - Matousek, J., & Nesetril, J. (2008). Invitation to Discrete Mathematics. Oxford University Press.

@@ -1,12 +1,13 @@
 ---
 title: "De Bruijn Graph"
 author: "Youmin Chun"
-date: "2026-08-05"
+date: "2026-12-18 00:00:08"
 description: "De Bruijn graph와 이를 활용한 룰렛 문제에 대해서 소개한다."
 categories: 
   - Math > Graph Theory > Graph
 ---
 
+# De Bruijn Graph
 ## Definition
 ::: {.math-box}
 For each $k \ge 2$, the ***De Bruijn graph*** $D_k$ is a digraph having $V(D_k) = \{0, 1\}^{k-1}$ and edges defined by 
@@ -23,7 +24,7 @@ We refer to the edge $(a_1, a_2, \cdots, a_{k-1}) \to (a_2, a_3, \cdots, a_k)$ a
 For each $k \ge 2$, $D_k$ is Eulerian. 
 :::
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 Note that for each $v \in D_k$, $\mathrm{deg}^+(v) = 2 = \mathrm{deg}^-(v)$. 
 
 From any vertex $v = (a_1, \cdots, a_{k-1})$, we have the path 
@@ -33,6 +34,7 @@ $$(a_1, \cdots, a_{k-1}) \to (a_2, \cdots, a_k, 0) \to (a_3, \cdots, a_k, 0, 0) 
 from $v$ to $(0, \cdots, 0)$. Thus, we can always find a walk between any two vertices of $D_k$, so $D_k$ is connected.
 
 By [Theorem](<{% post_url Graph Theory/2026-05-11-Directed-Graph %}#theorem>), $D_k$ is Eulerian. $\blacksquare$
+:::
 
 ## Remark
 De Bruijn graph는 다음과 같이 응용할 수 있다고 한다.

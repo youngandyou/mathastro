@@ -1,12 +1,13 @@
 ---
 title: "Connected Graph"
 author: "Youmin Chun"
-date: "2026-08-08"
-description: "연결 그래프와 component에 대해서 소개한다."
+date: "2026-12-18 00:00:03"
+description: "연결그래프(Connected Graph)와 component에 대해서 소개한다."
 categories: 
   - Math > Graph Theory > Graph
 ---
 
+# Connected Graph
 ## Theorem 1
 ::: {.math-box}
 Let $G$ be a graph, and let the relation $\sim_c$ be defined on $V(G)$ by
@@ -16,7 +17,7 @@ $$u \sim_c v \iff \text{there is a } uv\text{-walk in } G.$$
 Then $\sim_c$ is an equivalence relation on $V(G)$. 
 :::
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 Let $u, v, w \in V(G)$.
 
 Clearly, there is a $uu$-walk in $G$. **(reflexive)**
@@ -26,8 +27,9 @@ If there is a $uv$-walk in $G$, say $u = x_0, x_1, ..., x_k = v$, then there is 
 If there is a $uv$-walk in $G$, say $u = x_0, x_1, ..., x_k = v$, and there is a $vw$-walk in $G$, say $v = y_0, y_1, ..., y_l = w$, then there is a $uw$-walk in $G$, namely $u = x_0, x_1, ..., x_k = v = y_0, y_1, ..., y_l = w$. **(transitive)**
 
 Thus, $\sim_c$ is an equivalence relation on $V(G)$. $\blacksquare$
+:::
 
-## Definition
+## Definition 1
 ::: {.math-box}
 Let $G$ be a graph.
 
@@ -43,28 +45,18 @@ Let $G$ be a graph.
 **(i)** Each component of any graph is connected.
 
 **(ii)** A graph is connected $\iff$ it has only one component.
+
+**(iii)** If a graph $G$ is disconnected, then its complement $\overline{G}$ is connected. 
 :::
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 **(i)** Let $C$ be a component of $G$, and let $u, v \in V(C)$. Clearly $u \sim_c v$. 
 
-**(ii)** 
+**(ii)** $(\Longrightarrow)$ Suppose that a graph $G$ is connected. Since $u \sim_c v, \forall u, v \in V(G)$, there is only one equivalence class, that is $V(G)$. Therefore, $G$ has only one component.
 
-$(\Longrightarrow)$
+$(\Longleftarrow)$ Suppose that a graph $G$ has only one component, say $C$. Then clearly $G = C$. By (i), $G$ is connected. 
 
-Suppose that a graph $G$ is connected. Since $u \sim_c v, \forall u, v \in V(G)$, there is only one equivalence class, that is $V(G)$. Therefore, $G$ has only one component.
-
-$(\Longleftarrow)$
-
-Suppose that a graph $G$ has only one component, say $C$. Then clearly $G = C$. By (i), $G$ is connected. $\blacksquare$
-
-## Theorem 3
-::: {.math-box}
-If a graph $G$ is disconnected, then its complement $\overline{G}$ is connected. 
-:::
-
-### Proof
-We prove the contrapositive.
+**(iii)** We prove the contrapositive.
 
 Suppose that $\overline{G}$ is disconnected. By Theorem 2 (ii), $\overline{G}$ has more than one component. Let $C_1, ..., C_n$ be the all components of $\overline{G}$. Then $u \not \sim_{\overline{G}} v, \forall u \in C_i, v \in C_j, i \ne j$, which is equivalent to $u \sim_{G} v, \forall u \in C_i, v \in C_j, i \ne j$. 
 
@@ -79,6 +71,7 @@ Then $x \sim_G y$, which means that there is a $xy$-walk in $G$.
 Take $z \in C_j$ with $j \ne i$. Then $x \sim_G z$ and $z \sim_G y$, which means that there are $xz$-walk and $zy$-walk in $G$. Then there are $xy$-walks in $G$. 
 
 Thus, for any $x, y \in V(G)$, there are $xy$-walks in $G$, so $G$ is connected. $\blacksquare$
+:::
 
 ## Remark
 연결되지 않은 그래프의 인접 행렬은 다음과 같이 block-diagonal matrix로 표현될 수 있다. 각 블럭은 component의 인접 행렬 꼴이다. 

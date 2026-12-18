@@ -1,12 +1,13 @@
 ---
 title: "Independent Path"
 author: "Youmin Chun"
-date: "2026-08-09"
+date: "2026-12-18 00:00:11"
 description: "Independent walk와 connectivity, cut set의 개념을 소개하고 Menger's Theorem을 설명한다."
 categories: 
   - Math > Graph Theory > Graph
 ---
 
+# Independent Path
 ## Definition
 ::: {.math-box}
 Let $G$ be a graph, and let $u, v \in V(G)$.
@@ -62,7 +63,7 @@ $$\text{number of independent walks} \le \vert \text{minimum cut set} \vert$$
 
 ## Corollary
 ::: {.math-box}
-- The size of the minimum vertex cut set that disconnects a given pair of vertices in a graph is equal to the vertex connectivity of the same vertices.
+The size of the minimum vertex cut set that disconnects a given pair of vertices in a graph is equal to the vertex connectivity of the same vertices.
 :::
 
 # Reference

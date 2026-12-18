@@ -1,7 +1,7 @@
 ---
 title: "Directed Graph"
 author: "Youmin Chun"
-date: "2026-12-18"
+date: "2026-12-18 00:00:02"
 description: "노드 간의 방향이 주어진 유향그래프(Directed Graph)에 대해서 다루며 유향그래프에서 연결성과 in, out component에 대해서 소개한다. 또한 사이클이 없는 유향그래프와 이를 통해 얻을 수 있는 위상 정렬에 대해서 소개한다."
 categories: 
   - Math > Graph Theory > Graph
@@ -74,7 +74,7 @@ $$\mathrm{Out}(v) = \{w \in V(G) \mid \text{there is a } vw\text{-walk in } G\}$
 $$\mathrm{In}(v) = \{w \in V(G) \mid \text{there is a } wv\text{-walk in } G$$
 :::
 
-특정 정점 $v$가 속한 component 안에서 도달할 수 있는 정점들의 집합을 out-component, 반대로 $v$에 도달할 수 있는 정점들의 집합을 in-component로 정의한다. 자명하게 굳이 이 집합들은 서로소일 필요가 없다. 
+특정 정점 $v$가 속한 component 안에서 도달할 수 있는 정점들의 집합을 out-component, 반대로 $v$에 도달할 수 있는 정점들의 집합을 in-component로 정의한다. 자명하게 이 집합들은 서로소일 필요가 없다. 
 
 ## Theorem 2
 ::: {.math-box}
@@ -95,14 +95,14 @@ Let $u \in \mathrm{In}(v) \cap \mathrm{Out}(v)$. Then there are $uv$-walk and $v
 # Acyclic Directed Graph
 ## Definition 4
 ::: {.math-box}
-- A ***cycle in a directed graph*** is a closed loop of edges with the arrows on each of the edges pointing the same way around the loop. A directed graph with no cycles is called an ***acyclic directed graph***, and one with cycles is called a ***cyclic directed graph***. A self-edge (an edge connecting a vertex to itself) counts as a cycle. 
+A ***cycle in a directed graph*** is a closed loop of edges with the arrows on each of the edges pointing the same way around the loop. A directed graph with no cycles is called an ***acyclic directed graph***, and one with cycles is called a ***cyclic directed graph***. A self-edge (an edge connecting a vertex to itself) counts as a cycle. 
 
 ![](acyclic1.png)
 :::
 
 ## Lemma
 ::: {.math-box}
-- Every finite acyclic directed graph contains at least one vertex with an out-degree of zero.
+Every finite acyclic directed graph contains at least one vertex with an out-degree of zero.
 :::
 
 즉 사이클이 없는 유향 그래프는 오로지 들어오는 에지만 가지는 정점을 반드시 가진다. 이 렘마를 통해 어떤 유향 그래프가 사이클을 가지는지 판별할 수 있고, 사이클을 가지지 않는다면 항상 에지의 방향을 위에서 아래로 정렬하는 알고리즘을 만들 수 있다.

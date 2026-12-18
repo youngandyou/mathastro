@@ -1,12 +1,13 @@
 ---
 title: "Planar Graph"
 author: "Youmin Chun"
-date: "2026-08-05"
-description: "평면 그래프와 Kuratowski의 정리에 대해서 소개한다."
+date: "2026-12-18 00:00:06"
+description: "평면그래프(Planar Graph)와 Kuratowski의 정리에 대해서 소개한다."
 categories: 
   - Math > Graph Theory > Graph
 ---
 
+# Planar Graph
 ## Definition 1
 ::: {.math-box}
 A graph is said to be ***planer*** if it can be drwan in $\mathbb{R}^2$ without crossing edges. A drawing of a graph in $\mathbb{R}^2$ is a ***plane graph*** or a ***topological graph***.
@@ -36,7 +37,9 @@ A ***subdivision*** of a graph $G$ is is any graph we get from $G$ by adding ver
 ![](planar4.png)
 
 ## Kuratowski's Theorem
+::: {.math-box}
 A graph is planer $\iff$ It contains no subdivision of $K_5$ or $K_{3, 3}$ as a subgraph.
+:::
 
 $K_5$나 $K_{3,3}$이 평면 그래프가 아니기 때문에 이 그래프들의 subdivision을 subgraph로 가지면 평면 그래프일 수 없고, 이 조건으로 그래프가 평면인지 유일하게 결정된다. 
 

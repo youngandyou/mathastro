@@ -1,13 +1,14 @@
 ---
 title: "Graph Laplacian"
 author: "Youmin Chun"
-date: "2026-08-10"
+date: "2026-12-18 00:00:12"
 description: "라플라시안 행렬과 그래프 이론에서 확산 과정에 대해서 소개한다."
 categories: 
   - Math > Graph Theory > Graph
 ---
 
-## Definition
+# Graph Laplacian
+## Definition 1
 ::: {.math-box}
 Let $G$ be a graph, and let $\mathbf{D}$ and $\mathbf{A}$ be the degree matrix and adjacency matrix of $G$ respectively. Then the ***graph Laplacian*** of $G$ is the $n \times n$ matrix $\mathbf{L}$ given by
 
@@ -86,9 +87,12 @@ $$\frac{d \pmb{\psi}}{dt} + C \mathbf{L} \pmb{\psi} = \mathbf{0}$$
 $$\pmb{\psi}(t) = e^{-Ct\mathbf{L}} \pmb{\psi}(0) = \sum_{i} c_i e^{-C\lambda_i t} \mathbf{v}_i$$
 
 ## Edge Incident Matrix
+### Definition 2
+::: {.math-box}
 Let $G$ be a graph with $n$ vertices and $m$ edges. let us arbitrarily designate one end of each edge to be end $1$ and the other to be end $2$. (It doesn’t matter which end is which, only that they have different labels.) The ***edge-incidence matrix*** $\mathbf{B}$ of $G$ is the $m \times n$ matrix whose $ij$ entry is given by 
 
 $$B_{ij} = \begin{cases} +1 & \text{if end 1 of } e_i \text{ is attached to } v_j \\ -1 & \text{if end 2 of } e_i \text{ is attached to } v_j \\ 0 & \text{otherwise} \end{cases}$$
+:::
 
 각 에지의 양 끝에 $1$번, $2$번이라고 이름을 붙혀서 구분하자는 것인데, 써놨듯이 그냥 아무렇게나 붙이면 된다. 사실 정의처럼 써놓긴 했지만 잘 정의된 개념은 아닌데, 다음의 정리를 증명하기 위한 중간 과정에 불과하기 때문이다.
 
@@ -101,7 +105,7 @@ Let $\mathbf{L}$ be the graph Laplacian of a graph $G$. Then we have:
 **(ii)** $\mathbf{L}$ has at least one zero eigenvalue; that is, $\mathbf{L}$ is not invertible.
 :::
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 **(i)** Let $\mathbf{B}$ be the edge-incidence matrix of $G$. We claim that $\mathbf{L} = \mathbf{B}^\top\mathbf{B}$, that is, $L_{ij} = \sum_k B_{ki} B_{kj}$.
 
 $\big[ (\because)$ If $i \neq j$, then the only non-zero terms in the sum will occur if both $B_{ki}$ and $B_{kj}$ are non-zero, i.e., if $e_k$ connects $v_i$ and $v_j$, in which case the product will have value $-1$. If $i = j$, then the sum is $\sum_{k} B_{ki}^2$, which has a term $+1$ for every edge connected to $v_i$, so the whole sum is just equal to $d_i$. It follows that $\sum_k B_{ki} B_{kj} = L_{ij}$, which means that $\mathbf{L} = \mathbf{B}^\top\mathbf{B}. \big]$
@@ -129,6 +133,7 @@ $$\begin{align*}
 \end{align*}$$
 
 which implies that $\mathbf{L} \mathbf{1} = \mathbf{0} = 0 \cdot \mathbf{1}$. Thus, $\mathbf{0}$ is an eigenvalue of $\mathbf{L}$ with eigenvector $\mathbf{1}$, and so $\mathbf{L}$ is not invertible. $\blacksquare$
+:::
 
 증명에서 (i)의 claim 부분을 보면 알겠지만, 에지의 양 끝을 어떤 방식으로 이름을 붙이던간에 어차피 우리가 관심있는 값은 $B_{ki}$와 $B_{kj}$의 곱, 혹은 제곱이기 때문에 항상 일정한 값이 나오게 된다. 따라서 $\mathbf{L} = \mathbf{B}^\top\mathbf{B}$라는 결론을 이끌어 내기 위해서 어떤 방식으로 edge-incidence matrix를 정의하던지 상관이 없게 된다.
 
@@ -141,7 +146,7 @@ Let $G$ be a graph which is divided up into $c$ different components of sizes $n
 **(ii)** Let $0 = \lambda_1 \le \lambda_2 \le \cdots \le \lambda_n$ be the eigenvalues of $\mathbf{L}$ in increasing order. Then the second eigenvalue $\lambda_2$, called ***algebraic connectivity*** of $G$, is nonzero $\iff$ the graph $G$ is connected, i.e., it consists of a single component.
 :::
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 **(i)** For convinience, let us number the vertices of the graph so that  the first $n_1$ vertices are those of the first component, the next $n_2$ are those of the second component, and so forth. With this choice the Laplacian of the network will be block diagonal, looking something like this:
 
 $$\mathbf{L} =
@@ -180,7 +185,8 @@ for some constants $X_1, \cdots, X_c$. Hence, the set $\{ \mathbf{v}_1, \cdots, 
 
 Since $\mathbf{L}$ is Hermitian, it is diagonalizable, which means that the geometric multiplicity $c$ is equal to the algebraic multiplicity. Thus, $\mathbf{L}$ has exactly $c$ zero eigenvalues.
 
-**(ii)** By (i), the algebraic multiplicity of the zero eigenvalue is exactly $c$. If the graph $G$ is connected, then $c = 1$. This means only the first eigenvalue $\lambda_1$ is zero, forcing the second eigenvalue $\lambda_2 > 0$. Conversely, if $G$ is disconnected, then $c \ge 2$, which means there are at least two zero eigenvalues (i.e., $\lambda_1 = \lambda_2 = 0$). Thus, $\lambda_2 \neq 0$ if and only if $G$ is connected. $\blacksquare$
+**(ii)** By **(i)**, the algebraic multiplicity of the zero eigenvalue is exactly $c$. If the graph $G$ is connected, then $c = 1$. This means only the first eigenvalue $\lambda_1$ is zero, forcing the second eigenvalue $\lambda_2 > 0$. Conversely, if $G$ is disconnected, then $c \ge 2$, which means there are at least two zero eigenvalues (i.e., $\lambda_1 = \lambda_2 = 0$). Thus, $\lambda_2 \neq 0$ if and only if $G$ is connected. $\blacksquare$
+:::
 
 # Reference
 - Newman, M.E.J. (2010). Networks: An Introduction. Oxford University Press.

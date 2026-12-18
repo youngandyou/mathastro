@@ -7,54 +7,214 @@ categories:
   - Math > Graph Theory > Graph
 ---
 
-## Definition
+# Graph
+## Definition 1
 ::: {.math-box}
 **(i)** A graph or network is a pair $G = (V, E)$ where $V$ is a finite set whose elements are called ***vertices*** and $E \subset \binom{V}{2}$ is a set whose elements are called ***edges***. We often write $V(G)$ and $E(G)$ for the vertex set and edge set of a given graph $G$, respectively. 
 
 **(ii)** A graph that has neither self-edges nor multiedges is called a ***simple graph***. 
 :::
 
-## Example 1
-
-::: {.math-box}
 ![](graph1.png)
+
+단순하게 위 그림에서 **(a)**가 단순그래프인 예시, **(b)**가 아닌 예시이다. Self-edge란 자기 자신과 연결된 엣지를 말하며 multiedge란 두 버텍스 사이에 연결된 둘 이상의 엣지들을 말한다. 즉 단순그래프는 여러 가능성을 배제한 채 두 버텍스 사이에 딱 하나의 에지만 연결된 단순한 경우만을 고려한 그래프라고 생각할 수 있다. 앞으로 특별한 언급이 없는 경우 그래프는 항상 단순그래프로 들고온 것으로 생각한다.
+
+## Remark 1
+::: {.math-box}
+- The number of graphs on $n$ vertices is $2^{\binom{n}{2}}$.
 :::
 
-단순하게 위 그림에서 (a)가 simple graph인 예시, (b)가 아닌 예시이다. Self-edge란 자기 자신과 연결된 엣지를 말하며 multiedge란 두 버텍스 사이에 연결된 둘 이상의 엣지들을 말한다. 즉 Simple graph는 여러 가능성을 배제한 채 두 버텍스 사이에 딱 하나의 에지만 연결된 단순한 경우만을 고려한 그래프라고 생각할 수 있다. 앞으로 특별한 언급이 없는 경우 그래프는 항상 simple graph로 들고온 것으로 생각한다.
-
-## Example 2
+# Complete Graph
+## Definition 2
 ::: {.math-box}
-**(i)** The [***complete graph*** (or ***clique***) $K_n$ on $n$ vertices](../Complete_Graph/index.qmd#sec-definition) is defined by 
+=The ***complete graph*** (or ***clique***) $K_n$ on $n$ vertices is defined by 
 
 $$V(K_n) = [n] \quad \text{and} \quad E(K_n) = \binom{V(K_n)}{2}.$$
 
 ![](graph2.png)
+:::
 
-**(ii)** The [***$n$-cycle*** $C_n$ on $n$ vertices](../Cycle/index.qmd#sec-definition) is defined by 
+단순 그래프가 가질 수 있는 가장 큰 형태의 그래프로, 에지의 밀도를 정의할 때 완전 그래프의 에지의 개수가 사용된다.
+
+# Cycle
+## Definition 3
+::: {.math-box}
+=The ***$n$-cycle*** $C_n$ on $n$ vertices= is defined by 
 
 $$V(C_n) = [n] \quad \text{and} \quad E(C_n) = \{\{ 1, 2 \}, \{ 2, 3 \}, ..., \{ n-1, n \}, \{ n, 1 \} \}.$$
 
 ![](graph3.png)
+:::
 
-**(iii)** The [***$n$-path*** $P_n$ on $n$ vertices](../Walk_Path/index.qmd#sec-definition) is defined by 
+## Theorem 1
+::: {.math-box}
+**(i)** The number of $k$-cycles in a graph $G$ with $\vert V(G) \vert = n$ is 
+
+$$\binom{n}{k} \frac{(k-1)!}{2}.$$
+
+**(ii)** The number of cycles in $K_n$ is given by 
+
+$$\sum_{k=3}^n \binom{n}{k} \frac{(k-1)!}{2}.$$
+:::
+
+::: {.callout-note title="Proof" collapse="true" icon=false}
+**(i)** By choosing the $k$ vertices and arrange them in order, we have 
+
+$$\binom{n}{k} k!.$$
+
+Since the cycle does not depend on the starting vertex and the direction of the cycle, we should divide by $2k$. Thus, we obtain 
+
+$$\binom{n}{k} \frac{k!}{2k} = \binom{n}{k} \frac{(k-1)!}{2}. \blacksquare$$
+:::
+
+# Walk and Path
+## Definition 4
+::: {.math-box}
+Let $G$ be a graph, and let $v_1, v_2, ..., v_n \in V(G)$.
+
+**(i)** The ***$n$-path*** $P_n$ of length $n$ is defined by 
 
 $$V(P_n) = \{ 0 \} \cup [n] \quad \text{and} \quad E(P_n) = \{\{ i-1, i \} \mid i \in [n] \}.$$
 
 ![](graph4.png)
 
-**(iv)** The [***complete bipartite graph*** $K_{m, n}$](../Bipartite_Graph/index.qmd#sec-definition) on the sets $M$ and $N$ with $\vert M \vert = m$ and $\vert N \vert = n$ is defined by 
+**(ii)** A ***path*** of length $\ell$ in $G$ is a subgraph that is isomorphic to $P_\ell$. It is a sequence of **distinct** vertices $v_0, v_1, ..., v_\ell$ of $G$ such that $\{ v_{i-1}, v_{i} \} \in E(G), \forall i \in [\ell]$, and it is called a path from $v_1$ to $v_\ell$. 
+
+**(iii)** A ***walk*** between $v_0$ and $v_n$ in $G$ is a sequence of **not necessarily distinct** vertices $v_0, v_1, ..., v_n$ such that $\{ v_{i-1}, v_{i} \} \in E(G), \forall i \in [n]$.
+
+**(iv)** A ***trail*** in $G$ is a walk such that no edge occurs more than once.  
+
+**(v)** The ***distance*** between two vertices $u$ and $v$ in $G$, denoted by $d_G(u, v)$, is the length of the shortest $uv$-path in $G$. If $u$ and $v$ are not connected in $G$, we write $d_G(u, v) = \infty$.
+
+**(vi)** The ***diameter*** $\mathrm{diam}(G)$ of G is the maximum of the distance over all pairs of vertices $u$ and $v$ of the graph, that is, $\displaystyle \mathrm{diam}(G) = \max_{u, v \in V(G)} d(u, v)$.
+:::
+
+워크와 패스는 그래프 상에서 정점와 에지들로 이루어진 수열로 정의되는데, 워크는 정점들이 중복되어도 상관이 없고, 패스는 중복되지 않아야 한다. 자명하게 하나의 그래프에서 무한히 많은 워크가 존재한다. 주의할 점은 워크와 패스의 길이는 정점이 아닌 에지의 개수로 정의된다. 위 사진에서도 $P_7$은 에지가 7개라는 의미이고, 정점은 8개이다. 
+
+## Theorem 2
+::: {.math-box}
+**(i)** If a graph contains a $uv$-walk, then it contains a $uv$-path.
+
+**(ii)** Let $A$ be the adjacency matrix of a graph $G$. The total number of walks of length $r$ from vertex $v_j$ to vertex $v_i$, denoted by $N_{ij}^{(r)}$, is given by the $(i, j)$-entry of the matrix $A^r$. That is,
+
+$$N_{ij}^{(r)} = [A^r]_{ij}$$
+
+**(iii)** The total number of loops of length $r$ in a graph, denoted by $L_r$, is equal to the trace of the matrix $A^r$.
+
+$$L_r = \operatorname{tr}(A^r)$$
+
+**(iv)** Let $\lambda_1, \lambda_2, \dots, \lambda_n$ be the eigenvalues of the adjacency matrix $A$ of a graph $G$. The total number of loops of length $r$ is identically equal to the sum of the $r$-th powers of these eigenvalues, which is real number.
+
+$$L_r = \sum_{i=1}^n \lambda_i^r$$
+:::
+
+여기서 loop는 cycle과 같이 닫혀있는 path를 의미하지만, 시작점이 다르면 서로 다른 loop로 간주한다. 즉, $1 \rightarrow 2 \rightarrow 3 \rightarrow 1$과 $2 \rightarrow 3 \rightarrow 1 \rightarrow 2$는 서로 다른 loop이다.
+
+::: {.callout-note title="Proof" collapse="true" icon=false}
+**(i)** Suppose that a graph $G$ have a $uv$-walk. Then it has a shortest $uv$-walk, say $W = (v_1, v_2, ..., v_n)$, where $v_1 = u$ and $v_n = v$. If $W$ is a path, then we are done. Suppose that $W$ is not a path, that is, there is some repeated vertex $v_i$ in $W$. Let $j$ be the first index for which there is $i < j < n$ such that $v_i = v_j$. Then we have a $uv$-walk $W' = (v_1,v_2,...,v_i,v_{j+1},...,v_n)$ of length $j - i + n - j = n - (j - i) < n$. This contradicts the assumption that $W$ is the shortest $uv$-walk. Therefore, $W$ must be a path.
+
+**(ii)** We proceed by mathematical induction on the path length $r$.
+
+- Base case ($r = 1$): By the definition of an adjacency matrix, $A_{ij} = 1$ if there is an edge extending from $v_j$ to $v_i$, and $0$ otherwise. This perfectly coincides with the number of walks of length 1, yielding $N_{ij}^{(1)} = [A^1]_{ij}$.
+
+- Inductive step: Assume that the statement holds true for $r - 1$, such that $N_{kj}^{(r-1)} = [A^{r-1}]_{kj}$. A walk of length $r$ from $j$ to $i$ must consist of a path of length $r - 1$ from $v_j$ to some intermediate vertex $v_k$, followed by a final edge from $v_k$ to $v_i$. Summing over all possible intermediate vertices $k$ gives:
+
+$$N_{ij}^{(r)} = \sum_{k=1}^n A_{ik} N_{kj}^{(r-1)} = \sum_{k=1}^n A_{ik} [A^{r-1}]_{kj}$$
+
+This summation is exactly $[A A^{r-1}]_{ij} = [A^r]_{ij}$. Thus, $N_{ij}^{(r)} = [A^r]_{ij}$ holds for all integer $r \geq 1$. 
+
+**(iii)** By **(ii)**, the number of walks of length $r$ that originate and terminate at the identical vertex $v_i$ is given by the diagonal element $[A^r]_{ii}$. Summing this value over all possible starting vertices $v_i$ yields the total number of loops across the entire network:
+
+$$L_r = \sum_{i=1}^n [A^r]_{ii} = \operatorname{tr}(A^r).$$
+
+**(iv)** First, we assume that $G$ is an undirected graph. In this case, its adjacency matrix $A$ is a real symmetric matrix, so that it is orthogonally diagonalizable. Thus, we can express $A$ as $A = U K U^T$, where $U$ is an orthogonal matrix consisting of eigenvectors of $A$, and $K$ is a diagonal matrix consisting of the eigenvalues $\lambda_i$. Then we have:
+
+$$A^r = (U K U^T)^r = U K^r U^T$$
+
+Note that $\operatorname{tr}(XY) = \operatorname{tr}(YX)$. Then we obtain:
+
+$$L_r = \operatorname{tr}(A^r) = \operatorname{tr}(U K^r U^T) = \operatorname{tr}(U^T U K^r) = \operatorname{tr}(K^r) = \sum_{i=1}^n \lambda_i^r$$
+
+Now, we assume that $G$ is a directed graph. In this case, its adjacency matrix $A$ is asymmetric and may not be diagonalizable. To handle this case, we utilize the Schur Decomposition. We decompose $A$ such that $A = Q T Q^*$, where $Q$ is a unitary matrix and $T$ is an upper triangular matrix. Then the diagonal elements of $T$ are exactly the eigenvalues $\lambda_i$ of $A$ Since we have
+
+$$A^r = (Q T Q^*)^r = Q T^r Q^*,$$
+
+we get again:
+
+$$L_r = \operatorname{tr}(A^r) = \operatorname{tr}(Q T^r Q^*) = \operatorname{tr}(Q^* Q T^r) = \operatorname{tr}(T^r)$$
+
+Since $T$ is an upper triangular matrix, $T^r$ is also upper triangular, and its diagonal elements are the $r$-th powers of the diagonal elements of $T$, which are $\lambda_i^r$. Consequently:
+
+$$\operatorname{tr}(T^r) = \sum_{i=1}^n \lambda_i^r$$
+
+Although $\lambda_i$ can be complex number, $L_r = \sum_{i=1}^n \lambda_i^r$ is a real number, because A is a real matrix. $\blacksquare$
+:::
+
+# Complete Bipartite Graph
+## Definition 5
+::: {.math-box}
+**(i)** A graph $G$ is ***bipartite*** if $V(G)$ has a partition $V(G) = A \cup B$ such that all edges go from $A$ to $B$.
+
+**(ii)** The ***complete bipartite graph*** $K_{m, n}$ on the sets $M$ and $N$ with $\vert M \vert = m$ and $\vert N \vert = n$ is defined by 
 
 $$V(K_{m, n}) = M \cup N \quad \text{and} \quad E(K_{m, n}) = \{\{ x, y \} \mid x \in M, y \in N \}.$$
 
 ![](graph5.png)
 
-**(v)** A graph $G$ is [***bipartite***](../Bipartite_Graph/index.qmd#sec-definition) if $V(G)$ has a partition $V(G) = A \cup B$ such that all edges go from $A$ to $B$.
+(iii) Let $G$ be a bipartite graph with $n$ members and $g$ groups. The ***incidence matrix*** $B$ is a $g \times n$ matrix defined by
+
+$$B_{ij} = \begin{cases}
+1 & \text{if vertex } j \text{ belongs to group } i \\
+0 & \text{otherwise}
+\end{cases}$$
 :::
 
-## Remark
+일반적인 그래프에 인접행렬을 정의했던 것처럼, 이분그래프에서는 incidence matrix라는 개념을 정의할 수 있다. 예컨대 위 이분그래프의 incidence matrix는 다음과 같다.
+
+$$B = \begin{bmatrix}
+1 & 0 & 0 & 1 & 0 \\
+1 & 1 & 1 & 1 & 0 \\
+0 & 1 & 1 & 0 & 1 \\
+0 & 0 & 1 & 1 & 1
+\end{bmatrix}$$
+
+## Two-Mode Network
+이분그래프는 일반적으로 위와 같이 정의되지만, 네트워크 이론의 맥락에서는 하이퍼그래프의 또 다른 표현으로 기술되기도 한다. 예컨대 아래 그림과 같이 표현된 하이퍼그래프는 '그룹'과 '멤버'라는 두 가지 모드로 구분할 수 있다. 이분그래프는 멤버를 아래 검은색 정점으로 두고, 멤버들이 속하는 그룹을 위 흰색 정점으로 두어서 어떤 멤버들이 어떤 그룹에 속하는지를 하나의 에지로 표현한다. 
+
+![](bipartite2.png)
+
+## One-Mode Projection
+이분그래프가 기본적으로 two-mode network라면, 기존의 정보를 유지한 채 one-mode network로 projection하는 방법이 자주 사용된다. 
+
+![](bipartite3.png)
+
+위 사진을 참고하면, 멤버 1, 2, 3은 A라는 그룹에 함께 속해있다. 그러면 그룹 노드들을 삭제하고 멤버 노드들만 남긴채 1, 2, 3을 각각 에지로 연결하면 된다. 이런 방식으로 반복해주면 아래 그림과 같은 one-mode projection이 완성된다.
+
+거꾸로, 그룹 A와 B는 멤버 2와 3을 공유하고 있으므로, 멤버 노드들을 삭제하고 그룹 노드들만 남긴채 A와 B를 에지로 연결하면 된다. 그룹 A와 C는 멤버를 공유하고 있지 않으므로 에지로 연결하지 않는다. 이렇게 반복해주면 위 그림과 같은 one-mode projection이 완성된다.
+
+한편, projection이 이분그래프를 일반적인 단순 그래프로 바꿔주는 편리한 방법인 건 맞지만, 기본적으로 사영을 했기 때문에 정보가 손실되는 일이 발생한다. 예를 들어 위와 같은 projection은 연결성은 보여줄 수 있지만, 얼마나 강하게 연결되는지는 보여주지 않는다. 이러한 경우 사영된 그래프에 weight을 부여해주면 얼마나 강하게 연결되는지에 대한 정보까지 포함시킬 수 있다. 
+
+Incidence matrix의 언어로 표현하면 다음과 같다. 멤버 $i$와 $j$가 동시에 속한 그룹의 총 개수를 $P_{ij}$라고 하면 다음이 성립한다.
+
+$$P_{ij} = \sum_{k=1}^g B_{ki}B_{kj} = \sum_{k=1}^g B^T_{ik} B_{kj} = (B^T B)_{ij}$$
+
+위와 같은 방법으로 행렬 $P = B^TB$를 정의할 수 있고, $P$는 projection graph의 인접 행렬과 같은 역할을 한다는 사실을 알 수 있다. 그러나 완벽하게 인접 행렬은 아닌데, $P$의 대각 성분 $P_{ii}$는 멤버 $i$가 속한 그룹의 개수를 나타내기 때문에 일반적으로 $0$이 아니다.
+
+$$P_{ii} = \sum_{k=1}^g B^2_{ki} = \sum_{k=1}^g B_{ki}$$
+
+비슷한 방법으로 그룹 $i$와 $j$가 동시에 포함하고 있는 멤버의 총 개수를 $P'_{ij}$라고 하면 행렬 $P' = BB^T$를 정의할 수 있고, 동일한 논의를 할 수 있다.
+
+# Weighted Graph
+## Definition 6
 ::: {.math-box}
-- The number of graphs on $n$ vertices is $2^{\binom{n}{2}}$.
+**(i)** A ***weighted graph*** $(G, w)$ consists of a graph $G$ and a function $w: E(G) \to \mathbb{Z}^+$ that assigns the weight $w(e) \in \mathbb{Z}^+$ to each edge $e \in E(G).$
+
+**(ii)** For a subgraph $G' \le G,$ the ***weight*** of $G'$ is defined by
+
+$$w(G') := \sum _{e \in E(G')} w(e).$$
 :::
+
+그래프의 각 에지에 가중치를 부여한 개념이다. 예컨대 각 노드를 도시라고 하고 에지를 도시를 잇는 도로라고 할 때, 도로의 길이에 따라 가중치를 부여해서 어떤 도시에서 다른 도시로 이동할 때 가장 짧은 이동거리를 찾는 문제와 같은 곳에 사용할 수 있다.
 
 # Reference
 - Matousek, J., & Nesetril, J. (2008). Invitation to Discrete Mathematics. Oxford University Press.

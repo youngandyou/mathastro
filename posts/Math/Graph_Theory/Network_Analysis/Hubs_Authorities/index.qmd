@@ -12,14 +12,14 @@ categories:
 
 ## Definition 1
 ::: {.math-box}
-- In a directed network, ***authorities*** are nodes that contain useful information on a topic of interest, and ***hubs*** are nodes that tell us where the best authoities are to be found.
+In a directed network, ***authorities*** are nodes that contain useful information on a topic of interest, and ***hubs*** are nodes that tell us where the best authoities are to be found.
 :::
 
 당연히 수학적으로 엄밀한 정의는 아니며, 딱히 엄밀할 필요도 없다. 또한 어떤 노드가 authority이면서 동시에 hub일 수도 있음을 주의하자.
 
 ## Definition 2
 ::: {.math-box}
-- Let $G$ be a directed network, and let $\mathbf{A}$ be the adjacency matrix of $G$. The authority centrality $x_i$ and the hub centrality $y_i$ of a vertex $i$ are defined as
+Let $G$ be a directed network, and let $\mathbf{A}$ be the adjacency matrix of $G$. The authority centrality $x_i$ and the hub centrality $y_i$ of a vertex $i$ are defined as
 
 $$\begin{align*}
 x_i &= \alpha \sum_j A_{ij} y_j \\

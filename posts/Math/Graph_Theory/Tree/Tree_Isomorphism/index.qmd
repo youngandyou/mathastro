@@ -48,7 +48,7 @@ Each label has the same number of $0$s as $1$s and the same is not true of any n
 For planted trees $T$ and $T'$, $A(T) = A(T') \iff T \cong T'$, that is, a given code uniquely determines the planted tree up to isomorphisms.
 :::
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 If $T \cong T'$, then clearly $A(T) = A(T')$. 
 
 Conversely, we first proceed by induction on $n$, the number of vertices of $T$, to show that a given code $A(T)$ of the planted tree $T$ uniquely determines $T$ up to isomorphisms.
@@ -60,6 +60,7 @@ Suppose that for a given code of length greater than $2$ and less than $2n$, it 
 $\big[(\because)$ Since each $L_i$ is a code of a planted tree, it has the same number of $0$s as $1$s, and the same is not true of any non-trivial initial sublabel of $L_i$. Therefore, if we read the inner sublabel $L_1 \cdots L_t$ from left to right, the first sublabel $L_1$ must terminate exactly at the first position $j$ such that the sublabel $s_1 \cdots s_j$ of $L_i$ has the same number of $0$s as $1$s. This uniquely determines $L_1$. Applying this argument repeatedly to the remaining sublabel uniquely determines $L_2, \dots, L_t$ in sequence. Thus, the decomposition $C = 0L_1 \cdots L_t 1$ is unique.$\big]$ 
 
 By the inductive hypothesis, each $T_i$ is uniquely determined up to isomorphism by $L_i$. Suppose $T'$ is another planted tree with $A(T') = C$. By the unique decomposition proven above, $T'$ also has a root $r'$ with $t$ children, and the codes of its subtrees $T'_i$ are exactly $L_1, \dots, L_t$. Thus, by the inductive hypothesis, there exists a rooted tree isomorphism $\phi_i : V(T_i) \to V(T'_i)$ for each $i = 1, \dots, t$.We construct a mapping $\Phi : V(T) \to V(T')$ by setting $\Phi(r) = r'$ and $\Phi(v) = \phi_i(v)$ for all $v \in V(T_i)$. Since each $\phi_i$ is an isomorphism and we preserve the corresponding linear ordering of $\nu$ and $\nu'$ for the children, $\Phi$ perfectly preserves the adjacency, the roots, and the left-to-right orderings. Thus, $\Phi$ is a planted tree isomorphism between $(T, r, \nu)$ and $(T', r', \nu')$. Consequently, the code uniquely determines the planted tree up to isomorphisms. $\blacksquare$
+:::
 
 ## Algorithm
 그렇다면 구체적으로 주어진 코드와 planted tree가 어떻게 대응되는지 그 방법을 살펴보자.
@@ -70,8 +71,8 @@ $$0000101101011011 \quad \longleftrightarrow \quad \downarrow \downarrow \downar
 
 ![](treeiso.png)
 
-
-## Lexicographic Ordering
+## Definition 2
+::: {.math-box}
 We define the ***lexicographic ordering*** $\le$ between two sequences $A = (a_1, a_2, \cdots, a_n)$ and $B = (b_1, b_2, \cdots, b_m)$ by $A \le B$ 
 
 **(i)** if $a_i = b_i$ for each $i = 1, 2, \cdots, n$, 
@@ -79,10 +80,12 @@ We define the ***lexicographic ordering*** $\le$ between two sequences $A = (a_1
 **(ii)** if $a_i < b_i$ where $i$ is the min index with $a_i \neq b_i$,
 
 **(iii)** $A$ is an initial segment of $B$. 
+:::
 
 Planted tree는 같은 부모를 가지는 vertex들 사이에 순서 관계가 주어져 있지만, rooted tree는 그렇지 않다. 때문에 rooted tree에서 planted tree를 유도해서 코드를 찾으려면 순서 관계를 주어야 하고, 위에서 정의한 사전식 순서는 이렇게 순서를 주는 canonical한 방법이 된다. 이렇게 어떤 vertex $v$의 자식들 $v_1, v_2, ..., v_d$들 사이에 순서 관계 $v_1 \le v_2 \le \cdots \le v_d$를 주면 이 순서대로 $v$의 label을 $0L _{v_1}L _{v_2} \cdots L _{v_d}1$로 만들 수 있다. 
 
-## Eccentricity and Center
+## Definition 3
+::: {.math-box}
 Let $G$ be a graph, and let $v \in V(G)$. 
 
 **(i)** We define the ***eccentricity*** of $v$ by 
@@ -90,6 +93,7 @@ Let $G$ be a graph, and let $v \in V(G)$.
 $$\mathrm{ex}_G(v) = \max _{u \in V(G)} d_G(u, v).$$
 
 **(ii)** We define the ***center*** of $G$ is the set $C(G)$ of verticies of $G$ with the minimum eccentricity. 
+:::
 
 쉽게 말해 eccentricity란 어떤 고정된 정점으로부터 그래프가 얼마나 멀리 뻗어나가 있는지 측정하는 척도 정도로 생각할 수 있다. 거꾸로 생각하면, 이 값이 크면 클수록 그래프의 주변부에 정점이 위치해 있고, 이 값이 작으면 작을수록 그래프의 '중심'에 위치해 있다는 뜻이 된다. 따라서 자연스럽게 그래프의 center, 즉 중심은 가장 작은 eccentricity를 가지는 vertex들의 집합으로 정의된다.
 
@@ -103,9 +107,6 @@ Minimum이라는 말 때문에 $C(G)$는 항상 singleton일 것 같지만, 실�
 ::: {.math-box}
 For a tree $T$, the center $C(T)$ of $T$ consists of a single vertex, or two adjacent vertices.
 :::
-
-### Proof
-We proceed by induction on $n = \vert V(T) \vert$. 
 
 만약 $C(T)$가 가질 수 있는 형태가 여러 가지였다면 꽤나 골치아팠겠지만, 다행히도 하나 아니면 두 개 밖에 없으니 두 가지 경우만 커버하면 된다. 
 

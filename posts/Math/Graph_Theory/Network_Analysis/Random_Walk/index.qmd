@@ -45,7 +45,7 @@ for $i = 1, 2, \cdots, N$.
 
 다시 말해 차수가 높은 노드일수록 랜덤 워크에서 방문될 확률이 더 높다는 지극히 상식적인 이야기다.
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 The stationary distribution $\mathbf{p}$ must satisfy the equation:
 
 $$\mathbf{p} = \mathbf{A} \mathbf{D}^{-1} \mathbf{p}$$
@@ -63,6 +63,7 @@ which means that the vector $\mathbf{D}^{-1}\mathbf{p}$ is an eigenvector of $\m
 $$\mathbf{p} = a\mathbf{D} \cdot\mathbf{1}.$$
 
 By the normalization condition, the constant $a$ is given as $a = \frac{1}{2m}$. $\blacksquare$
+:::
 
 ## Definition 2
 ::: {.math-box}
@@ -87,13 +88,14 @@ Let $p_v(t) = P[\tilde{X}_t = v \mid \tilde{X}_0 = u]$ be the conditional probab
 $$P[T_{u,v} = t] = p_v(t) - p_v(t-1)$$
 :::
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 Note that $p_v(t)$ represents the probability that the first passage time to $v$ is less than or equal to $t$ by the absorbing condition. That is, $p_v(t) = P[T_{u, v} \le t]$, which means that $p_v(t)$ is the CDF of $T_{u, v}$. Thus, we obtain:
 
 $$\begin{align*}
 P[T_{u, v} = t] &= P[T_{u, v} \le t] - P[T_{u, v} \le t - 1] \\
 &= p_v(t) - p_v(t-1). \blacksquare
 \end{align*}$$
+:::
 
 ## Theorem 2
 ::: {.math-box}
@@ -121,7 +123,7 @@ $$\begin{align*}
 
 따라서 $x_i = x_j, \forall i, j \in E$를 얻고, $x_v = 0$이므로 벡터 $\mathbf{x}$의 모든 성분은 $0$의 값을 가짐을 알 수 있다. 따라서 벡터 $\mathbf{y}$는 영벡터이고, $\mathbf{L}'$에 대해서 고유값 $0$을 가지는 고유벡터는 존재하지 않음을 알 수 있으므로 행렬 $\mathbf{L}'$은 가역행렬이다.$\big]$
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 By the above Lemma and the definition of the expected value, we have
 
 $$\tau = \sum_{t=0}^\infty tP[T_{u, v} = t] = \sum_{t=0}^\infty t[p_v(t) - p_v(t-1)].$$
@@ -165,7 +167,7 @@ $$\tau = \mathbf{1}^\top \mathbf{D}' \mathbf{L}'^{-1} \mathbf{p}'(0) = \mathbf{1
 which is calculated by the matrix multiplication:
 
 $$\tau = \sum_{i=1}^N d_i \Lambda^{(v)}_{iu}. \blacksquare$$
-
+:::
 
 # Reference
 - Newman, M.E.J. (2010). Networks: An Introduction. Oxford University Press.

@@ -7,7 +7,8 @@ categories:
   - Math > Graph Theory > Algorithm
 ---
 
-## Kruskal's Algorithm
+# Kruskal's Algorithm
+::: {.math-box}
 ***Input:*** A connected weighted graph $(G, w).$
 
 ***Steps:***
@@ -22,13 +23,14 @@ $$w(e_1) \le w(e_2) \le \cdots \le w(e_m)$$
 **(iii)** For $i = 1$ to $m$, add $e_i$ to $T$ unless it makes a cycle. 
 
 ***Output:*** The spanning tree $T \le G$ that minimizes $w(T).$
+:::
 
 ## Theorem
 ::: {.math-box}
 The spanning tree $T$ of $G$ returned by Kruskals' algorithm is a minimum weighted spanning tree of $G$.
 :::
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 First, we will show that $T$ is a spanning tree.
 
 Note that $T$ has no cycle. If $T$ has more than one component, then there is some edge $e_i$ of $G$ between two of the components, because $G$ is connected. If we add $e_i$ to $T$, it makes no cycle, so it should have been added by the algorithm, which is a contradiction that $T$ is the output of the algorithm. Thus, $T$ has only one component, and an addition of any edge to $T$ makes a cycle in $T$, which means that $T$ is a tree. Since $V(T) = V(G)$, $T$ is a spanning tree of $G$. 
@@ -56,6 +58,7 @@ To see this, we assume that each component $C$ of $T'$ has $n_C$ vertices and $n
 Summing the number of edges of $S'$ in the components of $T'$, we get at most $i-1,$ because $T'$ has $i-1$ edges. Since $S'$ has $i$ edges, there must exists an edge $s$ in $S'$ that goes between two components of $T'.$ 
 
 Since this $s \in \{ s_1, \cdots, s_i \}$, we have $w(s) \le w(s_i) < w(t_i)$. Since $s$ is between two components of $T'$, the addition $s$ to $T'$ does not make a cycle, so it sholud have been added to $T$ before $t_i$ by the algorithm, which is a contradiction. Thus, $T$ is a minimum weighted spanning tree. $\blacksquare$
+:::
 
 ## Example
 연결 그래프 $G$가 주어지면 spanning tree는 쉽게 찾을 수 있지만, 많은 상황에서는 그래프에 가중치가 부여된 상황에서 가중치를 최소화하는 spanning tree를 찾는 문제를 해결해야 한다. 이런 상황에서는 문제가 조금 더 복잡해지지만, 위에 서술되어 있는 바와 같이 그리디 알고리즘으로 해결할 수 있다. 

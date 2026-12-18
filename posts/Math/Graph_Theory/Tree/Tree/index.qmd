@@ -7,7 +7,8 @@ categories:
   - Math > Graph Theory > Tree
 ---
 
-## Definition
+# Tree
+## Definition 1
 ::: {.math-box}
 **(i)** A graph is called a ***tree*** if it is connected and has no cycle.
 
@@ -36,7 +37,7 @@ For a graph $T$, TFAE.
 For a finite tree $T$, it has a leaf $\ell$. Furthermore, $T - \ell$ is also a tree.
 :::
 
-### Proof
+::: {.callout-note title="Proof" collapse="true" icon=false}
 **[Proof 1]**
 
 Let $P = v_1 \cdots v_r$ be a longest path in $T$. If $v_r$ is a leaf, then we are done. If $v_r$ is not a leaf, then it has an edge diffrent from $\\{ v_{r-1}, v_r \\}$. This must not be to a vertex in $P$, but to some other vertex walking a longer path than $P$. $\bigotimes$ Thus, $T$ has a leaf. 
@@ -45,7 +46,32 @@ Let $P = v_1 \cdots v_r$ be a longest path in $T$. If $v_r$ is a leaf, then we a
 
 Let $T$ be a tree on $n$ verticies. Then $T$ has exactl $n-1$ edges, so the sum of the degrees of $T$ is $2(n-1)$ by [the Handshaking lemma.](<{% post_url Graph Theory/2026-05-05-Degree %}#handshaking-lemma>) If every vertex has degree more than $2$, then we must obtain that $2n-2 \ge 2n$, which is clearly a contradiction. Thus, there exists a vertex with degree one, which is called a leaf.
 
-Let $T$ be a tree with a leaf $\ell$. If $V(T) = n$ and $E(T) = m$, then we have $n = m - 1$ by Theoerm 1 (v). If we remove a left $\ell$ from $T$, then a graph $T - \ell$ is a graph with $n-1$ vertices and $m-1$ edges. Since $(n-1) = (m-1) - 1$, we conclude that $T - \ell$ is also a tree. $\blacksquare$ 
+Let $T$ be a tree with a leaf $\ell$. If $V(T) = n$ and $E(T) = m$, then we have $n = m - 1$ by Theoerm 1 (v). If we remove a left $\ell$ from $T$, then a graph $T - \ell$ is a graph with $n-1$ vertices and $m-1$ edges. Since $(n-1) = (m-1) - 1$, we conclude that $T - \ell$ is also a tree. $\blacksquare$
+:::
+
+# Spanning Tree
+## Definition 2
+::: {.math-box}
+A ***spanning tree*** in a graph is a subgraph containing all vertices, which is isomorphic to a tree.
+:::
+
+## Remark
+::: {.math-box}
+A graph is connected $\iff$ it has a spanning tree.
+:::
+
+## Algorithm
+::: {.math-box}
+Let $G$ be a connected graph, and let $T$ be an "empty" connected subgraph of $G$, with $V(T) = \{ v_0 \}$. Let $R := V(G) \setminus V(T)$. 
+
+For $i = 1, 2, ..., n-1$, 
+
+**(i)** find a vertex $t \in V(T)$ and $v_i \in R$ such that $t \sim v_i$. (There is always some edge from $T$ to $R$ as $G$ is connected.)
+
+**(ii)** Remove $v_i$ from $R$ and add a vertex $v_i$ and an edge $\{ t, v_i \}$ to $T$. 
+
+The algorithm must terminate in the finite number of steps, because $R$ is finite. Note that $T$ is always a tree, and when the algorithm is finished, it is spanning. 
+:::
 
 # Reference
 - Matousek, J., & Nesetril, J. (2008). Invitation to Discrete Mathematics. Oxford University Press.

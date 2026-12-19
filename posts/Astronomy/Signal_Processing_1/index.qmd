@@ -29,6 +29,7 @@ categories:
 # 2. Correlation 
 
 - Correlation은 한국어로 "상관처리"라고도 표현한다. 하지만, 여기서는 편의상 correlation이라고 이야기하겠다.
+- 간섭계 맥락에서 correlation은 두 안테나에서 온 신호를 곱하고 시간 평균하는 작업을 의미한다.
 - 간섭계에서 각 안테나는 시간에 따라 변하는 전압 신호를 받는다. 
 - 안테나 $i$ 가 받은 신호를 $x_i(t)$ 라고 하자. 그러면 **auto-correlation**은 한 안테나의 신호를 자기 자신과 correlation시키는 것이다: 
 

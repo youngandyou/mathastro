@@ -1,0 +1,132 @@
+---
+title: "퀘이사(Quasar)"
+author: "Young Jeong Lee"
+date: "2026-12-19"
+description: "AGN의 하위 분류 중 하나인 퀘이사(quasar)에 대해서 소개한다."
+categories: 
+  - Astronomy > AGN
+---
+
+# 1. 퀘이사의 특징
+
+- 퀘이사는 우리말로 **준항성체**라고 한다. 이는 은하핵이 은하 내 전체 별빛보다 밝아서 가시광에서 별처럼 보인다는 맥락에서 붙게된 이름이다.
+    - 때로는 전파에서 강한 에너지를 내는 밝은 AGN을 지칭하기도 한다.
+    - 영어로 표기하면, **quasi-stellar object, QSO** 이다. 
+- 퀘이사의 밝기는 다양한 시간 규모(수분~수년)에서, 수에서 수십 퍼센트 정도 변한다.
+- 표면적으로는 세이퍼트은하와 퀘이사의 특징이 구별되어 보이지만, 물리적으로는 초대질량블랙홀(SMBH)가 얼마나 활발히 성장하고 있는지 혹은 얼마나 높은 효율로 빛을 내고 있는지에 따라 다르게 나타날 뿐이며, 본질적인 차이는 없다.
+- 퀘이사는 높은 적색편이를 가져서 초기 우주 상태를 보여주는 천체이다.
+
+![**그림**: 허블망원경으로 촬영한 퀘이사 3C 273의 가시광 이미지이다. 중심의 점광원이 강하게 보이며, 이로 인해 모은하의 모습을 보기가 어렵다. 그림의 왼쪽 상단에는 제트가 방출되는 모습도 볼 수 있다. [1]](quasar.png)
+
+---
+
+## 1.1. 퀘이사 스펙트럼 특징
+
+- 퀘이사는 넓은 방출선을 가진다.
+- 퀘이사 주변에 있는 성간 구름 때문에 생기는 흡수선 또는 은하 간 성운 때문에 생기는 흡수선이 존재한다.
+- 퀘이사의 흡수선을 구체적으로 분류하면 다음과 같다: 
+- $1.$ **A형**: 파장 4,230 $\mathring{\mathrm{A}}$, 넓은 흡수선(BAL), 이 스펙트럼에서는 넓은 골짜기 모양의 흡수선이 나온다. 추정되는 방출 속도는 0.1c에 달한다.
+- $2.$ **B형**: $z \sim 1.86$ 에서 좁은 간격의 쌍흡수선으로 보인다. 낮은 속도의 sharp line인데, 이 스펙트럼에는 흡수 영역과 방출 영역 간에 3,000km/s에 달하는 속도 차이가 나타난다. 대표적으로 CIV line에서 흔히 발견된다.
+- $3.$ **C형**: $z = 1.62, 1.76, 1.78, 1.83$ 에서 4개의 c 형이 존재한다. sharp한 금속선으로, 이 종류는 퀘이사와 물리적으로 관련성이 없다.
+- $4.$ **D형**: Lyman-$\alpha$ forest라고 불린다. sharp한 Lyman-$\alpha$ 가 다수 모여있는 곳으로 퀘이사에서 나오는 빛이 관측자에게 도달하기까지 중간에 존재하는 성운들에 의해서 흡수선이 형성된 것으로 생각된다.
+
+---
+
+## 1.2. Quasar Absorption outflows 
+
+- 퀘이사의 absorption outflows는 AGN의 진화와 이들의 feedback 과정을 연구하는데 이용될 수 있다.
+- 이러한 outflow는 청색이동된 퀘이사의 흡수선으로부터 식별된다.  
+- 퀘이사의 absorption outflows는 스펙트럼 폭(width)에 기반하여 주요한 3가지 카테고리로 구분된다:
+- $1.$ **Broad absorption lines (BALs)**: C iv $\lambda$ 1548, 1551Å 골(troughs)과 선폭이 $2,000\ {\rm km\ s^{-1}}$ 을 넘는 유형이다. (Weymann et al. 1991; Churchill et al. 1999; Hamann & Sabra 2004; Itoh et al. 2020; Hamann et al. 2013)
+    - **LoBALs**: BALs의 하위 유형으로 BALs에 더해서 이온화된 경우를 포함한다. 예를 들어, C iv $\lambda$ 1548, 1551Å 와 Si iv $\lambda$ 1394, 1403Å, 이온화가 상대적으로 덜 된 흡수선으로는 Mg ii $\lambda$ 2798, 2803Å와 Al iii $\lambda$ 1855, 1863Å이 있다. (예시: Hamann et al. 2019; Trump et al. 2006 및 이들의 참고문헌).
+- $2.$ **Mini-BALs**: 선폭이 $500 \sim 2,000\ {\rm km\ s^{-1}}$ 사이를 가지는 유형이다. (예시: Ganguly & Brotherton 2008; Dehghanian et al. 2024a, 2025a,b).
+- $3.$ **Narrow absorption lines (NALs)**: 선폭이 $500\ {\rm km\ s^{-1}}$ 이하를 가지는 유형이다.
+
+---
+
+### 1.2.1. 넓은 흡수선 퀘이사(Broad Absorption Lines Quasars, BAL)
+
+- BAL 퀘이사에서는 분리된 흡수선 골(troughs)를 가지는데, 이 때문에 bi-polar와 limb-brightened 성질을 가질 것으로 생각된다.
+    - bi-polar: central engine을 기준으로 대칭적인 두 방향(양극 방향)으로 뻗어나가는 outflow 모델로 설명할 때 이러한 골의 형태가 잘 설명된다.
+    - limb-brightened: 시선 방향과 outflow 방향의 기하학적 배치에 따라 관측에 영향을 주어 뚜렷한 흡수선 골을 형성할 수 있다.
+- BAL 퀘이사의 속도는 약 0.1c로 전형적인 제트 속도보다 느리며, 초기 launching 단계에서 복사압이 핵심적인 역할을 할 것으로 추측된다.
+    - 이외에도 자기적인 효과, 먼 거리의 원반에서 추가적인 가속을 받을 수도 있다.
+- BAL 퀘이사의 P-Cygni line은 flow가 low filling factor를 가진다는 것을 암시한다. 즉, outflow나 가스 흐름이 공간 전체를 균일하게 채우고 있는 것이 아니라, 흩어져 있거나 필라멘트 혹은 clump 형태로 분포하여 공간을 채운다.
+
+---
+
+# 2. 퀘이사 생애 측정(Quasar lifetime measurements) 
+
+- **Quasar duty cycles**: 전체 은하 집단 중 퀘이사로 관측 가능한 상태에 있는 시간 또는 확률로 식은 다음과 같다:
+
+$$ 
+\text{Duty Cycle} = \frac{t_{\text{on}}}{t_{\text{total}}} \tag{2.1}
+$$
+
+- $t_{\text{on}}$: 퀘이사가 활발히 활동 중(즉, 밝게 보이는 상태)인 시간
+- $t_{\text{total}}$: 전체 우주 시간 또는 모은하의 수명
+- Duty Cycle의 값이 작다라는 것은 대부분의 시간 동안 퀘이사가 비활성 상태에 있었으며, 이는 퀘이사의 수명이 짧다는 것을 시사한다. 반대로 값이 크다면, 퀘이사가 자주 혹은 오랜 시간 동안 활성 상태로 있었음을 시사한다. 이는 퀘이사의 수명이 길다는 것을 시사한다. 
+
+---
+
+# 3. Proximity Zones 
+
+- **Proximity Zones(PZ)**이란, 퀘이사 주변에서 퀘이사의 이온화 복사에 의해 은하간 매질(IGM)에 새겨진 Lyman-α의 중성 수소가 이온화되어 투명하게 보이는 영역이다.
+
+---
+
+## 3.1. $t_Q$ 측정
+
+- $t_Q$ 는 자외선 영역에서 퀘이사가 활동을 시작한 이후 경과한 시간을 의미한다. $t_Q$ 를 추정하는 방법에는 다음이 존재한다: 
+- $1.$ **Proximity Zone(PZ) 크기 분석**: PZ의 물리적 크기($R_p$)는 퀘이사의 이온화 복사가 얼마나 오랫동안 주변 IGM을 이온화 했는지 반영하므로, 이 크기와 복사 세기, IGM 조건을 모델링하여 수명 $t_Q$ 를 추정할 수 있다:
+
+$$ 
+t_Q \sim \frac{R_p}{c_{\text{eff}}} \tag{3.1}
+$$
+
+- $c_{\text{eff}}$: 이온화 전파 속도로, 광속보다 느릴 수 있다. 
+	- 이 값에는 재결합 및 밀도 효과가 포함된다.
+
+<div style="height: 2rem;"></div>
+
+- $2.$ **Clustering measurements**:
+    - **Clustering**: 퀘이사와 은하(또는 퀘이사들)가 무작위보다 더 자주 가까운 거리에서 함께 존재하는 경향을 의미한다.
+    - 퀘이사와 그 주변 은하(또는 퀘이사들 간)의 공간적인 clustering 정도는 퀘이사의 모은하가 얼마나 희귀하고 무거운 dark matter halo에 속하는지 알려준다. Dark matter halo의 수밀도는 은하 형성 이론과 시뮬레이션으로부터 예측 가능하다. 관측된 퀘이사 수가 예측된 host 헤일로(halo) 수보다 작다면 다음의 식으로 $t_Q$ 를 예측할 수 있다:
+
+$$ 
+t_Q = f_{\text{duty}} \times t_H \tag{3.2}
+$$
+
+- $f_{\text{duty}}$: duty cycle.
+- $t_H$: host 헤일로의 수명 또는 우주의 나이.
+- 이 방법은 광학적으로 보이는 퀘이사의 수명에 대한 통계적 제약 조건을 제공하며, 관측상 수십만 년 이하의 짧은 수명이 지지되고 있다.
+
+<div style="height: 2rem;"></div>
+
+- $3.$ **Perpendicular**: 관측 시 성간, 은하 소광 때문에 $t_Q$ 값이 작게 나올 수 있다. 이를 보완하기 위해서 도입된 방법이다. 퀘이사와 성운 외곽 경계 사이의 빛의 이동 시간을 이용한다. 빛의 이동 시간 척도와 수소 재결합 시간 척도를 비교하여 $t_Q$ 를 추정한다.  
+    - 이 방법은 PZ(∼Mpc) 규모와 비교했을 때, 훨씬 더 작은 (∼kpc) 공간 규모에서 퀘이사의 복사 흔적에 의존한다.
+
+---
+
+## 3.2. Proximity Zones Discussion 
+
+- Short UV luminous quasar lifetimes은 주로 PZs의 $z \sim 6$ 영역에 측정 되었다.
+    - 자외선에서 매우 밝은 퀘이사가 활동 시작 이후 경과 시간($t_Q$) 이 $10^4 \sim 10^6$ 년 이하로 추정되는 경우에 Short이 붙는다.
+
+
+---
+
+# 4. 퀘이사 변광(Quasar Variability)
+
+- 퀘이사의 경우, optical variability가 잘 관측되는데, 수개월 동안 1~2등급이 변화하는 것이 확인되었다.
+- 방출원이 연속적으로 빛을 내보내는 게 아니고 방출원의 특정 부분에서 빛이 나오는 게 달라진다면 시간 지연이 생길 수 있다. 이러한 변화가 일어난다는 것은 이 방출원의 크기를 짐작할 수 있게 해준다. 
+    - 주의: 이 천체 자체의 variability가 있을 수도 있지만 수일이나 수개월보다는 짧거나 길 수도 있기 때문에, 이러한 변광으로부터 그 크기를 추정하는 것이다. 이러한 시간 지연 방법으로 크기를 측정한 결과, 퀘이사의 크기가 상당히 작은 것으로 추정되었다. 
+    
+
+---
+
+# References 
+
+- $1.$ [퀘이사 - 천문학 백과](https://m.terms.naver.com/entry.naver?docId=6211777&ref=y&cid=62801&categoryId=62801)
+- $2.$ [Quasar absorption outflows on galactic scales: Insights from DESI](https://arxiv.org/html/2505.21630v2)
+- $3.$ [Quasar lifetime measurements from extended Lyα nebulae at z ∼ 6](https://arxiv.org/abs/2505.00080)

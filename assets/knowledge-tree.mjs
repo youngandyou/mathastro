@@ -1,3 +1,5 @@
+import { installSounds } from "./knowledge-sounds.mjs";
+
 // The complete Quarto listing is the source of truth, including paginated posts.
 const separator = /\s*(?:>|\/|::)\s*/;
 const fieldArt = new Map([
@@ -53,7 +55,9 @@ const fieldPalettes = new Map([
 ]);
 
 export function currentLang() {
-  if (typeof localStorage !== "undefined" && localStorage.getItem("mathastro_lang") === "en") return "en";
+  try {
+    if (typeof localStorage !== "undefined" && localStorage.getItem("mathastro_lang") === "en") return "en";
+  } catch { /* Storage may be blocked even when the page is visible. */ }
   if (typeof document !== "undefined") {
     if (document.documentElement.classList.contains("translated-ltr") || document.body?.classList.contains("translated-ltr")) {
       return "en";
@@ -133,6 +137,7 @@ export function readPosts(elements) {
 
 const i18n = {
   ko: {
+    sound: { label: "배경음악 설정", music: "배경음악", mute: "끄기", unmute: "켜기" },
     launch: {
       description: "별을 잇듯 개념을 이어 보세요. 관심 있는 별자리에서 나만의 공부 길이 시작됩니다.",
       action: "지식 여행하기",
@@ -155,6 +160,7 @@ const i18n = {
     articles: count => `글 ${count}편`
   },
   en: {
+    sound: { label: "Music settings", music: "Music", mute: "off", unmute: "on" },
     launch: {
       description: "Connect ideas like stars in a constellation. Follow a field that sparks your curiosity.",
       action: "Begin Journey",
@@ -350,6 +356,48 @@ function button(text, className, callback) {
   return node;
 }
 
+function createSoundControls(hero) {
+  const controls = el("div", "knowledge-sound-controls");
+  controls.hidden = true;
+  const toggle = el("button", "knowledge-sound");
+  toggle.type = "button";
+  const speaker = svgEl("svg", {
+    viewBox: "0 0 24 24", width: 21, height: 21, fill: "none", stroke: "currentColor",
+    "stroke-width": 1.7, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true"
+  });
+  speaker.append(
+    svgEl("path", { d: "M3 9h4l5-4v14l-5-4H3z" }),
+    svgEl("path", { class: "sound-waves", d: "M15.5 9a4.3 4.3 0 0 1 0 6M18.5 6a8.5 8.5 0 0 1 0 12" }),
+    svgEl("path", { class: "sound-muted", d: "m16 10 5 5m0-5-5 5" })
+  );
+  toggle.append(speaker);
+
+  const panel = el("div", "knowledge-volume-panel");
+  panel.id = "knowledge-volume-panel";
+  panel.hidden = true;
+  toggle.setAttribute("aria-controls", panel.id);
+  toggle.setAttribute("aria-expanded", "false");
+
+  const row = el("div", "knowledge-volume-row");
+  const label = el("label", "knowledge-volume-label");
+  const percent = el("span", "knowledge-volume-percent");
+  const mute = el("button", "knowledge-mute");
+  mute.type = "button";
+  mute.append(speaker.cloneNode(true));
+  const slider = el("input", "knowledge-volume");
+  slider.type = "range";
+  slider.id = "knowledge-music-volume";
+  slider.min = "0";
+  slider.max = "100";
+  label.htmlFor = slider.id;
+  row.append(label, percent, mute, slider);
+  panel.append(row);
+  const music = { label, percent, mute, slider };
+  controls.append(toggle, panel);
+  const setSoundLabels = installSounds(hero, { controls, toggle, panel, music });
+  return { controls, setSoundLabels };
+}
+
 function setup() {
   const hero = document.getElementById("knowledge-tree");
   if (!hero) return;
@@ -365,6 +413,8 @@ function setup() {
   const launch = hero.querySelector(".knowledge-launch");
   const content = hero.querySelector("#knowledge-content");
   const status = hero.querySelector(".knowledge-status");
+  const { controls, setSoundLabels } = createSoundControls(hero);
+  entrance.prepend(controls);
   let field = null;
   let topic = null;
   let cleanupView = null;
@@ -986,6 +1036,7 @@ function setup() {
 
   function updateLaunchTexts() {
     const lang = currentLang();
+    setSoundLabels?.(i18n[lang].sound);
     const t = i18n[lang].launch;
     entrance.lang = lang;
     entrance.querySelectorAll("[data-launch-text]").forEach(node => {
@@ -1005,6 +1056,7 @@ function setup() {
     if (topic) renderMap(isEn, t);
     else if (field) renderTopics(isEn, t);
     else renderFields(isEn, t);
+    content.querySelector(".knowledge-atlas-header").prepend(controls);
 
     const fieldLabel = field ? getNodeLabel(field, isEn, editorial) : "";
     const topicLabel = topic ? getNodeLabel(topic, isEn, editorial) : "";

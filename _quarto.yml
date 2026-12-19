@@ -7,6 +7,8 @@ project:
   resources:
     - assets/category-counts.json
     - assets/knowledge-tree.mjs
+    - assets/knowledge-sounds.mjs
+    - assets/knowledge-gymnopedie.mp3
     - assets/knowledge-tree-data.js
     - assets/knowledge-observatory.svg
     - assets/knowledge-constellations.svg
@@ -37,7 +39,7 @@ website:
       - text: "Mathematics (수학)"
         menu:
           - href: index.qmd#category=Math
-            text: "📐 수학 전체보기 (All Math) (198)"
+            text: "📐 수학 전체보기 (All Math) (184)"
           - text: "---"
           - href: index.qmd#category=Calculus
             text: "미적분학 (Calculus) (2)"
@@ -56,13 +58,13 @@ website:
           - href: index.qmd#category=Differential%20Geometry
             text: "미분기하학 (Differential Geometry) (8)"
           - href: index.qmd#category=Graph%20Theory
-            text: "그래프 이론 (Graph Theory) (41)"
+            text: "그래프 이론 (Graph Theory) (27)"
           - href: index.qmd#category=Numerical%20Analysis
             text: "수치해석학 (Numerical Analysis) (10)"
       - text: "Astronomy (천문학)"
         menu:
           - href: index.qmd#category=Astronomy
-            text: "🔭 천문학 전체보기 (All Astronomy) (29)"
+            text: "🔭 천문학 전체보기 (All Astronomy) (30)"
           - text: "---"
           - href: index.qmd#category=Radio%20Astronomy
             text: "전파천문학 (Radio Astronomy) (20)"

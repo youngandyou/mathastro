@@ -2,7 +2,7 @@
 title: "블레이자(Blazar)"
 author: "Young Jeong Lee"
 date: "2026-11-15"
-description: "AGN의 하나의 종류인 블레이자(blazar)에 대해서 소개한다."
+description: "AGN의 하위 분류 중 하나인 블레이자(blazar)에 대해서 소개한다."
 categories: 
   - Astronomy > AGN
 ---

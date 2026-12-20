@@ -37,7 +37,7 @@ function createMusic(context) {
       }
       return;
     }
-    const target = level * .004;
+    const target = level / 100;
     if (source) {
       gain.gain.setTargetAtTime(target, now, .04);
       return;
@@ -68,12 +68,11 @@ function bindVolume(row, onUpdate, onCommit) {
 
   function read() {
     try {
-      // Respect the mute preference of visitors who used the old single switch.
-      if (localStorage.getItem(key) === null) {
-        localStorage.setItem(key, localStorage.getItem("mathastro_tree_sound") === "off" ? "off" : "on");
-      }
-      enabled = localStorage.getItem(key) !== "off";
-      const saved = Number(localStorage.getItem(volumeKey));
+      // The old switch migration wrote only the flag. Explicit music
+      // choices always save both the volume and the flag.
+      const storedVolume = localStorage.getItem(volumeKey);
+      enabled = storedVolume === null || localStorage.getItem(key) !== "off";
+      const saved = Number(storedVolume);
       volume = Number.isInteger(saved) && saved > 0 && saved <= 100 ? saved : initial;
     } catch { /* Use in-memory settings when storage is blocked. */ }
   }
@@ -149,7 +148,9 @@ export function installSounds(hero, { controls, toggle, panel, music }) {
         context = new Audio();
         updateMusic = createMusic(context);
       }
-      if (context.state !== "running") context.resume().catch(() => {});
+      if (context.state !== "running") context.resume().catch(error => {
+        console.warn("Could not resume the knowledge map music", error);
+      });
       return true;
     } catch {
       controls.hidden = true;
@@ -188,6 +189,14 @@ export function installSounds(hero, { controls, toggle, panel, music }) {
     launched = true;
     if (musicLevel && activate()) syncMusic();
   });
+
+  // Retry on the next gesture if playback was blocked or interrupted.
+  // Capture runs before the launch and volume handlers change their state.
+  function retryMusic() {
+    if (launched && musicLevel && !document.hidden && activate()) syncMusic();
+  }
+  hero.addEventListener("click", retryMusic, true);
+  hero.addEventListener("keydown", retryMusic, true);
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {

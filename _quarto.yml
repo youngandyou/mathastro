@@ -81,7 +81,7 @@ website:
           - text: "---"
           - href: index.qmd#category=Thermodynamics
             text: "열역학 (Thermodynamics) (1)"
-      - text: "Computer Science"
+      - text: "Computer Science (컴퓨터 과학)"
         menu:
           - href: index.qmd#category=Computer
             text: "💻 컴퓨터과학 전체보기 (All CS) (5)"

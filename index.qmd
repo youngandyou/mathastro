@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function() {
     'math': { title: 'Mathematics (수학)' },
     'astronomy': { title: 'Astronomy (천문학)' },
     'physics': { title: 'Physics (물리학)' },
-    'computer': { title: 'Computer Science' },
+    'computer': { title: 'Computer Science (컴퓨터 과학)' },
 
     // Math fields & subfields
     'calculus': { title: 'Calculus (미적분학)' },

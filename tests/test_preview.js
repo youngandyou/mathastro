@@ -226,7 +226,7 @@ function checkSubjectPanelHeader() {
     { label: "Mathematics (수학)", href: "https://example.test/index.html#category=Math", count: "(196)", sub: "미적분학 (Calculus)" },
     { label: "Astronomy (천문학)", href: "https://example.test/index.html#category=Astronomy", count: "(26)", sub: "전파천문학 (Radio Astronomy)" },
     { label: "Physics (물리학)", href: "https://example.test/index.html#category=Physics", count: "(1)", sub: "열역학 (Thermodynamics)" },
-    { label: "Computer Science", href: "https://example.test/index.html#category=Computer", count: "(5)", sub: "강화학습 (Reinforcement Learning)" },
+    { label: "Computer Science (컴퓨터 과학)", href: "https://example.test/index.html#category=Computer", count: "(5)", sub: "강화학습 (Reinforcement Learning)" },
   ];
 
   for (const subject of subjects) {
